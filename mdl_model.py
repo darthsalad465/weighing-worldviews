@@ -167,7 +167,48 @@ def compute_equal_family_fairness_test():
     m_ex = evaluate_model(macro_branches, sim_is_deity=False, h_bio=1.0)
     m_in = evaluate_model(macro_branches, sim_is_deity=True, h_bio=1.0)
 
+    # Equal-5-Macro-Families Fairness Test (fixes the 3-slots-for-naturalism bias of Equal-9):
+    #   1. Naturalism (all 3: unsim phys + sim + russellian)
+    #   2. Perfect theism (all 13 branches)
+    #   3. Deism & Limited cosmic mind
+    #   4. Impersonal non-naturalism (Idealism + Axiarchism)
+    #   5. Eastern non-theistic (Buddhism + Jainism)
+    eq5_share = KNOWN_MASS / 5.0
+    g_nat = {"Unsimulated physicalist naturalism", "Naturalistic simulation", "Russellian naturalism"}
+    g_pt = PERFECT_THEISM_NAMES
+    g_dl = {"Deism", "Limited cosmic mind"}
+    g_imp = {"Idealism incl. Advaita", "Axiarchism"}
+    g_east = FINITE_GOD_NAMES
+    orig_sums = {
+        "nat": sum(r[1] for r in b10 if r[0] in g_nat),
+        "pt":  sum(r[1] for r in b10 if r[0] in g_pt),
+        "dl":  sum(r[1] for r in b10 if r[0] in g_dl),
+        "imp": sum(r[1] for r in b10 if r[0] in g_imp),
+        "east":sum(r[1] for r in b10 if r[0] in g_east),
+    }
+    eq5_branches = []
+    for name, prior, order, mind, pain, hidden, mech, hist in b10:
+        if name in g_nat:    np_ = eq5_share * (prior / orig_sums["nat"])
+        elif name in g_pt:   np_ = eq5_share * (prior / orig_sums["pt"])
+        elif name in g_dl:   np_ = eq5_share * (prior / orig_sums["dl"])
+        elif name in g_imp:  np_ = eq5_share * (prior / orig_sums["imp"])
+        else:                np_ = eq5_share * (prior / orig_sums["east"])
+        eq5_branches.append((name, np_, order, mind, pain, hidden, mech, hist))
+    assert abs(sum(r[1] for r in eq5_branches) - KNOWN_MASS) < 1e-9
+    e5_ex = evaluate_model(eq5_branches, sim_is_deity=False, h_bio=1.0)
+    e5_in = evaluate_model(eq5_branches, sim_is_deity=True, h_bio=1.0)
+
     return {
+        "equal_5_macro": {
+            "naturalism_all": e5_ex["naturalism_all"],
+            "perfect_theism": e5_ex["perfect_theism"],
+            "purposive_ultimate": e5_ex["purposive_ultimate"],
+            "sim": e5_ex["sim"],
+            "q1_prop": e5_ex["q1_prop"],
+            "q2_prop": e5_ex["q2_prop"],
+            "q3_excl_prop": e5_ex["q3_prop"],
+            "q3_incl_prop": e5_in["q3_prop"],
+        },
         "equal_9_families": {
             "naturalism_all": res_ex["naturalism_all"],
             "perfect_theism": res_ex["perfect_theism"],

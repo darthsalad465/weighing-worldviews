@@ -64,20 +64,43 @@ def main():
         required_headings = [
             "4.27", "4.27.1", "4.27.2", "4.27.3", "4.27.4", "4.27.5", "4.27.6", "4.27.7",
             "4.27.8", "4.27.9", "4.27.10", "4.27.11",
-            "7.8", "7.8.1", "7.8.2",
+            "7.9", "7.9.1", "7.9.2",
             "9.22", "9.22.1", "9.22.2", "9.22.3",
             "9.23", "9.23.1", "9.23.2",
-            "10.14", "10.15", "10.15.1", "10.15.2",
-            "11.12", "H.9",
+            "10.15", "10.16", "10.16.1", "10.16.2",
+            "11.12", "H.9", "H.10",
         ]
         for h in required_headings:
             assert h in headings, f"Missing heading: {h}"
+        # Check ZERO duplicate section numbers across Heading2/Heading3
+        seen_sec = {}
+        dups = []
+        for el in body:
+            if el.tag.split("}")[-1] == "p":
+                ps = el.find(f"{W}pPr/{W}pStyle")
+                st = ps.attrib.get(f"{W}val", "") if ps is not None else ""
+                if st in ("Heading2", "Heading3"):
+                    t_s = "".join(t.text or "" for t in el.findall(f".//{W}t")).strip()
+                    m = re.match(r"^(\d+\.\d+(?:\.\d+)?|H\.\d+(?:\.\d+)?)", t_s)
+                    if m:
+                        num = m.group(1)
+                        if num in seen_sec:
+                            dups.append((num, seen_sec[num], t_s))
+                        seen_sec[num] = t_s
+        assert not dups, f"Duplicate section numbers found: {dups}"
+        print("[PASS] Zero duplicate section numbers across all Heading2/Heading3 elements.")
+
+        # Check ZERO literal Markdown *word* asterisks in Revision X/XI sections
+        md_ital = re.findall(r"\*[A-Za-z][A-Za-z\s\-]{1,25}\*", full_text)
+        assert not md_ital, f"Unrendered Markdown asterisks found: {md_ital}"
+        print("[PASS] Zero unrendered Markdown asterisks (*...*) anywhere in manuscript.")
+
         assert "Appendix I. The Worldview Probability Engine" in full_text
         assert "TABLE  39b" in full_text and "TABLE  79" in full_text and "TABLE  80" in full_text and "TABLE  81" in full_text
         assert "Figure 8   /" in full_text
-        print(f"[PASS] All {len(required_headings)} new Revision X headings + Appendix I (Tables 39b, 79–81, Figure 8) present.")
+        print(f"[PASS] All {len(required_headings)} new headings + Appendix I (Tables 39b, 79–81, Figure 8) present.")
 
-        # 4. Verify all 32 new bibliography entries exist and have zero duplicates
+        # 4. Verify all 33 new bibliography entries exist and have zero duplicates
         bib_start = next(i for i, p in enumerate(paras) if p.strip() == "Bibliography")
         bib_paras = [p.strip() for p in paras[bib_start + 1:] if p.strip()]
         expected_bib_keys = [
@@ -88,7 +111,7 @@ def main():
             "Hájek, Alan.", "Hartshorne, Charles.", "Idowu, E. Bolaji.",
             "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
             "Lakatos, Imre. 1978.", "Landauer, Rolf.", "Li, Ming, and Paul Vitányi.",
-            "Margolus, Norman", "Putnam, Hilary. 1981.",
+            "Margolus, Norman", "Mills, Daniel B.", "Putnam, Hilary. 1981.",
             "Rissanen, Jorma. 1978.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
             "Solomonoff, Ray J. 1964.", "Spinoza, Baruch.", "Swinburne, Richard. 1997.",
             "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
@@ -129,7 +152,7 @@ def main():
         print(f"[PASS] All {len(num_checks)} cross-checked model outputs match manuscript text to the exact decimal.")
 
         # 6. Check doubled consecutive words in all Revision X sections
-        rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Explanatory compression", "10.14 Structural fairness audit", "11.12 Revision X synthesis"]
+        rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
         doubled = []
         for mk in rev10_markers:
             idx = next(i for i, p in enumerate(paras) if p.startswith(mk))

@@ -53,10 +53,10 @@
     },
     {
       "family": "Perfect theism (all)",
-      "prior": 0.27999999999999997,
+      "prior": 0.2799999999999999,
       "avg_lr": 0.61260659712,
-      "posterior": 0.18922642580358204,
-      "l_prior": 1.8365012677171209,
+      "posterior": 0.189226425803582,
+      "l_prior": 1.836501267717121,
       "l_surp": 0.7069671915791882,
       "l_total": 2.5434684592963093,
       "patch_debt": 1.4,
@@ -188,15 +188,15 @@
     {
       "family": "Nicene Christianity",
       "prior": 0.01792,
-      "avg_lr": 0.63007488,
+      "avg_lr": 0.6300748799999999,
       "posterior": 0.0124558180696357,
       "l_prior": 5.802285552379208,
-      "l_surp": 0.6664048018539177,
-      "l_total": 6.468690354233125,
+      "l_surp": 0.666404801853918,
+      "l_total": 6.468690354233126,
       "patch_debt": 1.65,
       "patch_note": "Perfect-theism patches + Trinity/incarnation + textual harmonization",
-      "delta_bits": 4.579721666621869,
-      "odds_vs_leader": 23.912974098752013
+      "delta_bits": 4.57972166662187,
+      "odds_vs_leader": 23.912974098752027
     },
     {
       "family": "Islam",
@@ -239,25 +239,35 @@
     }
   ],
   "fairness": {
+    "equal_5_macro": {
+      "naturalism_all": 0.2010436817398369,
+      "perfect_theism": 0.11971466753428353,
+      "purposive_ultimate": 0.33805850299121576,
+      "sim": 0.013596191306125216,
+      "q1_prop": 0.386433729997078,
+      "q2_prop": 0.3714928604299074,
+      "q3_excl_prop": 0.568343006400582,
+      "q3_incl_prop": 0.5832838759677526
+    },
     "equal_9_families": {
       "naturalism_all": 0.32002826502717296,
-      "perfect_theism": 0.06511259745081766,
+      "perfect_theism": 0.06511259745081767,
       "purposive_ultimate": 0.3026262548295744,
       "sim": 0.07025197347436041,
       "q1_prop": 0.4097562948394888,
       "q2_prop": 0.3325563239885433,
-      "q3_excl_prop": 0.439622772709646,
+      "q3_excl_prop": 0.43962277270964606,
       "q3_incl_prop": 0.5168227435605915
     },
     "equal_3_macro": {
       "naturalism_all": 0.33757417456551103,
-      "perfect_theism": 0.13400928503543408,
-      "purposive_ultimate": 0.25621695550780343,
+      "perfect_theism": 0.13400928503543405,
+      "purposive_ultimate": 0.2562169555078035,
       "sim": 0.022829481720989305,
-      "q1_prop": 0.3066444365151568,
-      "q2_prop": 0.28155709396461914,
-      "q3_excl_prop": 0.3717023955827609,
-      "q3_incl_prop": 0.39678973813329865
+      "q1_prop": 0.30664443651515694,
+      "q2_prop": 0.2815570939646192,
+      "q3_excl_prop": 0.37170239558276097,
+      "q3_incl_prop": 0.3967897381332987
     }
   }
 }

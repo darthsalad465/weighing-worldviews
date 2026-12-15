@@ -425,22 +425,22 @@ def build():
         "2 The debates this work draws on": "14",
         "3 Method": "25",
         "4 Existence, order, mind and value": "36",
-        "5 Christianity: Jesus, the Resurrection and the material evidence": "100",
-        "6 Islam: Muhammad, the Qur’an and the claim of revelation": "125",
-        "7 Judaism, Hindu traditions and Buddhism": "148",
-        "8 Naturalism tested, and the case against theism": "173",
-        "9 Synthesis: combining the evidence and testing the result": "199",
-        "10 Can worldviews be weighed? Objections to the method": "247",
-        "11 Conclusions": "260",
-        "Appendix A. Verdicts on individual propositions": "273",
-        "Appendix B. How the references were checked": "278",
-        "Appendix C. Glossary": "282",
-        "Appendix D. The Shroud of Turin and Eucharistic miracles in detail": "284",
-        "Appendix E. What changed in this revised edition": "291",
-        "Appendix F. The books of the Bible examined": "293",
-        "Appendix G. The same tests applied to every tradition": "300",
-        "Appendix H. Responses to outside reviews": "303",
-        "Bibliography": "320",
+        "5 Christianity: Jesus, the Resurrection and the material evidence": "103",
+        "6 Islam: Muhammad, the Qur’an and the claim of revelation": "128",
+        "7 Judaism, Hindu traditions and Buddhism": "151",
+        "8 Naturalism tested, and the case against theism": "178",
+        "9 Synthesis: combining the evidence and testing the result": "204",
+        "10 Can worldviews be weighed? Objections to the method": "252",
+        "11 Conclusions": "266",
+        "Appendix A. Verdicts on individual propositions": "279",
+        "Appendix B. How the references were checked": "284",
+        "Appendix C. Glossary": "288",
+        "Appendix D. The Shroud of Turin and Eucharistic miracles in detail": "290",
+        "Appendix E. What changed in this revised edition": "297",
+        "Appendix F. The books of the Bible examined": "299",
+        "Appendix G. The same tests applied to every tradition": "306",
+        "Appendix H. Responses to outside reviews": "309",
+        "Bibliography": "326",
     }
     idx_toc_app_h = None
     for i in range(6, 30):
@@ -453,7 +453,7 @@ def build():
         toc_app_i = copy.deepcopy(body[idx_toc_app_h])
         ts_i = toc_app_i.findall(f".//{w('t')}")
         ts_i[0].text = "Appendix I. The Worldview Probability Engine"
-        ts_i[-1].text = "317"
+        ts_i[-1].text = "323"
         body.insert(idx_toc_app_h + 1, toc_app_i)
 
     idx_rp = find_idx("4.14–4.26")
@@ -487,8 +487,8 @@ def build():
     body.insert(
         idx_auth + 1,
         make_para(
-            "Jack Broda directed the Tenth Revision in December 2026 with Google Antigravity (Gemini 4 Neon), which had earlier conducted the outside hostile Bayesian peer reviews recorded in Appendix H. Revision X adds the comprehensive simulation hypothesis investigation (§4.27), three new cosmic-to-personal existence-scale diagrams (§§4.14–4.15, Figures 1b–1d), global metaphysical mapping for panentheism, pantheism, classical Chinese and African traditions (§7.8), the revised Bayesian synthesis separating Q1, Q2 and Q3 (§9.22, Figures 5–6), the algorithmic MDL bit-ledger and 2D Epistemic Pareto Frontier (§9.23, Figure 7), the Structural Fairness Audit (§10.14), Pascal’s Wager and the Many-Gods Objection (§10.15), and Appendix I with the 100,000-run Monte Carlo analysis (Figure 8) and interactive 8-tab Worldview Probability Engine (engine/index.html and Weighing_Worldviews_X_Interactive.html).",
-            lead_bold="Tenth revision. ",
+            "Jack Broda directed the Tenth Revision (and its Round 3 peer-review corrections in Appendix H.10) in December 2026 with Google Antigravity (Gemini 4 Neon), which had earlier conducted the outside hostile Bayesian peer reviews recorded in Appendix H. This edition adds the comprehensive simulation hypothesis investigation (§4.27), four new cosmic-to-personal existence-scale diagrams (§§4.14–4.15, Figures 1b–1e), global metaphysical mapping for panentheism, pantheism, classical Chinese and African traditions (§7.9), the revised Bayesian synthesis separating Q1, Q2 and Q3 (§9.22, Figures 5–6), the Shannon log-odds bit-ledger and 2D trade-off frontier (§9.23, Figure 7), the Structural Fairness Audit (§10.15), Pascal’s Wager and the Many-Gods Objection (§10.16), and Appendix I with 100,000-run independent and correlated Monte Carlo analyses (Figure 8) and the interactive 8-tab Worldview Probability Engine (engine/index.html and Weighing_Worldviews_X_Interactive.html).",
+            lead_bold="Tenth revision (with peer-review audit fixes). ",
         ),
     )
 
@@ -503,7 +503,7 @@ def build():
     replace_para_text(
         body[idx_abs],
         elem_text(body[idx_abs]),
-        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On an information-theoretic Minimum Description Length bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits and only three families sit on the Epistemic Pareto Frontier. Stripping away naturalism’s prior advantage via an Equal-9-Families fairness audit (§10.14) places naturalism at 32.00% beside purposive ultimate reality at 30.26%, while 100,000 Monte Carlo draws (Appendix I) place Q1, Q2 and Q3 squarely in the contested middle with 0.000% probability of dogmatic >95% or <5% certainty. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
+        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Under an Equal-5-Macro-Families fairness audit (§10.15), naturalism stands at 20.10% beside purposive ultimate reality at 33.81% (Q1 = 38.64%, Q2 = 37.15%). Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
     )
 
     # --- CHAPTER 1 (§1.8): AUTHOR'S PERSONAL STANDPOINT DISCLOSURE ---
@@ -653,57 +653,57 @@ def build():
         ),
         make_heading3("4.27.8 Mathematical formulation of Bostrom’s trilemma, Kipping’s bound and SSA versus SIA"),
         make_para(
-            "Expressed quantitatively, Bostrom’s (2003) demographic fraction of simulated observers is f_sim = (f_p · f_I · N̄_H) / (f_p · f_I · N̄_H + 1), where f_p is the fraction of human-level civilizations reaching a posthuman stage, f_I is the fraction interested in running ancestor simulations, and N̄_H is the average number of ancestor simulations run per interested civilization. Because N̄_H could plausibly be enormous if digital compute is cheap, even a modest product f_p · f_I pushes f_sim close to one. Yet David Kipping (2020b) showed that this formula ignores an asymmetry of finite nested stacks: simulations at the bottom of a resource-limited stack cannot themselves spawn further conscious simulations. Conditioning on the observation that humanity has not yet spawned conscious ancestor simulations pulls the posterior odds back toward base reality—leaving base reality slightly favored under neutral priors unless simulators actively terminate civilizations before they reach simulation capability."
+            "Expressed quantitatively, Bostrom’s (2003) demographic fraction of simulated observers is f_sim = (f_p · f_I · N̄_H) / (f_p · f_I · N̄_H + 1), where f_p is the fraction of human-level civilizations reaching a posthuman stage, f_I is the fraction interested in running ancestor simulations, and N̄_H is the average number of ancestor simulations run per interested civilization (with subscript H denoting human-level ancestor simulations, assuming equal average observer-moments per civilization). Because N̄_H could plausibly be enormous if digital compute is cheap, even a modest product f_p · f_I pushes f_sim close to one. David Kipping (2020b) reformulated Bostrom’s trilemma in a Bayesian framework by collapsing the first two prongs into a single physical-base hypothesis under a 50/50 principle-of-indifference prior and distinguishing parous (simulation-spawning) worlds from nulliparous (non-spawning) worlds at the bottom of a finite stack—showing that observing no human-built conscious simulations yet leaves base reality at roughly even odds (~50.2%) under neutral priors."
         ),
         make_para(
-            "The demographic step also depends on a disputed principle of anthropic reasoning (Bostrom 2002). Under the Self-Sampling Assumption (SSA), an observer reasons as if drawn randomly from the actual reference class of observers, which favors simulation whenever simulated minds outnumber biological ones. Under the Self-Indication Assumption (SIA), the sheer fact that one exists favors hypotheses that produce *more* observers in total—boosting both multiverse naturalism and high-simulation-count hypotheses simultaneously, while introducing notorious " + "“presumptuous philosopher”" + " distortions. Consequently, Bostrom’s demographic weight cannot be treated as a theory-free measurement; in §9.22 it enters as an explicit prior sensitivity sweep from 1% to 25%."
+            "The demographic step also depends on a disputed principle of anthropic reasoning (Bostrom 2002). Under the Self-Sampling Assumption (SSA), an observer reasons as if drawn randomly from the actual reference class of observers, which favors simulation whenever simulated minds outnumber biological ones. Under the Self-Indication Assumption (SIA), the sheer fact that one exists favors hypotheses that produce more observers in total—boosting both multiverse naturalism and high-simulation-count hypotheses simultaneously, while introducing notorious “presumptuous philosopher” distortions. Consequently, Bostrom’s demographic weight cannot be treated as a theory-free measurement; in §9.22 it enters as an explicit prior sensitivity table from 1% to 20% (and continuous curve to 25% in Figure 6)."
         ),
         make_heading3("4.27.9 Physical compute ceilings: Landauer, Margolus–Levitin and Bekenstein bounds"),
         make_para(
-            "Assuming base reality obeys thermodynamics and quantum mechanics broadly similar to our own, three fundamental physical limits constrain any simulator’s computing budget. First, Landauer’s principle (Landauer 1961) sets a minimum energy dissipation of E ≥ k_B T ln 2 for every logically irreversible bit erasure, bounding classical computation by available free energy and heat rejection. Second, the Margolus–Levitin theorem (Margolus and Levitin 1998) caps the maximum rate of orthogonal quantum state transitions at ν_max = 2E / (π ħ), placing a hard ceiling on operations per second for any physical system of mass-energy E. Third, the Bekenstein bound (Bekenstein 1981) limits the maximum information (entropy) storable within a finite spatial region of radius R and energy E."
+            "Assuming base reality obeys thermodynamics and quantum mechanics broadly similar to our own, three fundamental physical limits constrain any simulator’s computing budget (though strictly speaking, applying our observed ħ, k_B and c to base reality is conditional on base physics resembling simulated physics). First, Landauer’s principle (Landauer 1961) sets a minimum energy dissipation of E ≥ k_B T ln 2 for every logically irreversible bit erasure, though logically reversible classical computation and unitary quantum computation avoid Landauer heat dissipation. Second, the Margolus–Levitin theorem (Margolus and Levitin 1998) caps the maximum rate of orthogonal quantum state transitions at ν_max = 2E / (π ħ)—reaching ~1.1 × 10⁸¹ operations per second for a solar-mass Dyson computer, compared with Bostrom’s ~10³³–10⁴² classical operations per second for a planetary-mass computer. Third, the Bekenstein bound (Bekenstein 1981) limits the maximum entropy storable within a finite spatial region of radius R and energy E."
         ),
         make_para(
-            "Even a planetary-scale or stellar-scale Dyson computer operating near these limits could execute ~10³³–10⁴² classical operations per second—enough to emulate coarse macroscopic human environments, but orders of magnitude short of tracking the exact 2ᴺ entangled quantum state vector of even a single mole of interacting particles (~10²³ particles). This physical bottleneck is precisely why high-resolution naturalistic simulations must rely on aggressive coarse-graining or lazy rendering, reinforcing the Mechanisms penalty evaluated in §9.22."
+            "Even at planetary-scale classical budgets (~10³³–10⁴² ops/sec), a simulator could emulate coarse macroscopic human environments, yet exact classical tracking of the 2ᴺ entangled quantum state vector of even a macroscopic mole of interacting particles (~10²³ particles) remains vastly beyond any classical computer—unless base reality runs on a native quantum computer whose Hilbert space scales natively with physical qubits. This bottleneck explains why classical-hardware simulations require aggressive coarse-graining or lazy rendering, motivating the modest Mechanisms penalty evaluated in §9.22."
         ),
         make_heading3("4.27.10 Is quantum mechanics evidence of lazy rendering?"),
         make_para(
-            "Popular discussions frequently liken quantum wave-function collapse or double-slit interference to video-game occlusion culling—claiming that reality remains unrendered until a conscious player looks. Modern quantum physics undermines that analogy on three fronts. First, environmental decoherence (Zurek 2003) shows that macroscopic definiteness arises continuously through local physical interactions with photons, air molecules and thermal baths—long before any conscious mind is present, including in the early universe billions of years before life emerged. Second, Bell-inequality violations demonstrate non-local quantum correlations that are *harder*, not easier, to compute on local classical grid architectures. Third, cosmological observables such as the acoustic peaks of the cosmic microwave background preserve coherent, high-precision physics from 380,000 years after the Big Bang—far outside any human sensory viewport. Quantum mechanics therefore supplies no clean shortcut for a budget-constrained simulator."
+            "Popular discussions frequently liken quantum wave-function collapse or double-slit interference to video-game occlusion culling—claiming that reality remains unrendered until a conscious player looks. Modern quantum physics undermines that analogy on two primary fronts. First, environmental decoherence (Zurek 2003) shows that macroscopic definiteness arises continuously through local physical interactions with photons, air molecules and thermal baths—long before any conscious mind is present, including in the early universe billions of years before life emerged. Second, Bell-inequality violations demonstrate non-local quantum correlations that are harder, not easier, to compute on local classical grid architectures. While effective-field-theory coarse-graining could in principle generate macroscopic observables like the 2D cosmic microwave background sky map without tracking 10⁸⁰ individual early-universe baryons, quantum mechanics itself supplies no clean empirical signature of observer-triggered lazy rendering."
         ),
         make_heading3("4.27.11 Metaphysical structuralism, theistic simulations and administrator miracles"),
         make_para(
-            "David Chalmers (2022) draws a vital distinction between *skeptical* and *structural* interpretations of simulated reality. Even if our universe runs on bits in a base-level computer, tables, neurons, galaxies and human suffering are not hallucinations; they are real higher-level structural patterns realized on digital hardware, much as chemistry is realized on quantum fields. Discovering that we are simulated would revise our fundamental physics, not turn our lives or moral duties into illusions."
+            "David Chalmers (2022) draws a vital distinction between skeptical and structural interpretations of simulated reality. Even if our universe runs on bits in a base-level computer, tables, neurons, galaxies and human suffering are not hallucinations; they are real higher-level structural patterns realized on digital hardware, much as chemistry is realized on quantum fields. Discovering that we are simulated would revise our fundamental physics, not turn our lives or moral duties into illusions."
         ),
         make_para(
-            "Finally, simulation is compatible with theism as well as naturalism. A *theistic simulation*—a universe simulated by finite creatures living inside a base reality ultimately created by God—already belongs inside the theistic parent branches of Chapter 9, because its ultimate foundation is divine. Conversely, invoking “administrator interventions” to explain historical miracles or post-mortem mind uploading (digital resurrection) faces the exact same evidential filter as traditional revelation in Chapters 5–8: it is logically possible, but earns no positive likelihood credit without independent, verifiable public evidence distinguishing deliberate console intervention from ordinary historical and neurological processes."
+            "Finally, simulation is compatible with theism as well as naturalism. A theistic simulation—a universe simulated by finite creatures living inside a base reality ultimately created by God—already belongs inside the theistic parent branches of Chapter 9, because its ultimate foundation is divine. Conversely, invoking “administrator interventions” to explain historical miracles or post-mortem mind uploading (digital resurrection) faces the exact same evidential filter as traditional revelation in Chapters 5–8: it is logically possible, but earns no positive likelihood credit without independent, verifiable public evidence distinguishing deliberate console intervention from ordinary historical and neurological processes."
         ),
         make_callout(
             "Finding.",
-            "Naturalistic simulation is a coherent hypothesis that separates local cosmic creation from ultimate theism. Physical compute ceilings (Landauer, Margolus–Levitin and Bekenstein bounds), environmental decoherence against naive lazy rendering, Kipping’s finite-stack termination bound, substrate independence and Bostrom’s ethical filter all restrain its baseline likelihood product (0.661). Above all, it relocates the mystery of ultimate existence to base reality, requiring three separated probability questions in Chapter 9 (§9.22)."
+            "Naturalistic simulation is a coherent hypothesis that separates local cosmic creation from ultimate theism. Physical compute ceilings (Landauer, Margolus–Levitin and Bekenstein bounds), environmental decoherence against naive lazy rendering, Kipping’s finite-stack Bayesian analysis, substrate independence and Bostrom’s ethical filter all restrain its baseline likelihood product (0.661). Above all, it relocates the mystery of ultimate existence to base reality, requiring three separated probability questions in Chapter 9 (§9.22)."
         ),
     ]
     for offset, el in enumerate(sim_ch4_elems):
         body.insert(idx_ch5 + offset, el)
 
-    # --- CHAPTER 7: NEW §7.8 GLOBAL METAPHYSICAL MAPPING (PANENTHEISM, PANTHEISM, CHINESE & AFRICAN TRADITIONS) ---
+    # --- CHAPTER 7: NEW §7.9 GLOBAL METAPHYSICAL MAPPING (RENUMBERED TO AVOID DUPLICATE §7.8) ---
     idx_ch8 = find_idx("CHAPTER  08")
     global_ch7_elems = [
-        make_heading2("7.8 Global metaphysical mapping: panentheism, pantheism, Chinese and African traditions", page_break=True),
+        make_heading2("7.9 Global metaphysical mapping: panentheism, pantheism, Chinese and African traditions", page_break=True),
         make_para(
             "Chapters 5 through 7 examined the major Abrahamic and South Asian traditions in detail. Two legitimate questions remain for global completeness: where do classical pantheism and process panentheism stand, and how do major non-Western metaphysical frameworks outside the Indian and Abrahamic worlds—specifically classical Chinese cosmology and traditional African theisms—map onto the mutually exclusive partition of Chapter 9?"
         ),
-        make_heading3("7.8.1 Spinozistic pantheism and process panentheism"),
+        make_heading3("7.9.1 Spinozistic pantheism and process panentheism"),
         make_para(
-            "Baruch Spinoza’s substance monism (Spinoza 1677/1985, Ethics I) identifies God with Nature (Deus sive Natura): a single, necessary, infinite substance possessing both physical extension and thought, acting by necessity rather than anthropomorphic free choice. Because Spinozistic pantheism denies a separate personal creator who intervenes in history or guarantees moral protection, it avoids the problem of evil and divine hiddenness while still affirming a necessary, unified ground of mind and matter. In Chapter 9’s mutually exclusive partition, impersonal pantheism maps directly onto Russellian naturalism (where mind and matter are twin aspects of one natural order) or impersonal idealism."
+            "Baruch Spinoza’s substance monism (Spinoza 1677/1985, Ethics I) identifies God with Nature (Deus sive Natura): a single, necessary, infinite substance possessing both physical extension and thought, acting by necessity rather than anthropomorphic free choice. Because Spinozistic pantheism denies a separate personal creator who intervenes in history or guarantees moral protection, it avoids the problem of evil and divine hiddenness while still affirming a necessary, unified ground of mind and matter. In Chapter 9’s mutually exclusive partition, impersonal pantheism maps most closely onto Russellian naturalism or impersonal idealism—with the explicit caveat that Spinoza’s strict necessitarianism distinguishes it from contingent naturalistic formulations."
         ),
         make_para(
-            "Panentheism—developed systematically in the process philosophy of Alfred North Whitehead (1929/1978) and Charles Hartshorne (1948)—holds that the universe exists *within* God while God also transcends the universe, and that God is genuinely affected by cosmic history and exercises persuasive rather than coercive power. By relinquishing classical omnipotence, process panentheism dramatically softens the evidential cost of animal and human suffering: a persuasive, co-suffering God cannot unilaterally prevent evolutionary predation or tragic accidents. Its trade-off is identical to the *Limited cosmic mind* branch of Chapter 9: what it gains on suffering (0.80 versus 0.50), it partially pays in ontological specificity and a weaker contingency/necessity argument."
+            "Panentheism—developed systematically in the process philosophy of Alfred North Whitehead (1929/1978) and Charles Hartshorne (1948)—holds that the universe exists within God while God also transcends the universe, and that God is genuinely affected by cosmic history and exercises persuasive rather than coercive power. By relinquishing classical omnipotence, process panentheism dramatically softens the evidential cost of animal and human suffering: a persuasive, co-suffering God cannot unilaterally prevent evolutionary predation or tragic accidents. In Chapter 9’s partition, process panentheism sits nearest the Limited cosmic mind branch (though unlike a contingent finite demiurge, Whitehead’s dipolar God is metaphysically necessary)."
         ),
-        make_heading3("7.8.2 Classical Chinese cosmology and African traditional theisms"),
+        make_heading3("7.9.2 Classical Chinese cosmology and African traditional theisms"),
         make_para(
-            "Classical Chinese thought centers on two complementary metaphysical concepts: the Dao (the nameless, spontaneous, impersonal ordering Way of the cosmos in Daoism) and Tian (Heaven, a moral cosmic order that is sometimes quasi-personal in early Confucian texts). Neither posits a classical creatio ex nihilo miracle-working deity; metaphysically, Daoist cosmology maps closely onto Axiarchism (value- or harmony-guided impersonal order) and non-reductive naturalism, while moral Tian sits on the boundary between Axiarchism and Deism."
+            "Classical Chinese thought centers on two complementary metaphysical concepts: the Dao (the nameless, spontaneous, impersonal ordering Way of the cosmos in Daoism) and Tian (Heaven, a moral cosmic order that is sometimes quasi-personal in early Confucian texts). Because classical Daoism treats the Dao as spontaneous and non-anthropomorphic rather than value-maximizing in Leslie’s sense, it aligns best with non-reductive naturalism and impersonal ground views, while moral Tian sits near the boundary between Axiarchism and Deism."
         ),
         make_para(
-            "Across sub-Saharan Africa, classic indigenous traditions—such as Yoruba theology of Olodumare (Idowu 1962) and Akan metaphysics of Onyame (Wiredu 1998)—commonly affirm a supreme creator who grounds cosmic order while delegating everyday governance to subordinate spirits or natural processes, often without claiming an infallible written scripture or universal exclusivity. In Chapter 9’s partition, high-god African traditions map cleanly onto Deism, Generic classical theism (no specified revelation), or the finite-god/limited-agency branches depending on how strongly the supreme creator’s direct intervention is conceived. Table 39b records these mappings explicitly so that no major global tradition is silently erased by Western category labels."
+            "Across sub-Saharan Africa, classic indigenous traditions—such as Yoruba theology of Olodumare (Idowu 1962) and Akan metaphysics of Onyame (Wiredu 1998, who argues Akan metaphysics is quasi-physicalist rather than classically supernaturalist)—commonly affirm a supreme ordering source operating alongside subordinate agents or natural processes, without claiming an infallible written scripture. Table 39b records these approximate mappings explicitly while acknowledging that assigning them dedicated future branches would require specialist primary-language treatment."
         ),
         make_caption_title("TABLE  39b     /     Mapping process, pantheistic, Chinese and African metaphysics onto Chapter 9"),
         make_table(
@@ -740,7 +740,7 @@ def build():
         ),
         make_heading3("9.22.1 Splitting physicalist naturalism without breaking the partition"),
         make_para(
-            "To preserve mutual exclusivity and exhaustiveness while keeping the Revision IX reference architecture intact, Revision X splits the 0.31 prior of Physicalist naturalism into two exclusive leaves: Unsimulated physicalist naturalism (0.27) and Naturalistic simulation (0.04, representing roughly 13% of physicalist naturalism before evidence, with full sensitivity tested from 1% to 25% of the entire prior space). Simulations running inside a theistic or deistic base reality already remain inside those parent branches, since they share an ultimate intelligent foundation. All other twenty named branches and the 9% unknown residual retain their exact Revision IX inputs from Table 50."
+            "To preserve mutual exclusivity and exhaustiveness while keeping the Revision IX reference architecture intact, Revision X splits the 0.31 prior of Physicalist naturalism into two exclusive leaves: Unsimulated physicalist naturalism (0.27) and Naturalistic simulation (0.04, representing roughly 13% of physicalist naturalism before evidence, with sensitivity tested from 1% to 20% in Table 65d and plotted continuously to 25% in Figure 6). Simulations running inside a theistic or deistic base reality already remain inside those parent branches, since they share an ultimate intelligent foundation. All other twenty named branches and the 9% unknown residual retain their exact Revision IX inputs from Table 50."
         ),
         make_para(
             "Each conditional likelihood ratio for Naturalistic simulation is assessed relative to unsimulated physicalist naturalism (1.00 across all columns): Order receives 1.08 (a slight local advantage for parameter selection and initialization, tightly capped because base reality still requires fine-tuned, computation-permitting laws); Mind receives 0.80 (reflecting the extra commitment to computational functionalism / substrate independence over physicalism’s broader umbrella, §4.27.2); Pain receives 0.90 (reflecting Bostrom’s ethical filter against high-suffering ancestor simulations, far milder than perfect theism’s 0.50); Hiddenness receives 1.00 (deliberate noninterference is natural for researchers); Mechanisms receives 0.85 (reflecting tension between resource-bounded lazy rendering and seamless deep-time physical and biological consistency, §4.27.3); and History receives 1.00 (no specific religious revelation is predicted). Their product is 0.66096."
@@ -769,9 +769,9 @@ def build():
         make_para(
             "Once naturalistic simulation enters the partition, Revision IX’s single “any deity” number (42.39% reference; 44.27% biological central split) is no longer sufficient. Three distinct questions must be reported side by side, each with its own well-defined membership and proportional allocation of the 9% unknown residual (matching §9.13.2):"
         ),
-        make_para("1. Q1 — Intentional creation of our observable universe: counts Perfect theism, Deism, Limited cosmic mind, and Naturalistic simulation (all hypotheses on which our observable cosmos was deliberately constructed by intelligence), plus proportional residual.", lead_bold="Question 1. "),
-        make_para("2. Q2 — Intelligent foundation of ultimate reality: counts Perfect theism, Deism, and Limited cosmic mind only, excluding both Naturalistic simulation (whose base reality is naturalistic) and non-creator finite gods (Traditional Buddhism and Jainism), plus proportional residual.", lead_bold="Question 2. "),
-        make_para("3. Q3 — Existence of at least one deity: counts Perfect theism, Deism, Limited cosmic mind, and finite gods, reported under both the §9.13.1 stipulation excluding naturalistic simulators (Q3) and Chalmers’s (2022) broader creator-god classification including simulators (Q3*).", lead_bold="Question 3. "),
+        make_para("Intentional creation of our observable universe: counts Perfect theism, Deism, Limited cosmic mind, and Naturalistic simulation (all hypotheses on which our observable cosmos was deliberately constructed by intelligence), plus proportional residual.", lead_bold="Q1 — "),
+        make_para("Intelligent foundation of ultimate reality: counts Perfect theism, Deism, and Limited cosmic mind only, excluding both Naturalistic simulation (whose base reality is naturalistic) and non-creator finite gods (Traditional Buddhism and Jainism), plus proportional residual.", lead_bold="Q2 — "),
+        make_para("Existence of at least one deity: counts Perfect theism, Deism, Limited cosmic mind, and finite gods, reported under both the §9.13.1 stipulation excluding naturalistic simulators (Q3) and Chalmers’s (2022) broader creator-god classification including simulators (Q3*).", lead_bold="Q3 — "),
         make_caption_title("TABLE  65c     /     Three separated questions in Revision X"),
         make_table(
             ["Question", "Named (h=1.0)", "Proportional (h=1.0)", "With bio split (h=0.5)", "Bayes factor (h=1.0)"],
@@ -826,12 +826,12 @@ def build():
             "Run python simulation_model.py and python rev10_figures.py in the Revision X replication directory to reproduce Tables 65b–65d, Figures 1b–1d and 5–6, outputs/rev10_branches.csv and outputs/rev10_summary.json.",
             lead_bold="Replication. ",
         ),
-        make_heading2("9.23 Explanatory compression, patch debt and the epistemic Pareto frontier", page_break=True),
+        make_heading2("9.23 Shannon log-odds bit-ledger, patch debt and the 2D trade-off frontier", page_break=True),
         make_para(
-            "Bayesian percentages are transparent, but percentages have two well-known perceptual flaws. First, they compress large odds ratios near the tails: the gap between 1.25% and 0.60% looks smaller than the gap between 44% and 42%, even though the first is more than a two-to-one shift while the second is near noise. Second, standard Bayesian updating collapses all model complexity into a single stipulated prior, hiding the distinction between upfront ontological commitments and retroactive defensive epicycles added after awkward evidence arrives."
+            "Bayesian percentages are transparent, but percentages have two well-known perceptual flaws. First, they compress large odds ratios near the tails: the gap between 1.25% and 0.60% looks smaller than the gap between 44% and 42%, even though the first is more than a two-to-one shift while the second is near noise. Second, displaying only final posteriors hides how much of a worldview’s standing comes from its starting prior versus its fit to the public evidence."
         ),
         make_para(
-            "Information theory supplies a complementary, additive scale grounded in Minimum Description Length (Solomonoff 1964; Rissanen 1978; Grünwald 2007; Li and Vitányi 2008) and the Turing–Good–Jaynes measurement of evidence in bits (Good 1950; Jaynes 2003). On this scale, every worldview acts as a compression scheme for reality. One bit corresponds to a two-to-one odds ratio; 3.32 bits correspond to ten-to-one. Up to a shared normalization constant (−log₂ Z), the exact Shannon–Bayes total cost of any hypothesis H is the sum of its upfront specification cost and its predictive surprise: L_total(H) = L_prior(H) + L_surp(E | H), where L_prior = −log₂(π_H) and L_surp = −log₂(L_H) relative to unsimulated physicalism (0.00 bits)."
+            "Following the Turing–Good–Jaynes measurement of evidence in additive bits (Good 1950; Jaynes 2003) and drawing conceptual inspiration from Minimum Description Length (Solomonoff 1964; Rissanen 1978; Grünwald 2007; Li and Vitányi 2008), we can express the exact Bayesian ledger of Table 65b on an additive bit scale where one bit equals a two-to-one odds ratio and 3.32 bits equal ten-to-one. Up to a shared normalization constant (−log₂ Z), each hypothesis’s total Shannon–Bayes bit cost is L_total(H) = L_prior(H) + L_surp(E | H), where L_prior = −log₂(π_H) and L_surp = −log₂(L_H) relative to unsimulated physicalism (0.00 bits). Crucially, L_prior here is an exact Shannon log-odds transformation of the stipulated priors in Table 65b rather than an independent Kolmogorov program length; its value lies in making the trade-off between prior weight and evidential fit visually transparent."
         ),
         make_heading3("9.23.1 Separating upfront ontology from retroactive patch debt"),
         make_para(
@@ -871,7 +871,7 @@ def build():
             "Panel A plots the ten mutually exclusive metaphysical families by upfront specification cost (horizontal) and predictive surprise (vertical); diagonal dotted lines mark equal total bit cost (L_prior + L_surp). Only three families (copper) are Pareto-optimal: Perfect theism, Unsimulated physicalism and Russellian naturalism. Panel B ranks major families and revealed traditions by ΔL, the bit gap from the overall compression leader."
         ),
         make_para(
-            "Two structural results stand out immediately on the bit scale. First, only three of the ten exclusive metaphysical families sit on the Epistemic Pareto Frontier: Perfect theism (lowest family prior cost at 1.84 bits, highest surprise at +0.71 bits), Unsimulated physicalism (1.89 bits upfront, 0.00 bits surprise, overall compression leader), and Russellian naturalism (3.84 bits upfront, best predictive compression at −0.43 bits because it absorbs consciousness without paying the suffering or hiddenness costs of providence). Every other top-level family—Deism, Limited cosmic mind, Idealism, Axiarchism, Traditional Buddhism, Jainism and Naturalistic simulation—is Pareto-dominated on the baseline inputs. Second, the macro bit-gaps calibrate epistemic humility: the entire aggregate contest between Naturalism and a Purposive ultimate foundation is separated by only 0.25 bits (a quarter of a coin flip), No-Q1 versus Q1 by 0.41 bits, and No-Q2 versus Q2 by 0.60 bits—whereas the gap between Perfect theism as a whole and Nicene Christianity is 3.93 bits (roughly 15 to 1)."
+            "Two structural results stand out immediately on the bit scale. First, under the baseline priors, only three of the ten exclusive metaphysical families sit on the 2D trade-off frontier: Perfect theism (1.84 bits upfront, +0.71 bits surprise), Unsimulated physicalism (1.89 bits upfront, 0.00 bits surprise, overall leader), and Russellian naturalism (3.84 bits upfront, −0.43 bits surprise). Readers should note how sensitive this frontier is to small prior shifts: Perfect theism’s frontier edge over Unsimulated physicalism rests on a 0.05-bit prior margin created by splitting 0.04 off physicalism for simulation, and under equal macro-family priors or a combination-problem penalty on Russellian naturalism the frontier membership shifts. Second, the macro bit-gaps calibrate epistemic humility: the entire aggregate contest between Naturalism and a Purposive ultimate foundation is separated by only 0.25 bits (a quarter of a coin flip), No-Q1 versus Q1 by 0.41 bits, and No-Q2 versus Q2 by 0.60 bits—whereas the gap between Perfect theism as a whole and Nicene Christianity is 3.93 bits (roughly 15 to 1)."
         ),
         make_callout(
             "Finding.",
@@ -881,36 +881,37 @@ def build():
     for offset, el in enumerate(sim_ch9_elems):
         body.insert(idx_ch10 + offset, el)
 
-    # --- CHAPTER 10: NEW §10.14 STRUCTURAL FAIRNESS AUDIT ---
+    # --- CHAPTER 10: NEW §10.15 STRUCTURAL FAIRNESS AUDIT & §10.16 PASCAL'S WAGER (AVOIDING DUPLICATE §10.14) ---
     idx_ch11 = find_idx("CHAPTER  11")
     fairness_elems = [
-        make_heading2("10.14 Structural fairness audit: testing the dissertation’s own framing", page_break=True),
+        make_heading2("10.15 Structural fairness audit: testing the monograph’s own framing", page_break=True),
         make_para(
-            "A method can apply every rule consistently inside its own framework and still tilt the playing field through the framework itself. To test whether the dissertation’s conclusions are artifacts of its own design choices, this section audits four structural asymmetries that a hostile but fair reviewer could still press against the entire project."
+            "A method can apply every rule consistently inside its own framework and still tilt the playing field through the framework itself. To test whether this study’s conclusions are artifacts of its own design choices, this section audits four structural asymmetries that a hostile but fair reviewer could still press against the entire project."
         ),
         make_para(
-            "First, the public-evidence filter (§1.1) restricts the ledger to third-person, publicly inspectable evidence. That restriction is principled—an outsider cannot borrow someone else’s private mystical warrant—yet it structurally favors worldviews whose core mechanisms are third-person and repeatable (naturalism) over traditions whose primary warrant is contemplative, relational or first-person. Formally, an individual who possesses a genuinely discriminating private religious or contemplative experience E_priv may update their own posterior by an additional personal likelihood ratio L(E_priv) without contradicting the public ledger; the dissertation measures only what public evidence warrants before private experience enters.",
+            "First, the public-evidence filter (§1.1) restricts the ledger to third-person, publicly inspectable evidence. That restriction is principled—an outsider cannot borrow someone else’s private mystical warrant—yet it structurally favors worldviews whose core mechanisms are third-person and repeatable (naturalism) over traditions whose primary warrant is contemplative, relational or first-person. Formally, an individual who possesses a genuinely discriminating private religious or contemplative experience E_priv may update their own posterior by an additional personal likelihood ratio L(E_priv) without contradicting the public ledger; this study measures only what public evidence warrants before private experience enters.",
             lead_bold="1. The public-evidence filter. ",
         ),
         make_para(
-            "Second, the baseline prior split gives naturalism an initial simplicity advantage (0.38 versus 0.28 for perfect theism and 0.14 for deism and limited purpose combined). Because the aggregate Bayes factor against any deity is only 1.29 to 1.33, that initial prior choice carries real weight. Table 65f therefore strips away naturalism’s prior advantage completely in two strict symmetry tests computed by mdl_model.py: an Equal-9-Families test assigning exactly 1/9 of the known 91% mass (10.11%) to each of the nine major metaphysical families, and an Equal-3-Macro-Families test dividing the known mass equally (1/3 each) among Naturalism, Purposive Ultimate Reality and Non-naturalistic Impersonal/Eastern views.",
-            lead_bold="2. Prior-dominance symmetry. ",
+            "Second, prior partitioning strongly affects top-level shares. In the baseline model, Naturalism starts at 0.38 (physicalism 0.27, simulation 0.04, Russellian 0.07) while Perfect theism starts at 0.28 and Purposive ultimate views together start at 0.42 (higher than naturalism as a macro-group, though individual perfect theism trails naturalism). To test partition sensitivity without giving Naturalism three separate slots, Table 65f reports three symmetry tests computed by mdl_model.py: an Equal-5-Macro-Families test giving exactly 1/5 of the known 91% mass (18.20%) to each of Naturalism, Perfect theism, Deism/Limited mind, Impersonal non-naturalism (Idealism + Axiarchism) and Eastern non-theistic views; an Equal-9-Families test (which gives Naturalism three sub-slots); and an Equal-3-Macro-Families test.",
+            lead_bold="2. Prior-partition symmetry. ",
         ),
-        make_caption_title("TABLE  65f     /     Structural fairness audit: removing naturalism’s prior advantage"),
+        make_caption_title("TABLE  65f     /     Structural fairness audit: prior-partition symmetry tests"),
         make_table(
             ["Prior regime", "Naturalism", "Purposive ult.", "Perfect theism", "Q1 (created)", "Q2 (ult. mind)", "Q3 (excl.)", "Q3* (incl.)"],
             [
                 ["Revision X baseline",    "43.13%", "36.18%", "18.92%", "42.96%", "39.76%", "43.09%", "46.30%"],
+                ["Equal 5 macro (1/5)",    "20.10%", "33.81%", "11.97%", "38.64%", "37.15%", "56.83%", "58.33%"],
                 ["Equal 9 families (1/9)", "32.00%", "30.26%", "6.51%",  "40.98%", "33.26%", "43.96%", "51.68%"],
                 ["Equal 3 macro (1/3)",    "33.76%", "25.62%", "13.40%", "30.66%", "28.16%", "37.17%", "39.68%"],
             ],
             [2150, 1020, 1120, 1080, 1020, 1040, 930, 943],
         ),
         make_how_to_read(
-            "Equal 9 families assigns 0.91/9 = 10.111% prior to each of: unsimulated physicalism, naturalistic simulation, Russellian naturalism, perfect theism, deism, limited cosmic mind, idealism, axiarchism and Eastern non-theistic (Buddhism + Jainism). Equal 3 macro assigns 0.91/3 = 30.333% to Naturalism, Purposive ultimate reality and Non-naturalistic impersonal/Eastern views. Computed by mdl_model.py."
+            "Equal 5 macro assigns 0.91/5 = 18.20% each to Naturalism, Perfect theism, Deism + Limited mind, Idealism + Axiarchism, and Buddhism + Jainism (eliminating the 3-slots-for-naturalism distortion of Equal-9). Equal 3 macro assigns 0.91/3 = 30.33% each to Naturalism, Purposive ultimate reality and Non-naturalistic impersonal/Eastern views. Computed by mdl_model.py."
         ),
         make_para(
-            "Removing naturalism’s prior advantage narrows the top-level contest dramatically without overturning the qualitative picture: under Equal-9-Families, Naturalism drops from 43.13% to 32.00% right beside Purposive ultimate reality at 30.26%, Q1 stays at 40.98%, Q3 (simulator excluded) stays at 43.96%, and Q3* (simulator included as creator-god) crosses 50% to 51.68%. Under Equal-3-Macro, Non-naturalistic impersonal and Eastern views surge to 31.62%, leaving Naturalism at 33.76% and Purposive ultimate reality at 25.62%. In short, naturalism’s lead is real but modest, and no worldview achieves a majority under neutral family priors."
+            "Under Equal-5-Macro-Families, Naturalism drops from 43.13% to 20.10% while Purposive ultimate reality stands at 33.81% and Q3 (which includes Eastern finite gods) rises to 56.83%—demonstrating how strongly the choice of macro-family grouping controls the headline numbers. Under Equal-3-Macro, Naturalism stands at 33.76%, Non-naturalistic impersonal/Eastern at 31.62% and Purposive ultimate at 25.62%. In every neutral prior regime, no single complete worldview achieves a majority."
         ),
         make_para(
             "Third, East–West depth parity remains imperfect: Christianity, Islam and naturalism received full multi-brief adjudications, whereas Judaism, Hindu traditions and Buddhism received shorter chapters and Sikhism, Bahá’í and LDS shorter sections still. Shorter coverage tends to pull likelihood ratios toward neutrality (1.0), which can shield a less-studied tradition from detailed historical penalties while also depriving it of its deepest internal philosophical case. Fourth, diffuseness must be distinguished from falsification: generic theism and deism lose modest ground partly because a creator’s intentions are diffuse across many possible worlds, whereas strict literalist historical claims lose sharply because specific assertions collide with public evidence. Keeping those two failure modes distinct prevents rhetorical overstatement in either direction.",
@@ -918,32 +919,53 @@ def build():
         ),
         make_callout(
             "Audit conclusion.",
-            "The dissertation’s conclusions survive stripping away naturalism’s prior advantage, though the margin shrinks to nearly a tie between naturalism (32.00%) and purposive ultimate reality (30.26%) under equal nine-family priors. Intellectual honesty therefore requires holding the top-level ranking provisionally while keeping the door genuinely open to both purposive and non-naturalistic alternatives."
+            "Top-level family rankings are genuinely sensitive to how prior families are partitioned: Naturalism leads at 43.13% in the baseline and 33.76% under Equal-3-Macro, while Purposive ultimate reality leads Naturalism (33.81% to 20.10%) under Equal-5-Macro. Intellectual honesty therefore requires holding any single ranking provisionally."
         ),
-        make_heading2("10.15 Decision theory, Pascal’s wager and the many-gods objection", page_break=True),
+        make_heading2("10.16 Decision theory, Pascal’s wager and the many-gods objection", page_break=True),
         make_para(
             "Chapter 1 restricted this inquiry to epistemic truth—which worldview the public evidence makes least surprising—rather than practical or prudential value. Yet the most famous mathematical argument in the philosophy of religion, Blaise Pascal’s Wager (Pascal 1670/1995, §418), raises an immediate challenge to any Bayesian synthesis: even if a particular salvific religion receives only a small posterior probability (such as Nicene Christianity at 1.25% or Islam at 1.21%), does an infinite afterlife payoff compel rational belief?"
         ),
-        make_heading3("10.15.1 Epistemic probability versus expected utility"),
+        make_heading3("10.16.1 Epistemic probability versus expected utility"),
         make_para(
-            "Decision theory separates two distinct questions. Epistemic rationality asks what credence P(H_i | E) is warranted by the evidence. Practical rationality asks which action a maximizes expected utility, E[U(a)] = Σ P(H_i | E) · U(a, H_i). If only two states existed—Christian theism with positive probability p > 0 yielding infinite bliss (+∞) for belief and finite loss for unbelief, versus naturalism yielding finite utility either way—then p · (+∞) = +∞ would dominate every finite alternative regardless of how small p is. Crucially, even if that wager succeeded practically, it would change how one ought to *act*, not the epistemic probability that the religion is *true*."
+            "Decision theory separates two distinct questions. Epistemic rationality asks what credence P(H_i | E) is warranted by the evidence. Practical rationality asks which action a maximizes expected utility, E[U(a)] = Σ P(H_i | E) · U(a, H_i). If only two states existed—Christian theism with positive probability p > 0 yielding infinite bliss (+∞) for belief and finite loss for unbelief, versus naturalism yielding finite utility either way—then p · (+∞) = +∞ would dominate every finite alternative regardless of how small p is. Crucially, even if that wager succeeded practically, it would change how one ought to act, not the epistemic probability that the religion is true."
         ),
-        make_heading3("10.15.2 The many-gods objection and the simulation wager"),
+        make_heading3("10.16.2 The many-gods objection and the simulation wager"),
         make_para(
-            "As Alan Hájek (2003) and Jeff Jordan (2006) demonstrate, Pascal’s simple two-row matrix breaks down once the full partition of Chapter 9 is respected. Multiple mutually exclusive traditions offer infinite rewards and warn against rival worship: Nicene Christianity (~1.25%) and Islam (~1.21%) sit at virtually identical posterior probabilities, while a morally serious deity who rewards honest epistemic proportioning over strategic self-interested wagering (a “skeptic-friendly” or generic classical God, ~9.84% for unspecified revelation) penalizes calculated belief adopted against one’s assessment of the evidence. Once two or more incompatible hypotheses assign +∞ to different actions—or assign −∞ to worshipping the wrong deity—expected utility collapses into mathematically undefined ∞ − ∞ indeterminacy."
+            "As Alan Hájek (2003) and Jeff Jordan (2006) demonstrate, Pascal’s simple two-row matrix breaks down once the full partition of Chapter 9 is respected. Multiple mutually exclusive traditions offer infinite rewards and warn against rival worship: Nicene Christianity (~1.25%) and Islam (~1.21%) sit at virtually identical posterior probabilities, while a morally serious deity who rewards honest epistemic proportioning over strategic self-interested wagering (a “skeptic-friendly” or generic classical God, ~9.84% for unspecified revelation) penalizes calculated belief adopted against one’s assessment of the evidence. Once two or more incompatible hypotheses assign +∞ to different actions—or assign −∞ to worshipping the wrong deity—expected utility collapses into mathematically undefined ∞ − ∞ indeterminacy (though modern hyperreal or finite-but-vast utility formulations remain an active topic of decision-theoretic debate)."
         ),
         make_para(
             "An identical structure arises in simulation ethics (Greene 2020): a “simulation wager” arguing that we should avoid testing the simulation hypothesis lest programmers terminate our universe depends entirely on unverified assumptions about simulator motives (curious programmers might equally reward discovery). Decision-theoretic wagers therefore cannot rescue a low-probability worldview from the public-evidence ledger, though they legitimately remind readers that existential stakes remain a separate, deeply personal dimension of human choice."
         ),
         make_callout(
             "Finding.",
-            "Pascal’s Wager addresses practical action under infinite stakes, not epistemic truth. Inside a multi-tradition probability space where competing exclusive religions hold nearly identical posteriors (~1.2%) alongside a much larger generic-theism share (~9.8%), the Many-Gods Objection renders infinite expected-utility dominance mathematically indeterminate."
+            "Pascal’s Wager addresses practical action under infinite stakes, not epistemic truth. Inside a multi-tradition probability space where competing exclusive religions hold nearly identical posteriors (~1.2%) alongside a much larger generic-theism share (~9.8%), the Many-Gods Objection renders classical infinite expected-utility dominance mathematically indeterminate."
         ),
     ]
     for offset, el in enumerate(fairness_elems):
         body.insert(idx_ch11 + offset, el)
 
-    # --- CHAPTER 11 UPDATES ---
+    # --- CHAPTER 11 UPDATES (SYNC STALE REV IX NUMBERS IN §11.1) ---
+    idx_11_nat = find_idx("Naturalism receives 43.9% and perfect theism 18.6%.")
+    replace_para_text(
+        body[idx_11_nat],
+        "Naturalism receives 43.9% and perfect theism 18.6%. The physicalist component alone receives 33.6%.",
+        "In the unified Revision X ledger (§9.22), naturalism receives 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism) and perfect theism 18.92% (compared with 43.90% and 18.62% in Revision IX before splitting simulation).",
+    )
+    idx_11_purp = find_idx("Theism, deism and a limited creator together receive 35.6%.")
+    replace_para_text(
+        body[idx_11_purp],
+        "Theism, deism and a limited creator together receive 35.6%.",
+        "Theism, deism and a limited creator together receive 36.18% (35.59% in Revision IX).",
+    )
+    idx_11_nic = find_idx("Nicene Christianity receives 1.23%.")
+    replace_para_text(body[idx_11_nic], "Nicene Christianity receives 1.23%.", "Nicene Christianity receives 1.25% (1.23% in Revision IX).")
+    idx_11_isl = find_idx("Islam and theistic Vedānta each receive 1.19%.")
+    replace_para_text(body[idx_11_isl], "Islam and theistic Vedānta each receive 1.19%.", "Islam and theistic Vedānta each receive 1.21% (1.19% in Revision IX).")
+    idx_11_jud = find_idx("Judaism receives 1.76% together")
+    replace_para_text(body[idx_11_jud], "Judaism receives 1.76% together, with moderate Judaism at 0.99% and classical Judaism at 0.77%.", "Judaism receives 1.79% together, with moderate Judaism at 1.01% and classical Judaism at 0.78% (1.76% in Revision IX).")
+    idx_11_bud = find_idx("Traditional Buddhism receives 2.03% and Jainism 0.96%.")
+    replace_para_text(body[idx_11_bud], "Traditional Buddhism receives 2.03% and Jainism 0.96%.", "Traditional Buddhism receives 2.06% and Jainism 0.97% (2.03% and 0.96% in Revision IX).")
+
     idx_11_4_god = find_idx("Does any god exist? The reference answer is about 42%")
     replace_para_text(
         body[idx_11_4_god],
@@ -1026,52 +1048,56 @@ def build():
         make_para(
             "Running python rev10_figures.py, python fig7_pareto_mdl.py and python engine_analysis.py generates all seven 300-DPI figures added in Revision X: fig1b_existence_cascade.png (Figure 1b), fig1c_pedigree_collapse.png (Figure 1c), fig1d_many_sites_and_targets.png (Figure 1d), fig5_three_questions.png (Figure 5), fig6_simulation_sensitivity.png (Figure 6), fig7_pareto_mdl.png (Figure 7) and fig8_monte_carlo_and_ladder.png (Figure 8). All twenty-one bibliographic entries added in Revision X were verified against primary publication records."
         ),
+        make_heading2("H.10 Round 3 hostile peer review and audit corrections"),
+        make_para(
+            "A third hostile peer-review panel (philosopher of religion/Bayesian epistemologist, physicist/biologist, and comparative historian) audited the compiled Revision X PDF and replication code. Nine objective errors and framing weaknesses were accepted and corrected immediately: (1) duplicate section numbers (§7.8 and §10.14) were renumbered to §7.9, §10.15 and §10.16; (2) nine unrendered Markdown asterisks and double-numbered labels in §9.22.2 were removed; (3) Figure 1e Panel A2 was corrected from 50×50 to a true 100×100 (10,000-dot) grid and Panel A3’s vacuum-energy poster width was corrected from 10³⁵× to ~10³⁰× the observable universe; (4) §4.27.8–4.27.10 were corrected on Kipping (2020b)’s nulliparous-stack mechanism, the solar-mass Margolus–Levitin Dyson ceiling (~10⁸¹ ops/sec vs. Bostrom’s planetary ~10³³–10⁴²), reversible/quantum computing and CMB coarse-graining; (5) §9.23 was reframed transparently as a Shannon log-odds representation rather than independent Kolmogorov complexity, explicitly noting Perfect theism’s 0.05-bit frontier sensitivity; (6) Table 79 was corrected to remove contingent Russellian naturalism, Buddhism and Jainism from Level 1 and include Russellian naturalism in Mind-fundamental; (7) §10.15 added an Equal-5-Macro-Families fairness test eliminating the 3-slots-for-naturalism bias of Equal-9; (8) Appendix I added a realistic correlated wide-uncertainty 100,000-run Monte Carlo (ρ = 0.55) alongside the tight independent run; and (9) Chapter 11 (§11.1), the Bibliography (Mills et al. 2025) and the Table of Contents were synchronized."
+        ),
         make_heading2("Appendix I. The Worldview Probability Engine", page_break=True),
         make_para(
-            "To make every assumption in this dissertation independently challengeable by atheists, agnostics and believers alike, Revision X is accompanied by a standalone, zero-dependency interactive software application—the Worldview Probability Engine (engine/index.html)—backed by the exact 23-branch mathematical core of Chapters 4, 9 and 10. Its purpose is not to manufacture false mathematical certainty, but to test whether cumulative public evidence becomes overwhelming for either an intelligent Creator or philosophical naturalism once competing explanations are granted their strongest defensible assumptions."
+            "To make every assumption in this study independently challengeable by atheists, agnostics and believers alike, Revision X is accompanied by a standalone, zero-dependency interactive software application—the Worldview Probability Engine (engine/index.html)—backed by the exact 23-branch mathematical core of Chapters 4, 9 and 10. Its purpose is not to manufacture false mathematical certainty, but to test whether cumulative public evidence becomes overwhelming for either an intelligent Creator or philosophical naturalism once competing explanations are granted their strongest defensible assumptions."
         ),
-        make_heading3("I.1 The Nine-Level Proposition Ladder"),
+        make_heading3("I.1 Nine Overlapping Propositions"),
         make_para(
-            "Revision X’s three headline questions (Q1, Q2 and Q3 in §9.22) can be refined into nine increasingly specific, overlapping propositions—from whether reality has any non-brute metaphysical ground down to whether a specific revealed religion is true. Table 79 reports the exact posterior probability at every level under both the Revision X reference model and the Equal-9-Families fairness audit (§10.14)."
+            "Revision X’s three headline questions (Q1, Q2 and Q3 in §9.22) can be unpacked into nine overlapping metaphysical propositions—from whether consciousness is fundamental down to whether a specific revealed religion is true. Table 79 reports the exact comparative-scale share for each proposition under both the Revision X reference model and the Equal-9-Families test (note that these propositions overlap and are not strictly nested)."
         ),
-        make_caption_title("TABLE  79     /     The Nine-Level Proposition Ladder (Revision X vs. Equal-9-Families)"),
+        make_caption_title("TABLE  79     /     Nine Overlapping Propositions (Revision X vs. Equal-9-Families)"),
         make_table(
-            ["Level", "Proposition", "Rev. X Ref.", "Equal-9 Audit"],
+            ["#", "Proposition", "Rev. X Ref.", "Equal-9 Audit"],
             [
-                ["1", "Reality has a non-brute metaphysical ground (excl. physicalism)", "64.06%", "80.60%"],
-                ["2", "A necessary, value-based or mental ultimate foundation exists", "49.27%", "54.13%"],
-                ["3", "Mind or consciousness is fundamental to ultimate reality", "47.53%", "45.74%"],
+                ["1", "Mind or consciousness is fundamental (incl. Russellian naturalism)", "58.99%", "61.51%"],
+                ["2", "A necessary, value-based or mental non-brute ground exists", "49.27%", "54.13%"],
+                ["3", "Non-naturalistic mind is fundamental to ultimate reality", "47.53%", "45.74%"],
                 ["4", "Our observable universe was intentionally created (Q1)", "42.96%", "40.98%"],
                 ["5", "At least one deity exists (Q3 excl. / Q3* incl. simulator)", "43.09% / 46.30%", "43.96% / 51.68%"],
                 ["6", "Ultimate reality has an intelligent Creator foundation (Q2)", "39.76%", "33.26%"],
                 ["7", "An omnipotent, omniscient, perfectly good God exists", "20.79%", "7.16%"],
-                ["8", "God has specifically communicated with humanity (any revelation)", "9.98%", "3.43%"],
+                ["8", "God sent specific propositional revelation (excl. vindication only)", "8.01%", "2.76%"],
                 ["9", "A particular major religion is true (Nicene / Islam / Jud. / Bud.)", "1.37% (Nicene)", "0.47% (Nicene)"],
             ],
-            [700, 5600, 1500, 1503],
+            [600, 5700, 1500, 1503],
         ),
         make_how_to_read(
-            "All values use proportional residual allocation (named posterior divided by 0.91). Propositions overlap and are not strictly nested: Level 4 (Q1) includes naturalistic simulation while Level 6 (Q2) excludes it; Level 5 (Q3) includes non-creator finite gods in Buddhism and Jainism. Computed by engine_analysis.py."
+            "All values use proportional residual allocation (named posterior divided by 0.91). Propositions overlap and are not strictly nested: Proposition 1 includes Russellian naturalism; Proposition 2 excludes contingent physicalism, Russellian naturalism, Buddhism and Jainism; Proposition 4 (Q1) includes naturalistic simulation while Proposition 6 (Q2) excludes it. Computed by engine_analysis.py."
         ),
-        make_heading3("I.2 100,000-Run Monte Carlo Uncertainty and Adversarial Flip Thresholds"),
+        make_heading3("I.2 100,000-Run Monte Carlo Uncertainty (Independent vs. Correlated) and Flip Thresholds"),
         make_para(
-            "Single point estimates can mislead readers into mistaking illustrative precision for objective measurement. The Worldview Probability Engine therefore runs a vectorized 100,000-draw Monte Carlo analysis (engine_analysis.py, seed 20261214) sampling defensible joint uncertainty across prior odds (log-normal σ = 0.35), simulation share inside physicalism (Beta(2.2, 14.8)), purposive order (σ = 0.30), mind (σ = 0.22), suffering (σ = 0.35), hiddenness (σ = 0.18), biological mechanisms split h ~ Uniform(0.25, 1.00), and simulation fit (σ = 0.28). Alongside Monte Carlo uncertainty, Table 80 reports the exact additional independent Bayes factor required from the Revision X baseline to cross 50%, 95%, or 99% for creation, or to fall below 5% in favor of naturalism."
+            "Single point estimates can mislead readers into mistaking illustrative precision for objective measurement. The Worldview Probability Engine therefore runs two 100,000-draw Monte Carlo analyses (engine_analysis.py): (a) a tight independent perturbation around the Revision X baseline (σ = 0.18–0.35), which keeps Q1–Q3 inside a narrow 30%–63% middle band with 0.000% tail mass, and (b) a realistic correlated wide-uncertainty model (cross-parameter correlation ρ = 0.55, σ = 0.30–0.60, h ~ Uniform(0, 1)), capturing the real-world fact that worldview priors and likelihood judgments correlate across thinkers. Table 80 reports the correlated wide Monte Carlo alongside exact additional independent Bayes factors required from the baseline to reach 50%, 95%, 99% or <5%."
         ),
-        make_caption_title("TABLE  80     /     100,000-run Monte Carlo uncertainty and adversarial flip thresholds"),
+        make_caption_title("TABLE  80     /     100,000-run correlated Monte Carlo (ρ = 0.55) and adversarial flip thresholds"),
         make_table(
             ["Question", "MC Median", "10%–90% Band", "P(>50%)", "P(>95%) / P(<5%)", "BF to 50% / 95% / 99%", "BF against → <5%"],
             [
-                ["Q1: Universe created",       "44.81%", "[30.36%, 60.98%]", "34.01%", "0.000% / 0.000%", "1.33× / 25.2× / 131.4×", "14.3×"],
-                ["Q2: Ultimate Creator",       "41.48%", "[26.69%, 58.41%]", "25.99%", "0.000% / 0.000%", "1.52× / 28.8× / 150.0×", "12.5×"],
-                ["Q3: Any deity (excl. sim)",  "44.71%", "[30.74%, 60.71%]", "33.44%", "0.000% / 0.000%", "1.32× / 25.1× / 130.7×", "14.4×"],
-                ["Q3*: Any deity (incl. sim)", "48.06%", "[34.40%, 63.30%]", "43.46%", "0.000% / 0.000%", "1.16× / 22.0× / 114.8×", "16.4×"],
-                ["Perfect theism (named)",     "19.81%", "[10.77%, 32.44%]", "0.22%",  "0.000% / 0.351%", "—",                      "—"],
-                ["Naturalistic simulation",    "2.40%",  "[0.77%, 5.77%]",   "0.00%",  "0.000% / 85.27%", "—",                      "—"],
+                ["Q1: Universe created",       "45.76%", "[15.19%, 86.50%]", "45.18%", "2.89% / 0.46%",  "1.33× / 25.2× / 131.4×", "14.3×"],
+                ["Q2: Ultimate Creator",       "42.26%", "[10.50%, 85.63%]", "41.98%", "2.66% / 2.90%",  "1.52× / 28.8× / 150.0×", "12.5×"],
+                ["Q3: Any deity (excl. sim)",  "45.45%", "[15.42%, 86.42%]", "44.91%", "2.88% / 0.00%",  "1.32× / 25.1× / 130.7×", "14.4×"],
+                ["Q3*: Any deity (incl. sim)", "48.96%", "[20.10%, 87.29%]", "48.74%", "3.12% / 0.00%",  "1.16× / 22.0× / 114.8×", "16.4×"],
+                ["Perfect theism (named)",     "20.24%", "[2.63%, 59.82%]",  "17.15%", "0.00% / 18.09%", "—",                      "—"],
+                ["Naturalistic simulation",    "1.90%",  "[0.32%, 6.54%]",   "0.00%",  "0.00% / 83.15%", "—",                      "—"],
             ],
             [2050, 880, 1450, 820, 1280, 1780, 1043],
         ),
         make_how_to_read(
-            "Monte Carlo draws vary all eight uncertain parameters jointly around the Revision X reference (including h ~ Uniform(0.25, 1.00), which shifts medians ~1.5 points above the h = 1.0 point baseline). Notice that neither >95% theistic certainty nor <5% naturalistic certainty occurs in even 0.001% of defensible parameter combinations for Q1, Q2 or Q3."
+            "Under realistic cross-parameter correlation (ρ = 0.55) and wider expert uncertainty, the 10%–90% credible band widens substantially (~15%–87% for Q1) and ~2.7%–3.1% of extreme correlated combinations exceed 95% (while tight independent draws yield 0.000% above 95%)."
         ),
         make_image_para("rId107", 107, "fig8_monte_carlo_and_ladder.png", new_images[6][3]),
         make_caption_title("Figure 8   /   The Nine-Level Proposition Ladder and 100,000-run Monte Carlo uncertainty"),
@@ -1132,6 +1158,7 @@ def build():
         "Landauer, Rolf. 1961. “Irreversibility and Heat Generation in the Computing Process.” IBM Journal of Research and Development 5 (3): 183–191.",
         "Li, Ming, and Paul Vitányi. 2008. An Introduction to Kolmogorov Complexity and Its Applications. 3rd ed. New York: Springer.",
         "Margolus, Norman, and Lev B. Levitin. 1998. “The Maximum Speed of Dynamical Evolution.” Physica D: Nonlinear Phenomena 120 (1–2): 188–195.",
+        "Mills, Daniel B., Jennifer L. Macalady, Adam Frank, and Jason T. Wright. 2025. “A Reassessment of the ‘Hard-Steps’ Model for the Evolution of Intelligent Life.” Science Advances 11 (7): eads5698.",
         "Putnam, Hilary. 1981. Reason, Truth and History. Cambridge: Cambridge University Press.",
         "Rissanen, Jorma. 1978. “Modeling by Shortest Data Description.” Automatica 14 (5): 465–471.",
         "Schwitzgebel, Eric. 2024. The Weirdness of the World. Princeton: Princeton University Press.",

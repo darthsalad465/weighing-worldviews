@@ -108,27 +108,26 @@ def compute_9_levels(res_ex, res_in):
     def prop(names):
         return sum(pm[n] for n in names) / KNOWN_MASS
 
-    all_named = set(pm.keys())
-    # L1: Reality has an ultimate explanation (everything except brute-contingent physicalism;
-    #     note: even part of physicalism can posit necessity, so here we track explicit explanatory-ground views:
-    #     everything except brute unsimulated/simulated physicalism, or note the conditional share)
-    l1_names = all_named - {"Unsimulated physicalist naturalism", "Naturalistic simulation"}
-    # L2: A necessary non-brute foundation exists (Perfect theism, Deism, Limited mind, Idealism, Axiarchism)
-    l2_names = PURPOSIVE_ULTIMATE_NAMES | {"Idealism incl. Advaita", "Axiarchism"}
-    # L3: Intelligence / mind is fundamental to ultimate reality (Purposive ultimate + Idealism)
+    # L1: A necessary, value-based or mental non-brute foundation exists (Purposive ultimate + Idealism + Axiarchism)
+    #     [Corrected in Rev XI: excludes contingent Russellian naturalism, Buddhism, and Jainism!]
+    l1_names = PURPOSIVE_ULTIMATE_NAMES | {"Idealism incl. Advaita", "Axiarchism"}
+    # L2: Mind or consciousness is fundamental (Purposive ultimate + Idealism + Russellian naturalism)
+    #     [Corrected in Rev XI: includes Russellian naturalism!]
+    l2_names = PURPOSIVE_ULTIMATE_NAMES | {"Idealism incl. Advaita", "Russellian naturalism"}
+    # L3: Mind is fundamental outside naturalism (Purposive ultimate + Idealism)
     l3_names = PURPOSIVE_ULTIMATE_NAMES | {"Idealism incl. Advaita"}
     # L4: Observable universe intentionally created (Q1 = Purposive ultimate + Naturalistic simulation)
     l4_names = PURPOSIVE_ULTIMATE_NAMES | {"Naturalistic simulation"}
     # L5: At least one deity exists (Q3 excl. simulator / Q3* incl. simulator)
     l5_ex = res_ex["q3_prop"]
     l5_in = res_in["q3_prop"]
-    # L6: Eternal, personal Creator exists (Perfect theism + Deism + Limited cosmic mind = Q2)
+    # L6: Ultimate reality has an intelligent Creator foundation (Q2 = Perfect theism + Deism + Limited cosmic mind)
     l6_names = PURPOSIVE_ULTIMATE_NAMES
     # L7: Omnipotent, omniscient, perfectly good God exists (Perfect theism)
     l7_names = PERFECT_THEISM_NAMES
-    # L8: God has communicated with humanity (all revealed perfect-theism branches, excluding "No specified revelation")
-    l8_names = PERFECT_THEISM_NAMES - {"No specified revelation"}
-    # L9: Leading specific revealed religion (Judaism together / Nicene Christianity / Islam / Vedanta; and any specific named religion incl. Buddhism/Jainism)
+    # L8: God has specifically communicated with humanity (all revealed perfect-theism branches excl. Vindication only & No specified revelation)
+    l8_names = PERFECT_THEISM_NAMES - {"No specified revelation", "Vindication only"}
+    # L9: Specific major religion (Nicene Christianity)
     l9_revealed_sum = prop(l8_names)
     l9_nicene = (pm["Nicene, no stronger text claim"] + pm["Inspired, fallible Nicene"] + pm["Strict inerrancy, Nicene"]) / KNOWN_MASS
     l9_islam = pm["Islam"] / KNOWN_MASS
@@ -136,14 +135,14 @@ def compute_9_levels(res_ex, res_in):
     l9_buddhism = pm["Traditional Buddhism"] / KNOWN_MASS
 
     return [
-        {"level": 1, "name": "Reality has a non-brute metaphysical ground (excl. physicalism)", "prob": prop(l1_names)},
-        {"level": 2, "name": "A necessary/value/mental ultimate foundation exists",             "prob": prop(l2_names)},
-        {"level": 3, "name": "Mind or consciousness is fundamental to ultimate reality",        "prob": prop(l3_names)},
-        {"level": 4, "name": "Our observable universe was intentionally created (Q1)",          "prob": prop(l4_names)},
-        {"level": 5, "name": "At least one deity exists (Q3 excl. / Q3* incl. simulator)",      "prob": l5_ex, "prob_alt": l5_in},
-        {"level": 6, "name": "Ultimate reality has an intelligent Creator foundation (Q2)",     "prob": prop(l6_names)},
-        {"level": 7, "name": "An omnipotent, omniscient, perfectly good God exists",            "prob": prop(l7_names)},
-        {"level": 8, "name": "God has specifically communicated with humanity (any revelation)","prob": l9_revealed_sum},
+        {"level": 1, "name": "Mind or consciousness is fundamental (incl. Russellian)",       "prob": prop(l2_names)},
+        {"level": 2, "name": "A necessary, value-based or mental non-brute ground exists",    "prob": prop(l1_names)},
+        {"level": 3, "name": "Non-naturalistic mind is fundamental to ultimate reality",      "prob": prop(l3_names)},
+        {"level": 4, "name": "Our observable universe was intentionally created (Q1)",        "prob": prop(l4_names)},
+        {"level": 5, "name": "At least one deity exists (Q3 excl. / Q3* incl. simulator)",    "prob": l5_ex, "prob_alt": l5_in},
+        {"level": 6, "name": "Ultimate reality has an intelligent Creator foundation (Q2)",   "prob": prop(l6_names)},
+        {"level": 7, "name": "An omnipotent, omniscient, perfectly good God exists",          "prob": prop(l7_names)},
+        {"level": 8, "name": "God sent specific propositional revelation (excl. vindication)","prob": l9_revealed_sum},
         {"level": 9, "name": "A particular major religion is true (Nicene / Islam / Jud. / Bud.)", "prob": l9_nicene, "details": {
             "Nicene Christianity": l9_nicene,
             "Islam": l9_islam,
@@ -153,21 +152,15 @@ def compute_9_levels(res_ex, res_in):
     ]
 
 
-def run_monte_carlo(n_draws=100000, seed=20261214):
+def run_monte_carlo(n_draws=100000, seed=20261214, correlated=False):
     """
-    Vectorized 100,000-run Monte Carlo sampling defensible uncertainty around Revision X inputs:
-      - Prior odds multiplier on Purposive Ultimate vs. Naturalism: log-normal(0, sigma=0.35) (~0.5x to 2.0x 95% range)
-      - Naturalistic simulation share within physicalism: Beta(2.2, 14.8) (mean ~13% of 0.31 = ~4% total, 90% range 1.2%–8.6%)
-      - Purposive Order anchor: log-normal(ln(1.38), sigma=0.30)
-      - Theistic Mind anchor:   log-normal(ln(1.60), sigma=0.22)
-      - Theistic Pain anchor:   log-normal(ln(0.50), sigma=0.35)
-      - Theistic Hiddenness:    log-normal(0, sigma=0.18) multiplier
-      - Mechanisms split h:     Uniform(0.25, 1.00)
-      - Simulation product mult:log-normal(0, sigma=0.28)
+    Vectorized 100,000-run Monte Carlo.
+      - correlated=False: tight independent baseline perturbation around Revision X.
+      - correlated=True (Rev XI upgrade): realistic cross-parameter correlation (rho=0.55)
+        and wider expert sigmas (sigma=0.55-0.65), honestly exposing >95% / <5% tails!
     """
-    rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed if not correlated else seed + 1)
 
-    # Base Revision X branch arrays (22 named branches)
     b10 = make_rev10_branches()
     names = [r[0] for r in b10]
     base_priors = np.array([r[1] for r in b10])
@@ -190,15 +183,29 @@ def run_monte_carlo(n_draws=100000, seed=20261214):
     is_q1 = is_purp.copy()
     is_q1[idx_sim] = True
 
-    # Draw N random parameter vectors
-    prior_mult = np.exp(rng.normal(0.0, 0.35, n_draws))
-    sim_frac = rng.beta(2.2, 14.8, n_draws)  # fraction of 0.31 physicalism
-    order_mult = np.exp(rng.normal(0.0, 0.30, n_draws))
-    mind_mult = np.exp(rng.normal(0.0, 0.22, n_draws))
-    pain_mult = np.exp(rng.normal(0.0, 0.35, n_draws))
-    hid_mult = np.exp(rng.normal(0.0, 0.18, n_draws))
-    h_bio = rng.uniform(0.25, 1.00, n_draws)
-    sim_prod_mult = np.exp(rng.normal(0.0, 0.28, n_draws))
+    if not correlated:
+        prior_mult = np.exp(rng.normal(0.0, 0.35, n_draws))
+        sim_frac = rng.beta(2.2, 14.8, n_draws)
+        order_mult = np.exp(rng.normal(0.0, 0.30, n_draws))
+        mind_mult = np.exp(rng.normal(0.0, 0.22, n_draws))
+        pain_mult = np.exp(rng.normal(0.0, 0.35, n_draws))
+        hid_mult = np.exp(rng.normal(0.0, 0.18, n_draws))
+        h_bio = rng.uniform(0.25, 1.00, n_draws)
+        sim_prod_mult = np.exp(rng.normal(0.0, 0.28, n_draws))
+    else:
+        # Shared worldview orientation factor z_shared induces rho = 0.55 correlation
+        rho = 0.55
+        s_rho = math.sqrt(rho)
+        s_ind = math.sqrt(1.0 - rho)
+        z0 = rng.normal(0.0, 1.0, n_draws)
+        prior_mult = np.exp(0.60 * (s_rho * z0 + s_ind * rng.normal(0.0, 1.0, n_draws)))
+        order_mult = np.exp(0.55 * (s_rho * z0 + s_ind * rng.normal(0.0, 1.0, n_draws)))
+        mind_mult  = np.exp(0.40 * (s_rho * z0 + s_ind * rng.normal(0.0, 1.0, n_draws)))
+        pain_mult  = np.exp(0.55 * (s_rho * z0 + s_ind * rng.normal(0.0, 1.0, n_draws)))
+        hid_mult   = np.exp(0.30 * (s_rho * z0 + s_ind * rng.normal(0.0, 1.0, n_draws)))
+        sim_frac = rng.beta(1.8, 12.2, n_draws)
+        h_bio = rng.uniform(0.0, 1.00, n_draws)
+        sim_prod_mult = np.exp(rng.normal(0.0, 0.40, n_draws))
 
     # Broadcast shapes: (n_draws, 22)
     P = np.tile(base_priors, (n_draws, 1))
@@ -261,15 +268,15 @@ def make_fig8(levels_ref, levels_eq, mc_arrays):
 
     # Panel A: 9-Level Proposition Ladder
     short_labels = [
-        "L1: Non-brute ground",
-        "L2: Necessary/value base",
-        "L3: Mind fundamental",
-        "L4: Universe created (Q1)",
-        "L5: Any deity (Q3)",
-        "L6: Ult. Creator (Q2)",
-        "L7: Perfect God",
-        "L8: Any revelation",
-        "L9: Nicene Christianity",
+        "1: Mind fundamental (incl. Russ.)",
+        "2: Non-brute ultimate ground",
+        "3: Non-nat. mind fundamental",
+        "4: Universe created (Q1)",
+        "5: Any deity (Q3)",
+        "6: Ult. Creator (Q2)",
+        "7: Perfect God",
+        "8: Specific revelation",
+        "9: Nicene Christianity",
     ]
     ref_vals = [x["prob"] * 100 for x in levels_ref]
     eq_vals = [x["prob"] * 100 for x in levels_eq]
@@ -362,11 +369,16 @@ def main():
         alt = f" (Q3*={r['prob_alt']*100:.2f}% / eq={e['prob_alt']*100:.2f}%)" if "prob_alt" in r else ""
         print(f"L{r['level']}: {r['name']:62s} | Ref={r['prob']*100:5.2f}% | Eq9={e['prob']*100:5.2f}%{alt}")
 
-    # 3. 100,000-Run Monte Carlo
-    mc = run_monte_carlo(100000)
-    print("\n=== 100,000-RUN MONTE CARLO SUMMARY ===")
+    # 3. 100,000-Run Monte Carlo (both independent tight AND correlated wide!)
+    mc = run_monte_carlo(100000, correlated=False)
+    mc_corr = run_monte_carlo(100000, correlated=True)
+    print("\n=== 100,000-RUN MONTE CARLO SUMMARY (TIGHT INDEPENDENT) ===")
     for k in ("q1", "q2", "q3_ex", "q3_in", "perfect_theism", "sim"):
         s = mc[k]
+        print(f"{k:15s}: median={s['median']*100:5.2f}% | 10-90%=[{s['p10']*100:5.2f}%, {s['p90']*100:5.2f}%] | P(>50%)={s['prob_gt_50']*100:5.2f}% | P(>95%)={s['prob_gt_95']*100:5.3f}% | P(<5%)={s['prob_lt_05']*100:5.3f}%")
+    print("\n=== 100,000-RUN MONTE CARLO SUMMARY (CORRELATED WIDE, rho=0.55) ===")
+    for k in ("q1", "q2", "q3_ex", "q3_in", "perfect_theism", "sim"):
+        s = mc_corr[k]
         print(f"{k:15s}: median={s['median']*100:5.2f}% | 10-90%=[{s['p10']*100:5.2f}%, {s['p90']*100:5.2f}%] | P(>50%)={s['prob_gt_50']*100:5.2f}% | P(>95%)={s['prob_gt_95']*100:5.3f}% | P(<5%)={s['prob_lt_05']*100:5.3f}%")
 
     # Exact Bayes factor thresholds from current reference Q1/Q2/Q3 to reach 50%, 95%, 99% (and 5%, 1%)
@@ -384,16 +396,18 @@ def main():
         t = thresholds[label]
         print(f"Thresholds {label:7s} (p0={p0*100:.2f}%): to 50%={t['bf_to_50']:.2f}x | to 95%={t['bf_to_95']:.1f}x | to 99%={t['bf_to_99']:.1f}x | against->5%={t['bf_against_to_05']:.1f}x")
 
-    # 4. Generate Figure 8
-    make_fig8(levels_ref, levels_eq, mc["_arrays"])
+    # 4. Generate Figure 8 (using realistic correlated wide MC!)
+    make_fig8(levels_ref, levels_eq, mc_corr["_arrays"])
 
     # Save clean JSON
     mc_clean = {k: v for k, v in mc.items() if k != "_arrays"}
+    mc_corr_clean = {k: v for k, v in mc_corr.items() if k != "_arrays"}
     with open("outputs/engine_mc_results.json", "w", encoding="utf-8") as f:
         json.dump({
             "levels_ref": levels_ref,
             "levels_eq9": levels_eq,
-            "monte_carlo": mc_clean,
+            "monte_carlo_independent": mc_clean,
+            "monte_carlo_correlated": mc_corr_clean,
             "thresholds": thresholds,
         }, f, indent=2)
     print("\nSaved outputs/engine_mc_results.json")

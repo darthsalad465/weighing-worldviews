@@ -2,18 +2,18 @@
   "levels_ref": [
     {
       "level": 1,
-      "name": "Reality has a non-brute metaphysical ground (excl. physicalism)",
-      "prob": 0.6406355158202017
+      "name": "Mind or consciousness is fundamental (incl. Russellian)",
+      "prob": 0.5898994357715546
     },
     {
       "level": 2,
-      "name": "A necessary/value/mental ultimate foundation exists",
+      "name": "A necessary, value-based or mental non-brute ground exists",
       "prob": 0.4927381210497017
     },
     {
       "level": 3,
-      "name": "Mind or consciousness is fundamental to ultimate reality",
-      "prob": 0.47533956851079834
+      "name": "Non-naturalistic mind is fundamental to ultimate reality",
+      "prob": 0.4753395685107983
     },
     {
       "level": 4,
@@ -38,8 +38,8 @@
     },
     {
       "level": 8,
-      "name": "God has specifically communicated with humanity (any revelation)",
-      "prob": 0.09977673515267262
+      "name": "God sent specific propositional revelation (excl. vindication)",
+      "prob": 0.08011048204285244
     },
     {
       "level": 9,
@@ -56,44 +56,44 @@
   "levels_eq9": [
     {
       "level": 1,
-      "name": "Reality has a non-brute metaphysical ground (excl. physicalism)",
-      "prob": 0.8060002669078513
+      "name": "Mind or consciousness is fundamental (incl. Russellian)",
+      "prob": 0.6151183088024614
     },
     {
       "level": 2,
-      "name": "A necessary/value/mental ultimate foundation exists",
+      "name": "A necessary, value-based or mental non-brute ground exists",
       "prob": 0.5412541391611247
     },
     {
       "level": 3,
-      "name": "Mind or consciousness is fundamental to ultimate reality",
-      "prob": 0.4574386297768374
+      "name": "Non-naturalistic mind is fundamental to ultimate reality",
+      "prob": 0.4574386297768375
     },
     {
       "level": 4,
       "name": "Our observable universe was intentionally created (Q1)",
-      "prob": 0.4097562948394887
+      "prob": 0.40975629483948883
     },
     {
       "level": 5,
       "name": "At least one deity exists (Q3 excl. / Q3* incl. simulator)",
-      "prob": 0.43962277270964606,
-      "prob_alt": 0.5168227435605914
+      "prob": 0.43962277270964595,
+      "prob_alt": 0.5168227435605915
     },
     {
       "level": 6,
       "name": "Ultimate reality has an intelligent Creator foundation (Q2)",
-      "prob": 0.33255632398854323
+      "prob": 0.33255632398854335
     },
     {
       "level": 7,
       "name": "An omnipotent, omniscient, perfectly good God exists",
-      "prob": 0.0715523048910084
+      "prob": 0.07155230489100843
     },
     {
       "level": 8,
-      "name": "God has specifically communicated with humanity (any revelation)",
-      "prob": 0.03433306084688429
+      "name": "God sent specific propositional revelation (excl. vindication)",
+      "prob": 0.02756592556613446
     },
     {
       "level": 9,
@@ -107,7 +107,7 @@
       }
     }
   ],
-  "monte_carlo": {
+  "monte_carlo_independent": {
     "n_draws": 100000,
     "q1": {
       "median": 0.4481015783306773,
@@ -174,6 +174,75 @@
       "prob_gt_50": 0.0,
       "prob_gt_95": 0.0,
       "prob_lt_05": 0.85274
+    }
+  },
+  "monte_carlo_correlated": {
+    "n_draws": 100000,
+    "q1": {
+      "median": 0.4576376694462597,
+      "mean": 0.4836276326954718,
+      "p05": 0.1122935928418209,
+      "p10": 0.15189014590064548,
+      "p90": 0.8649784008361964,
+      "p95": 0.9238522304367219,
+      "prob_gt_50": 0.45181,
+      "prob_gt_95": 0.02888,
+      "prob_lt_05": 0.00464
+    },
+    "q2": {
+      "median": 0.4226051512767211,
+      "mean": 0.4524386208868507,
+      "p05": 0.06762793551660391,
+      "p10": 0.10502489938405904,
+      "p90": 0.8562562602394851,
+      "p95": 0.9189288498360482,
+      "prob_gt_50": 0.41981,
+      "prob_gt_95": 0.02663,
+      "prob_lt_05": 0.02901
+    },
+    "q3_ex": {
+      "median": 0.45445374275163086,
+      "mean": 0.48262746529648853,
+      "p05": 0.11898830901699604,
+      "p10": 0.15417960874777972,
+      "p90": 0.8642355675578681,
+      "p95": 0.923328856212265,
+      "prob_gt_50": 0.44915,
+      "prob_gt_95": 0.02877,
+      "prob_lt_05": 0.0
+    },
+    "q3_in": {
+      "median": 0.48961323273946894,
+      "mean": 0.5138164771051098,
+      "p05": 0.1629419196596442,
+      "p10": 0.20103636909413583,
+      "p90": 0.872940232221746,
+      "p95": 0.9283099720358031,
+      "prob_gt_50": 0.48744,
+      "prob_gt_95": 0.0312,
+      "prob_lt_05": 0.0
+    },
+    "perfect_theism": {
+      "median": 0.2023998186935669,
+      "mean": 0.26080968675021193,
+      "p05": 0.013504135290307476,
+      "p10": 0.02628333653953361,
+      "p90": 0.5982428411634099,
+      "p95": 0.6872014906910136,
+      "prob_gt_50": 0.17146,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.1809
+    },
+    "sim": {
+      "median": 0.019028747081757672,
+      "mean": 0.028382000745845345,
+      "p05": 0.0016610399089835351,
+      "p10": 0.0031684037727990385,
+      "p90": 0.06544775010617176,
+      "p95": 0.08691316051083639,
+      "prob_gt_50": 0.0,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.83152
     }
   },
   "thresholds": {

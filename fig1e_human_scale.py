@@ -52,11 +52,11 @@ def make_fig1e():
     ax1.set_title("1 in 100  (10⁻²)", fontsize=10.0, fontweight="bold", color=NAVY, pad=6)
     ax1.set_xlabel("1 copper dot in a 10 × 10 grid\n(immediately visible)", fontsize=8.3, color=TEXT_MUTED, labelpad=6)
 
-    # --- PANEL A2: 1 IN 10,000 (100x100 dot grid) ---
+    # --- PANEL A2: 1 IN 10,000 (TRUE 100x100 = 10,000 dot grid) ---
     ax2 = fig.add_subplot(gs[0, 1])
-    gx2, gy2 = np.meshgrid(np.linspace(0, 1, 50), np.linspace(0, 1, 50))
-    ax2.scatter(gx2.ravel(), gy2.ravel(), s=1.6, color="#CBD5E1", edgecolor="none")
-    # Highlight 1 single pinpoint (representing 1 in 10,000 scale)
+    gx2, gy2 = np.meshgrid(np.linspace(0, 1, 100), np.linspace(0, 1, 100))
+    ax2.scatter(gx2.ravel(), gy2.ravel(), s=0.35, color="#CBD5E1", edgecolor="none")
+    # Highlight 1 single pinpoint out of 10,000
     ax2.scatter([0.63], [0.41], s=14, color=COPPER, zorder=5)
     circ = patches.Circle((0.63, 0.41), 0.085, fill=False, edgecolor=COPPER, linewidth=1.1, linestyle="--")
     ax2.add_patch(circ)
@@ -65,7 +65,7 @@ def make_fig1e():
     ax2.set_xticks([]); ax2.set_yticks([])
     for sp in ax2.spines.values(): sp.set_color(GRID); sp.set_linewidth(1.0)
     ax2.set_title("1 in 10,000  (10⁻⁴)", fontsize=10.0, fontweight="bold", color=NAVY, pad=6)
-    ax2.set_xlabel("Already a microscopic pinpoint\n(still 10,000,000× larger than 1 birth)", fontsize=8.3, color=TEXT_MUTED, labelpad=6)
+    ax2.set_xlabel("1 copper dot in a 100 × 100 grid\n(still 10,000,000× larger than 1 birth)", fontsize=8.3, color=TEXT_MUTED, labelpad=6)
 
     # --- PANEL A3: WHAT 1 IN 10^11 & 10^120 REQUIRE AT THE SAME DOT SIZE ---
     ax3 = fig.add_subplot(gs[0, 2])
@@ -79,7 +79,7 @@ def make_fig1e():
     ax3.text(0.85, 6.7, "Needs 10,000,000 more boxes —\na flat poster covering ~10 football\nfields hiding ONE microscopic dot.", fontsize=8.1, color=TEXT_MUTED)
 
     ax3.text(0.55, 4.3, "• Vacuum energy (1 in 10¹²⁰):", fontsize=8.6, fontweight="bold", color=COPPER)
-    ax3.text(0.85, 2.2, "The poster would be 10³⁵ times\nwider than the entire observable\nuniverse (93 billion light-years).", fontsize=8.1, color=TEXT_MUTED)
+    ax3.text(0.85, 2.2, "The poster would be ~10³⁰ times\nwider than the entire observable\nuniverse (93 billion light-years).", fontsize=8.1, color=TEXT_MUTED)
     ax3.set_xlabel("Why human intuition breaks\npast 1 in 10,000", fontsize=8.3, color=TEXT_MUTED, labelpad=6)
 
     # --- PANEL B: PHYSICAL ANALOGY CARDS (VISCERAL HUMAN-SCALE LADDER) ---
