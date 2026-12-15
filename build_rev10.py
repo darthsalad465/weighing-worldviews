@@ -2097,6 +2097,8 @@ def build():
     add_robustness_section(body)
     from divine_profiles import insert_profiles
     insert_profiles(body, make_para)
+    from hiddenness_context import insert_hiddenness
+    insert_hiddenness(body, make_para, make_heading3, elem_text)
     from source_context import docx_parts as _source_context_parts, add_relationships as _source_context_links
     context_paras, context_links = _source_context_parts(make_para, make_heading2, make_heading3, make_run)
     context_at = find_idx("APPENDIX G")
