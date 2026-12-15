@@ -2096,6 +2096,21 @@ def build():
     apply_rev12_fixes(body)
     add_robustness_section(body)
 
+    # Expand the Chapter 7 comparison without changing any model inputs.
+    madhyamaka_at = find_idx("7.6.6 ")
+    madhyamaka_exchange = [
+        ('Does a world of dependent things need a foundation? ',
+         'The dispute is about what counts as a complete explanation, not whether the universe had a first moment. Even an eternal universe could depend on something more basic. But it does not follow, simply because each thing depends on conditions, that the whole order depends on one further thing that exists in its own right. That inference is the point at issue.'),
+        ('The Madhyamaka challenge. ',
+         'Nāgārjuna links dependent arising to emptiness: things lack an intrinsic nature by which they exist independently (Garfield 1995, ch. 24; Westerhoff 2009, ch. 2). This does not deny ordinary causes. A seed, soil and rain still explain why a plant grows. It denies that such explanations must end in something that explains other things by possessing the very independence denied to everything else. Emptiness is not that final thing under another name.'),
+        ('The reply from contingency. ',
+         'The defender of a necessary foundation can grant every ordinary explanation and still ask why any such order exists. Explaining this plant by those conditions answers a different question from why there is a world with those conditions at all. But the defender owes a further argument: why does answering the larger question require an independently existing ground, rather than a different kind of explanation? Even an argument for a necessary ground would not yet show that it is intelligent.'),
+        ('What this changes. ',
+         'Hold the evidence about order, consciousness and suffering fixed. Would the case for an ultimate ground still seem compelling if dependence by itself did not count in its favor? A reader who accepts the Madhyamaka challenge has reason to withhold that part of the case for a necessary ground, not to discount the rest of the evidence. A reader who rejects it should say why the existence of the whole order calls for an explanation of that kind. Neither answer settles rebirth or karma, and this comparison does not assign a new score.'),
+    ]
+    for offset, (lead, argument) in enumerate(madhyamaka_exchange):
+        body.insert(madhyamaka_at + offset, make_para(argument, lead_bold=lead))
+
     # --- COHESIVE CHAPTER OPENING ART PLATES (CH. 1–11) & 5 ESSENTIAL DIAGRAMS ---
     for ch_num in range(1, 12):
         ch_label = f"CHAPTER  {ch_num:02d}"
