@@ -36,7 +36,7 @@ def main():
         blips = doc.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}blip")
         rids = [b.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"] for b in blips]
         missing_imgs = [(rid, "word/" + rid_map.get(rid, "")) for rid in rids if ("word/" + rid_map.get(rid, "")) not in names]
-        assert len(rids) == 14 and not missing_imgs, f"Image check failed: {len(rids)}, {missing_imgs}"
+        assert len(rids) == 30 and not missing_imgs, f"Image check failed: {len(rids)}, {missing_imgs}"
         print(f"[PASS] All {len(rids)} embedded images exist and resolve cleanly.")
 
         body = doc.find(f"{W}body")

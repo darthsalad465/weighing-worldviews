@@ -432,8 +432,15 @@ for c in chapters:
     blocks = []
     for e in EL[c["start"]:c["end"]]:
         if e.tag == W + "tbl":
+            if ctx.get("pending_img"):
+                name, w, h = ctx.pop("pending_img")
+                blocks.append(f'<div class="fimg cover" data-src="{name}" style="aspect-ratio:{w}/{h}"></div>')
             blocks.append(render_tbl(e, ctx))
         else:
+            # If a chapter art plate (pending_img) is NOT followed by a Figure caption, flush it cleanly
+            if ctx.get("pending_img") and not re.match(r"^Figure\s+\d+[a-z]?\s", plain(e).strip()):
+                name, w, h = ctx.pop("pending_img")
+                blocks.append(f'<div class="fimg cover" data-src="{name}" style="aspect-ratio:{w}/{h}"></div>')
             r = render_p(e, ctx)
             if r:
                 blocks.append(r)

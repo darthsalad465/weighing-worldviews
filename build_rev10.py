@@ -1142,7 +1142,11 @@ def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
 
-    # 1. Register 9 new images in word/media/ and word/_rels/document.xml.rels
+    # 1. Replace cover art with perfected high-resolution wave illustration,
+    #    and register 25 new images (9 original Rev X/XI + 11 chapter plates + 5 chapter diagrams)
+    with open(os.path.join(FIG_DIR, "cover_perfected.png"), "rb") as f:
+        files["word/media/image1.png"] = f.read()
+
     new_images = [
         ("rId101", 101, "image6.png",  os.path.join(FIG_DIR, "fig1b_existence_cascade.png")),
         ("rId102", 102, "image7.png",  os.path.join(FIG_DIR, "fig1c_pedigree_collapse.png")),
@@ -1153,6 +1157,24 @@ def build():
         ("rId107", 107, "image12.png", os.path.join(FIG_DIR, "fig8_monte_carlo_and_ladder.png")),
         ("rId108", 108, "image13.png", os.path.join(FIG_DIR, "fig1d_human_scale_intuition.png")),
         ("rId109", 109, "image14.png", os.path.join(FIG_DIR, "fig9_quantum_wall.png")),
+        # 11 cohesive Chapter Opening Art Plates
+        ("rId110", 110, "image15.png", os.path.join(FIG_DIR, "art_ch01.png")),
+        ("rId111", 111, "image16.png", os.path.join(FIG_DIR, "art_ch02.png")),
+        ("rId112", 112, "image17.png", os.path.join(FIG_DIR, "art_ch03.png")),
+        ("rId113", 113, "image18.png", os.path.join(FIG_DIR, "art_ch04.png")),
+        ("rId114", 114, "image19.png", os.path.join(FIG_DIR, "art_ch05.png")),
+        ("rId115", 115, "image20.png", os.path.join(FIG_DIR, "art_ch06.png")),
+        ("rId116", 116, "image21.png", os.path.join(FIG_DIR, "art_ch07.png")),
+        ("rId117", 117, "image22.png", os.path.join(FIG_DIR, "art_ch08.png")),
+        ("rId118", 118, "image23.png", os.path.join(FIG_DIR, "art_ch09.png")),
+        ("rId119", 119, "image24.png", os.path.join(FIG_DIR, "art_ch10.png")),
+        ("rId120", 120, "image25.png", os.path.join(FIG_DIR, "art_ch11.png")),
+        # 5 Essential Chapter Explanatory Diagrams
+        ("rId121", 121, "image26.png", os.path.join(FIG_DIR, "fig0_bayesian_flow.png")),
+        ("rId122", 122, "image27.png", os.path.join(FIG_DIR, "fig1f_christian_timeline.png")),
+        ("rId123", 123, "image28.png", os.path.join(FIG_DIR, "fig1g_quran_timeline.png")),
+        ("rId124", 124, "image29.png", os.path.join(FIG_DIR, "fig1h_moral_profiles.png")),
+        ("rId125", 125, "image30.png", os.path.join(FIG_DIR, "fig7b_five_family_flip.png")),
     ]
 
     rels_root = ET.fromstring(files["word/_rels/document.xml.rels"])
@@ -2073,6 +2095,75 @@ def build():
     apply_context_moral_revisions(body)
     apply_rev12_fixes(body)
     add_robustness_section(body)
+
+    # --- COHESIVE CHAPTER OPENING ART PLATES (CH. 1–11) & 5 ESSENTIAL DIAGRAMS ---
+    for ch_num in range(1, 12):
+        ch_label = f"CHAPTER  {ch_num:02d}"
+        idx_c = find_idx(ch_label)
+        # Insert chapter art plate directly below the chapter's Heading1 title (idx_c + 2)
+        rid = f"rId{109 + ch_num}"
+        img_name = f"art_ch{ch_num:02d}.png"
+        body.insert(idx_c + 2, make_image_para(rid, 109 + ch_num, img_name, os.path.join(FIG_DIR, img_name)))
+
+    # Figure 0 (Ch. 3, §3.2): Cluster-Capped Bayesian Updating Flow
+    idx_32 = find_idx("3.2 ")
+    fig0_elems = [
+        make_image_para("rId121", 121, "fig0_bayesian_flow.png", os.path.join(FIG_DIR, "fig0_bayesian_flow.png")),
+        make_caption_title("Figure 0   /   How the book weighs worldviews: cluster-capped Bayesian updating"),
+        make_how_to_read(
+            "Starting priors across 23 mutually exclusive branches are updated strictly through six conditionally independent evidence clusters—preventing double-counting across the 71 documented Appendix A propositions—before stress-testing via Equal-5 priors (§10.15) and 100,000 Monte Carlo runs."
+        ),
+    ]
+    for off, el in enumerate(fig0_elems):
+        body.insert(idx_32 + 2 + off, el)
+
+    # Figure 1f (Ch. 5): Early Christian Source Timeline & Nested C0–C4 Tree
+    idx_52 = find_idx("5.2 ")
+    fig1f_elems = [
+        make_image_para("rId122", 122, "fig1f_christian_timeline.png", os.path.join(FIG_DIR, "fig1f_christian_timeline.png")),
+        make_caption_title("Figure 1f   /   Early Christian written attestation window and nested C0–C4 sub-branches"),
+        make_how_to_read(
+            "Panel A maps the approximate dates of the earliest Christian written witnesses from the crucifixion (~30–33 CE) through the 1 Corinthians 15 creed, Paul’s letters, and the four Gospels. Panel B shows how Christianity’s 3.36% starting prior is partitioned across five nested sub-branches (C0–C4), explaining why Nicene Christianity (C2–C4 combined) carries a 1.79% starting prior."
+        ),
+    ]
+    for off, el in enumerate(fig1f_elems):
+        body.insert(idx_52 + off, el)
+
+    # Figure 1g (Ch. 6, §6.3.2): Early Qur'anic Transmission & Manuscript Timeline
+    idx_632_uth = find_idx("Bukhārī 4987")
+    fig1g_elems = [
+        make_image_para("rId123", 123, "fig1g_quran_timeline.png", os.path.join(FIG_DIR, "fig1g_quran_timeline.png")),
+        make_caption_title("Figure 1g   /   Early Qur’anic transmission, ʿUthmānic standardization and surviving manuscripts"),
+        make_how_to_read(
+            "Maps the progression from oral proclamation (610–632 CE) and early Companion codices through the ~650 CE ʿUthmānic standardization bottleneck (shaded copper) to the Birmingham, Sana’a, Tübingen and Topkapı manuscripts, illustrating what standardization preserves and what earlier variation it conceals (§6.3.2)."
+        ),
+    ]
+    for off, el in enumerate(fig1g_elems):
+        body.insert(idx_632_uth + 1 + off, el)
+
+    # Figure 1h (Ch. 8, §8.12.3): Moral Rubric Profiles Across Nine Traditions
+    idx_t40_htr = find_idx("All columns reward higher scores.")
+    fig1h_elems = [
+        make_image_para("rId124", 124, "fig1h_moral_profiles.png", os.path.join(FIG_DIR, "fig1h_moral_profiles.png")),
+        make_caption_title("Figure 1h   /   Illustrative moral rubric totals across nine traditions (Table 40 visualized)"),
+        make_how_to_read(
+            "Visualizes the 8-criterion textual rubric totals from Table 40 (max 24; not entered as a multiplier in Chapter 9). As §8.12.4 and §8.12.5 show, small shifts in criterion weights or historical-contextual reading reverse several rankings."
+        ),
+    ]
+    for off, el in enumerate(fig1h_elems):
+        body.insert(idx_t40_htr + 1 + off, el)
+
+    # Figure 7b (Ch. 10, §10.15): The Five-Family Ranking Reversal at a Glance
+    idx_t65f = find_idx("TABLE  65f")
+    fig7b_elems = [
+        make_image_para("rId125", 125, "fig7b_five_family_flip.png", os.path.join(FIG_DIR, "fig7b_five_family_flip.png")),
+        make_caption_title("Figure 7b   /   The Structural Fairness Audit: how grouping starting priors flips who leads"),
+        make_how_to_read(
+            "Compares Naturalism (navy) against Purposive Ultimate Reality (copper) across four prior groupings from Table 65f. Under Equal-5-Macro-Families, Naturalism drops from 43.1% to 20.1% while Purposive Ultimate Reality overtakes it at 33.8% (+13.7 points)—demonstrating visually that how starting priors are grouped can reverse the headline winner."
+        ),
+    ]
+    for off, el in enumerate(fig7b_elems):
+        body.insert(idx_t65f + 3 + off, el)
 
     # --- AUTOMATIC CONTENTS (TOC FIELD BUILT FROM THE HEADINGS) ---
     make_contents_automatic(body)
