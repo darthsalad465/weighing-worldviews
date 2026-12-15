@@ -28,7 +28,7 @@ from simulation_model import (
     KNOWN_MASS,
 )
 
-DOCX_PATH = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X.docx"
+DOCX_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Weighing_Worldviews_X.docx")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 NAVY = "#0F2437"

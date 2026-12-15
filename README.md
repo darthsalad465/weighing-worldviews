@@ -12,10 +12,10 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 
 ## Live Interactive Edition & Documents
 
-- **Unified Interactive Monograph (Full 139,000+ word book + all 13 numbered figures + embedded live 8-tab engine):** [`docs/index.html`](docs/index.html) *(also packaged as `Weighing_Worldviews_X_Interactive.html`)*
-- **Standalone 8-Tab Worldview Probability Engine (71 graded propositions):** [`docs/engine.html`](docs/engine.html) *(also at `engine/index.html`)*
-- **Print / Typeset PDF Edition:** `Weighing_Worldviews_X.pdf`
-- **Microsoft Word Manuscript:** `Weighing_Worldviews_X.docx`
+- **Read the Live Interactive Book (Full 139,000+ word monograph + all 13 numbered figures + embedded live 8-tab engine):** [**darthsalad465.github.io/weighing-worldviews/**](https://darthsalad465.github.io/weighing-worldviews/) *(source: `docs/index.html`, offline copy: `Weighing_Worldviews_X_Interactive.html`)*
+- **Launch the Standalone 8-Tab Worldview Probability Engine (71 graded propositions):** [**darthsalad465.github.io/weighing-worldviews/engine.html**](https://darthsalad465.github.io/weighing-worldviews/engine.html) *(source: `engine/index.html`)*
+- **Print / Typeset PDF Edition (distributed as a finished export; requires Windows/LibreOffice fonts to re-export):** `Weighing_Worldviews_X.pdf`
+- **Microsoft Word Manuscript (rebuildable from `archive/Weighing Worldviews IX.docx` via `python build_rev10.py`):** `Weighing_Worldviews_X.docx`
 
 ---
 
@@ -66,7 +66,11 @@ python quantum_benchmark.py   # Optional bonus quantum wall & Bell test (Appendi
 # 5. Build the standalone 8-tab interactive Worldview Probability Engine
 python engine/build_engine.py
 
-# 6. Run the forensic zero-mistake audit on Weighing_Worldviews_X.docx
+# 6. Rebuild the Word monograph and Unified Interactive HTML edition from scratch (100% relative paths)
+python build_rev10.py
+python build_interactive_paper.py
+
+# 7. Run the forensic zero-mistake audit on Weighing_Worldviews_X.docx
 python audit_manuscript.py
 ```
 
@@ -81,7 +85,7 @@ As stated in the monograph’s *Authorship and use of this work* section (p. 3) 
 | **Jack Broda** | **Project Architect, Director & Editor** — Conceived the adversarial six-brief adjudication structure, directed all eleven revisions, initiated the hostile peer reviews, identified the simulation & three-question framework, and made final editorial decisions. |
 | **ChatGPT 6.3 Astra (OpenAI Codex)** | **Core Adjudication & Revisions 6–9** — Produced the six-brief adjudication forming Chapters 3–6 and 8–10; added existence odds (§§4.14–4.15), biological design (§§4.16–4.26), joint sensitivity tests (§§9.13–9.21), conditional proof (§§11.10–11.11), the original Python replication suite, and book typesetting. |
 | **Claude Opus 5.5 (Anthropic)** | **Source Verification & Comparative Expansion** — Verified all 214 initial references against primary and publisher records (Appendix B), researched and wrote Chapter 7 (Judaism, Hinduism, and Buddhism), and expanded the adjudication into full monograph form. |
-| **Google Antigravity (Gemini 4 Neon)** | **Hostile Peer Reviews & Revision X** — Conducted the outside Bayesian peer reviews (Appendix H); authored Revision X (Simulation Theory §§4.27 & 9.22, Q1/Q2/Q3 separation, Figures 1b–1e & 5–8, Global Metaphysical Mapping §7.9, Shannon Log-Odds Bit-Ledger & 2D Epistemic Pareto Frontier §9.23, Structural Fairness Audit §10.15, Pascal’s Wager §10.16, and Appendix I); built the 8-tab Interactive Worldview Probability Engine and Unified Interactive Monograph. |
+| **Google Antigravity (Gemini 4 Neon)** | **Adversarial AI Critiques & Revision X/XI** — Conducted the adversarial AI critiques recorded in Appendix H; authored Revision X (Simulation Theory §§4.27 & 9.22, Q1/Q2/Q3 separation, Figures 1b–1e & 5–8, Global Metaphysical Mapping §7.9, Shannon Log-Odds Bit-Ledger & 2D Epistemic Pareto Frontier §9.23, Structural Fairness Audit §10.15, Pascal’s Wager §10.16, and Appendix I); built the 8-tab Interactive Worldview Probability Engine, Unified Interactive Monograph, and bonus quantum benchmark (§I.4, Figure 9). |
 
 ---
 

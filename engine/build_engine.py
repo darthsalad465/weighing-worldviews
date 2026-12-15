@@ -13,7 +13,8 @@ Upgrades in this version:
 import json
 import os
 
-with open("engine/propositions.json", encoding="utf-8") as f:
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+with open(os.path.join(BASE_DIR, "engine", "propositions.json"), encoding="utf-8") as f:
     PROPS_JSON = json.dumps(json.load(f), ensure_ascii=False)
 
 HTML = r"""<!DOCTYPE html>
@@ -175,7 +176,8 @@ HTML = r"""<!DOCTYPE html>
   <div class="preset-bar">
     <span class="preset-label">Try a Viewpoint:</span>
     <button class="btn" onclick="applyPreset('ref')">Paper Baseline</button>
-    <button class="btn" onclick="applyPreset('eq9')">Equal Starting Odds</button>
+    <button class="btn" onclick="applyPreset('eq5')">Equal 5 Macro-Families (Flip!)</button>
+    <button class="btn" onclick="applyPreset('eq9')">Equal 9 Families</button>
     <button class="btn" onclick="applyPreset('theist')">Theist Viewpoint</button>
     <button class="btn" onclick="applyPreset('nat')">Naturalist Viewpoint</button>
     <button class="btn" onclick="applyPreset('bostrom')">High Simulation (20%)</button>
@@ -287,7 +289,10 @@ HTML = r"""<!DOCTYPE html>
           <input type="range" id="s-h" min="0.00" max="1.00" step="0.05" value="1.00" oninput="recalc()">
         </div>
         <label style="font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:8px; margin-top:8px; cursor:pointer;">
-          <input type="checkbox" id="c-eq9" onchange="recalc()"> Give all 9 worldview families equal starting odds (Fairness Audit §10.14)
+          <input type="checkbox" id="c-eq5" onchange="if(this.checked) document.getElementById('c-eq9').checked=false; recalc()"> Equal 5 Macro-Families — flips the ranking! (Fairness Audit §10.15)
+        </label>
+        <label style="font-size:0.84rem; font-weight:600; display:flex; align-items:center; gap:8px; margin-top:6px; cursor:pointer;">
+          <input type="checkbox" id="c-eq9" onchange="if(this.checked) document.getElementById('c-eq5').checked=false; recalc()"> Equal 9 Worldview Families (Fairness Audit §10.15)
         </label>
       </div>
     </div>
@@ -579,6 +584,7 @@ function getInputs() {
     mindAnchor: parseFloat(document.getElementById('s-mind').value),
     painAnchor: parseFloat(document.getElementById('s-pain').value),
     hBio: parseFloat(document.getElementById('s-h').value),
+    eq5: document.getElementById('c-eq5').checked,
     eq9: document.getElementById('c-eq9').checked,
     russMind: parseFloat(document.getElementById('s-m-russ').value),
     simMind: parseFloat(document.getElementById('s-m-sim').value),
@@ -616,7 +622,24 @@ function evaluate(inp) {
     return { name, prior, ord, mind, pain, hid, mech, hist };
   });
 
-  if (inp.eq9) {
+  if (inp.eq5) {
+    const eqShare = KNOWN / 5.0;
+    const natSet = new Set(["Unsimulated physicalist naturalism", "Naturalistic simulation", "Russellian naturalism"]);
+    const limSet = new Set(["Deism", "Limited cosmic mind"]);
+    const impSet = new Set(["Idealism incl. Advaita", "Axiarchism"]);
+    const natOrig = rows.filter(r => natSet.has(r.name)).reduce((a, r) => a + r.prior, 0);
+    const ptOrig = rows.filter(r => PT_SET.has(r.name)).reduce((a, r) => a + r.prior, 0);
+    const limOrig = rows.filter(r => limSet.has(r.name)).reduce((a, r) => a + r.prior, 0);
+    const impOrig = rows.filter(r => impSet.has(r.name)).reduce((a, r) => a + r.prior, 0);
+    const finOrig = rows.filter(r => FINITE_SET.has(r.name)).reduce((a, r) => a + r.prior, 0);
+    rows.forEach(r => {
+      if (natSet.has(r.name)) r.prior = eqShare * (r.prior / natOrig);
+      else if (PT_SET.has(r.name)) r.prior = eqShare * (r.prior / ptOrig);
+      else if (limSet.has(r.name)) r.prior = eqShare * (r.prior / limOrig);
+      else if (impSet.has(r.name)) r.prior = eqShare * (r.prior / impOrig);
+      else r.prior = eqShare * (r.prior / finOrig);
+    });
+  } else if (inp.eq9) {
     const eqShare = KNOWN / 9.0;
     const ptOrig = rows.filter(r => PT_SET.has(r.name)).reduce((a, r) => a + r.prior, 0);
     const finOrig = rows.filter(r => FINITE_SET.has(r.name)).reduce((a, r) => a + r.prior, 0);
@@ -657,17 +680,17 @@ function evaluate(inp) {
   const q2 = pPurp / KNOWN;
   const q3ex = (pPurp + pFin) / KNOWN;
   const q3in = (pPurp + pFin + pSim) / KNOWN;
-  const revOnly = pPT - pm["No specified revelation"];
+  const revOnly = pPT - pm["No specified revelation"] - pm["Vindication only"];
 
   const levels = [
-    ["1. Something deeper than brute physicalism", (KNOWN - pUnsim - pSim) / KNOWN],
-    ["2. Necessary / mental / value foundation", (pPurp + pm["Idealism incl. Advaita"] + pm["Axiarchism"]) / KNOWN],
-    ["3. Mind or consciousness is fundamental", (pPurp + pm["Idealism incl. Advaita"]) / KNOWN],
+    ["1. Mind or consciousness is fundamental (incl. Russellian)", (pPurp + pm["Idealism incl. Advaita"] + pRuss) / KNOWN],
+    ["2. Necessary, value-based or mental non-brute ground", (pPurp + pm["Idealism incl. Advaita"] + pm["Axiarchism"]) / KNOWN],
+    ["3. Non-naturalistic mind is fundamental", (pPurp + pm["Idealism incl. Advaita"]) / KNOWN],
     ["4. Observable universe was created (Q1)", q1],
     ["5. At least one deity exists (Q3)", q3ex],
     ["6. Ultimate reality has a Creator (Q2)", q2],
     ["7. All-good, all-powerful God exists", pPT / KNOWN],
-    ["8. God sent a specific revelation", revOnly / KNOWN],
+    ["8. God sent specific propositional revelation", revOnly / KNOWN],
     ["9. Nicene Christianity specifically", pNic / KNOWN],
   ];
 
@@ -956,8 +979,10 @@ function drawSimChart() {
 }
 
 function applyPreset(p) {
+  document.getElementById('c-eq5').checked = false;
   document.getElementById('c-eq9').checked = false;
   if (p === 'ref') setSliders(1.00, 4.0, 1.38, 1.60, 0.50, 1.00, 1.35, 0.80, 1.50, 1.08, 0.90, 0.85);
+  else if (p === 'eq5') { setSliders(1.00, 4.0, 1.38, 1.60, 0.50, 1.00, 1.35, 0.80, 1.50, 1.08, 0.90, 0.85); document.getElementById('c-eq5').checked = true; }
   else if (p === 'eq9') { setSliders(1.00, 4.0, 1.38, 1.60, 0.50, 1.00, 1.35, 0.80, 1.50, 1.08, 0.90, 0.85); document.getElementById('c-eq9').checked = true; }
   else if (p === 'theist') setSliders(1.50, 2.0, 2.20, 2.10, 0.70, 0.50, 1.25, 0.70, 1.40, 1.05, 0.85, 0.80);
   else if (p === 'nat') setSliders(0.65, 2.0, 1.10, 1.20, 0.30, 1.00, 1.45, 0.80, 1.20, 1.02, 0.85, 0.80);
@@ -1194,7 +1219,9 @@ recalc();
 </html>
 """.replace("__PROPS_JSON__", PROPS_JSON)
 
-os.makedirs("engine", exist_ok=True)
-with open("engine/index.html", "w", encoding="utf-8") as f:
+out_dir = os.path.join(BASE_DIR, "engine")
+os.makedirs(out_dir, exist_ok=True)
+out_path = os.path.join(out_dir, "index.html")
+with open(out_path, "w", encoding="utf-8") as f:
     f.write(HTML)
-print("Built upgraded engine/index.html:", os.path.getsize("engine/index.html"), "bytes")
+print("Built upgraded engine/index.html:", os.path.getsize(out_path), "bytes")
