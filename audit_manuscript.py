@@ -293,6 +293,21 @@ def main():
             assert stale not in ctx, f"Stale §8.12.5 claim still present: {stale}"
         print("[PASS] §8.12 moral tables are internally consistent (Confucian total 18), and §8.12.5 has no em-dashes or withdrawn claims.")
 
+        # 5e. Revision XII consistency: brief counts agree, §10.4 defers to §10.16,
+        #     the Patch Debt score is gone, and the 0.661 product lists its factors.
+        assert "two for and two against" not in full_text, "Preliminaries still say two for and two against"
+        assert "one for and one against each of Christianity, Islam and philosophical naturalism" in full_text
+        assert not any(t.startswith("First, the wager faces") or t.startswith("Third, the wager depends") for t in texts), "§10.4 still duplicates §10.16"
+        t65e = table_after("TABLE  65e ")
+        assert len(t65e[0]) == 6 and "Patch" not in t65e[0], f"Table 65e header is {t65e[0]}"
+        for r in t65e[1:]:
+            assert abs(float(r[1]) + float(r[2].replace("−", "-")) - float(r[3])) < 0.015, f"Table 65e {r[0]}: L_prior + L_surp != L_total"
+        assert "1.08 for order × 0.80 for mind × 0.90 for suffering × 0.85 for mechanisms" in full_text
+        assert abs(1.08 * 0.80 * 0.90 * 0.85 - 0.661) < 0.0005
+        assert abs(2.92 / 0.91 - 3.21) < 0.005
+        assert "Agreement among AI reviewers is not independent confirmation." in full_text
+        print("[PASS] Revision XII fixes present: briefs agree, wager not duplicated, Patch Debt removed, 0.661 and 3.21 explained.")
+
         # 6. Check doubled consecutive words in all Revision X sections
         rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
         doubled = []

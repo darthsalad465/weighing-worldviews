@@ -1,5 +1,5 @@
 """
-Generate Figure 7: The Epistemic Pareto Frontier & Patch-Debt Map (Revision X §9.23).
+Generate Figure 7: The Epistemic Pareto Frontier and bit-cost gap (Revision X §9.23; uniform markers since Revision XII).
 Matches Revision IX/X visual palette: Navy #0F2437, Teal #226E6A, Copper #B36E3B.
 """
 
@@ -67,7 +67,7 @@ def make_fig7():
     for d in top_10:
         is_opt = d["pareto_optimal"]
         c = COPPER if is_opt else TEAL
-        s = 70 + d["patch_debt"] * 75  # marker size reflects Patch Debt!
+        s = 150  # uniform marker size (Patch Debt score removed in Revision XII)
         ax1.scatter([d["l_prior"]], [d["l_surp"]], s=s, color=c, alpha=0.88, edgecolor=NAVY, linewidth=0.9, zorder=5)
         dx, dy = offsets.get(d["family"], (0.12, 0.06))
         short_name = d["family"].replace(" (all)", "").replace(" incl. Advaita", "")
@@ -80,7 +80,7 @@ def make_fig7():
     ax1.set_ylim(-0.68, 1.05)
     ax1.set_xlabel("Upfront complexity cost  L_prior = −log₂(π)  [bits]", fontsize=9.0, fontweight="bold")
     ax1.set_ylabel("Predictive surprise  L_surp = −log₂(LR)  [bits]", fontsize=9.0, fontweight="bold")
-    ax1.set_title("A. Epistemic Pareto Frontier (Bubble Size = Patch Debt)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    ax1.set_title("A. Epistemic Pareto Frontier", fontsize=10.2, fontweight="bold", loc="left", pad=10)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
     ax1.legend(loc="lower left", fontsize=8.0, frameon=True, facecolor="white", edgecolor=GRID)

@@ -10,8 +10,8 @@ Uses the exact Revision X 23-branch partition from simulation_model.py to comput
        - Bit Gap from Leader:        Delta_bits = L_total - min(L_total)  [1 bit = 2:1 odds]
   2. Transparent Decomposition of Complexity into:
        - Base Ontology + Specificity Cost (L_prior)
-       - Explicit Retroactive Patch Debt index (audited qualitative-to-bit estimate
-         of post-hoc auxiliary hypotheses required to absorb awkward evidence)
+       - A descriptive note of the main auxiliary hypotheses each worldview adds
+         (no numerical score; Revision XII removed the unreproducible Patch Debt index)
   3. Exact 2D Epistemic Pareto Frontier:
        - Non-dominated worldviews on (Complexity Cost [bits], Predictive Surprise [bits])
   4. Structural Fairness Audit (§10.14):
@@ -48,24 +48,24 @@ def compute_family_mdl():
 
     # Aggregate into 12 clear comparative worldview families/traditions for the bit-ledger
     families = [
-        ("Unsimulated physicalism", ["Unsimulated physicalist naturalism"], 0.60, "Brute constants/initial entropy; identity or emergence for qualia"),
-        ("Naturalistic simulation", ["Naturalistic simulation"],            1.25, "Base-world fine-tuning + substrate independence + lazy-rendering hiding"),
-        ("Russellian naturalism",   ["Russellian naturalism"],              0.45, "Intrinsic phenomenal properties + combination problem"),
-        ("Perfect theism (all)",    list(PERFECT_THEISM_NAMES),             1.40, "Theodicies for animal/human suffering + divine hiddenness defenses"),
-        ("Deism",                   ["Deism"],                              0.55, "Arbitrary creator indifference / non-intervention boundary"),
-        ("Limited cosmic mind",     ["Limited cosmic mind"],                0.70, "Post-hoc tuning of power/goodness limits to match world"),
-        ("Idealism incl. Advaita",  ["Idealism incl. Advaita"],             0.85, "Local brain-damage dependence of consciousness"),
-        ("Axiarchism",              ["Axiarchism"],                         1.50, "Creative efficacy of abstract value + severe suffering tension"),
-        ("Traditional Buddhism",    ["Traditional Buddhism"],               0.65, "Causal continuity without verified cross-life memory mechanism"),
-        ("Jainism",                 ["Jainism"],                            0.70, "Surviving-subject continuity + traditional cosmology"),
-        ("Nicene Christianity",     list(NICENE_NAMES),                     1.65, "Perfect-theism patches + Trinity/incarnation + textual harmonization"),
-        ("Islam",                   ["Islam"],                              1.75, "Perfect-theism patches + Q 4:157 crucifixion tension + preservation"),
-        ("Judaism (together)",      ["Classical Judaism", "Moderate Judaism"], 1.55, "Perfect-theism patches + Exodus/conquest archaeological gap"),
-        ("Theistic Vedānta",        ["Theistic Vedānta"],                   1.60, "Perfect-theism patches + avatāra history + continuity"),
+        ("Unsimulated physicalism", ["Unsimulated physicalist naturalism"], "Brute constants/initial entropy; identity or emergence for qualia"),
+        ("Naturalistic simulation", ["Naturalistic simulation"],            "Base-world fine-tuning + substrate independence + lazy-rendering hiding"),
+        ("Russellian naturalism",   ["Russellian naturalism"],              "Intrinsic phenomenal properties + combination problem"),
+        ("Perfect theism (all)",    list(PERFECT_THEISM_NAMES),             "Theodicies for animal/human suffering + divine hiddenness defenses"),
+        ("Deism",                   ["Deism"],                              "Arbitrary creator indifference / non-intervention boundary"),
+        ("Limited cosmic mind",     ["Limited cosmic mind"],                "Post-hoc tuning of power/goodness limits to match world"),
+        ("Idealism incl. Advaita",  ["Idealism incl. Advaita"],             "Local brain-damage dependence of consciousness"),
+        ("Axiarchism",              ["Axiarchism"],                         "Creative efficacy of abstract value + severe suffering tension"),
+        ("Traditional Buddhism",    ["Traditional Buddhism"],               "Causal continuity without verified cross-life memory mechanism"),
+        ("Jainism",                 ["Jainism"],                            "Surviving-subject continuity + traditional cosmology"),
+        ("Nicene Christianity",     list(NICENE_NAMES),                     "Perfect-theism patches + Trinity/incarnation + textual harmonization"),
+        ("Islam",                   ["Islam"],                              "Perfect-theism patches + Q 4:157 crucifixion tension + preservation"),
+        ("Judaism (together)",      ["Classical Judaism", "Moderate Judaism"], "Perfect-theism patches + Exodus/conquest archaeological gap"),
+        ("Theistic Vedānta",        ["Theistic Vedānta"],                   "Perfect-theism patches + avatāra history + continuity"),
     ]
 
     ledger = []
-    for label, members, patch_debt, patch_note in families:
+    for label, members, patch_note in families:
         prior = sum(row_map[m]["prior"] for m in members)
         weighted = sum(row_map[m]["weighted"] for m in members)
         avg_lr = weighted / prior
@@ -82,7 +82,6 @@ def compute_family_mdl():
             "l_prior": l_prior,
             "l_surp": l_surp,
             "l_total": l_total,
-            "patch_debt": patch_debt,
             "patch_note": patch_note,
         })
 
@@ -238,9 +237,9 @@ def main():
     fairness = compute_equal_family_fairness_test()
 
     print("=== MDL BIT-LEDGER (REVISION X) ===")
-    print(f"{'Worldview / Tradition':26s} | {'L_prior':7s} | {'L_surp':7s} | {'L_total':7s} | {'Delta':6s} | {'Patch':5s} | {'Post%':6s}")
+    print(f"{'Worldview / Tradition':26s} | {'L_prior':7s} | {'L_surp':7s} | {'L_total':7s} | {'Delta':6s} | {'Post%':6s}")
     for x in ledger:
-        print(f"{x['family']:26s} | {x['l_prior']:7.2f} | {x['l_surp']:+7.2f} | {x['l_total']:7.2f} | {x['delta_bits']:6.2f} | {x['patch_debt']:5.2f} | {x['posterior']*100:5.2f}%")
+        print(f"{x['family']:26s} | {x['l_prior']:7.2f} | {x['l_surp']:+7.2f} | {x['l_total']:7.2f} | {x['delta_bits']:6.2f} | {x['posterior']*100:5.2f}%")
 
     print("\n=== EPISTEMIC PARETO FRONTIER (10 EXCLUSIVE FAMILIES) ===")
     for x in top_10:
@@ -266,9 +265,9 @@ def main():
 
     with open("outputs/mdl_ledger.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["Family", "Prior", "Avg_LR", "Posterior", "L_prior_bits", "L_surp_bits", "L_total_bits", "Delta_bits", "Patch_debt_bits"])
+        w.writerow(["Family", "Prior", "Avg_LR", "Posterior", "L_prior_bits", "L_surp_bits", "L_total_bits", "Delta_bits", "Auxiliary_hypotheses"])
         for x in ledger:
-            w.writerow([x["family"], f"{x['prior']:.5f}", f"{x['avg_lr']:.5f}", f"{x['posterior']:.5f}", f"{x['l_prior']:.2f}", f"{x['l_surp']:.2f}", f"{x['l_total']:.2f}", f"{x['delta_bits']:.2f}", f"{x['patch_debt']:.2f}"])
+            w.writerow([x["family"], f"{x['prior']:.5f}", f"{x['avg_lr']:.5f}", f"{x['posterior']:.5f}", f"{x['l_prior']:.2f}", f"{x['l_surp']:.2f}", f"{x['l_total']:.2f}", f"{x['delta_bits']:.2f}", x["patch_note"]])
 
     with open("outputs/mdl_and_fairness.json", "w", encoding="utf-8") as f:
         json.dump({"ledger": ledger, "fairness": fairness}, f, indent=2)
