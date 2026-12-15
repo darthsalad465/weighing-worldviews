@@ -8,6 +8,8 @@ the browser Atlas Editor) without touching any HTML or JavaScript!
 
 import json
 import os
+import re
+from decimal import Decimal, ROUND_HALF_UP
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -36,7 +38,7 @@ LANGUAGES = {
             "all_groups": "All Territories",
             "zoom_fit": "Fit Map",
             "sound_fx": "Chimes",
-            "disclaimer": "Comparative scale only — not objective truth measurements. Click any glowing node to explore & listen.",
+            "disclaimer": "Comparative scale only — not objective truth measurements. Click any glowing node to explore & listen. Summaries are rounded; the detail panel gives exact figures.",
             "connections": "Connected To",
             "section_ref": "Book Section",
             "metric": "Key Figure",
@@ -79,7 +81,7 @@ LANGUAGES = {
             "all_groups": "Todos los Territorios",
             "zoom_fit": "Ajustar Mapa",
             "sound_fx": "Sonidos",
-            "disclaimer": "Escala comparativa únicamente, no mediciones objetivas de verdad. Haz clic en cualquier nodo para explorar y escuchar.",
+            "disclaimer": "Escala comparativa únicamente, no mediciones objetivas de verdad. Haz clic en cualquier nodo para explorar y escuchar. Los resúmenes están redondeados; el panel de detalle da las cifras exactas.",
             "connections": "Conectado Con",
             "section_ref": "Sección del Libro",
             "metric": "Dato Clave",
@@ -122,7 +124,7 @@ LANGUAGES = {
             "all_groups": "Tous les Territoires",
             "zoom_fit": "Ajuster",
             "sound_fx": "Carillons",
-            "disclaimer": "Échelle comparative uniquement — pas une mesure objective de vérité. Cliquez sur un nœud pour explorer et écouter.",
+            "disclaimer": "Échelle comparative uniquement — pas une mesure objective de vérité. Cliquez sur un nœud pour explorer et écouter. Les résumés sont arrondis ; le panneau de détail donne les chiffres exacts.",
             "connections": "Connecté à",
             "section_ref": "Section du Livre",
             "metric": "Chiffre Clé",
@@ -165,7 +167,7 @@ LANGUAGES = {
             "all_groups": "Alle Bereiche",
             "zoom_fit": "Einpassen",
             "sound_fx": "Klänge",
-            "disclaimer": "Nur eine Vergleichsskala — keine objektive Wahrheitsmessung. Klicken Sie auf einen Knoten zum Erkunden & Anhören.",
+            "disclaimer": "Nur eine Vergleichsskala — keine objektive Wahrheitsmessung. Klicken Sie auf einen Knoten zum Erkunden & Anhören. Zusammenfassungen sind gerundet; das Detailfeld zeigt die genauen Werte.",
             "connections": "Verbunden mit",
             "section_ref": "Buchabschnitt",
             "metric": "Kennzahl",
@@ -208,7 +210,7 @@ LANGUAGES = {
             "all_groups": "Todos os Territórios",
             "zoom_fit": "Ajustar",
             "sound_fx": "Sons",
-            "disclaimer": "Apenas escala comparativa — não medições objetivas de verdade. Clique em qualquer nó para explorar e ouvir.",
+            "disclaimer": "Apenas escala comparativa — não medições objetivas de verdade. Clique em qualquer nó para explorar e ouvir. Os resumos são arredondados; o painel de detalhes mostra os valores exatos.",
             "connections": "Conectado a",
             "section_ref": "Seção do Livro",
             "metric": "Dado Principal",
@@ -251,7 +253,7 @@ LANGUAGES = {
             "all_groups": "Tutti i Territori",
             "zoom_fit": "Adatta",
             "sound_fx": "Suoni",
-            "disclaimer": "Solo scala comparativa — non misurazioni oggettive di verità. Clicca un nodo per esplorare e ascoltare.",
+            "disclaimer": "Solo scala comparativa — non misurazioni oggettive di verità. Clicca un nodo per esplorare e ascoltare. I riassunti sono arrotondati; il pannello dei dettagli riporta i valori esatti.",
             "connections": "Collegato a",
             "section_ref": "Sezione del Libro",
             "metric": "Dato Chiave",
@@ -294,7 +296,7 @@ LANGUAGES = {
             "all_groups": "全部领域",
             "zoom_fit": "适应屏幕",
             "sound_fx": "音效",
-            "disclaimer": "仅为比较尺度，并非客观真理测量。点击任意发光节点即可探索并收听语音讲解。",
+            "disclaimer": "仅为比较尺度，并非客观真理测量。点击任意发光节点即可探索并收听语音讲解。摘要中的数字已四舍五入；详情面板给出精确数值。",
             "connections": "关联节点",
             "section_ref": "书中章节",
             "metric": "核心数据",
@@ -337,7 +339,7 @@ LANGUAGES = {
             "all_groups": "جميع المجالات",
             "zoom_fit": "ملاءمة الخريطة",
             "sound_fx": "نغمات",
-            "disclaimer": "مقياس مقارن فقط وليس قياساً موضوعياً للحقيقة. انقر على أي عقدة للاستكشاف والاستماع.",
+            "disclaimer": "مقياس مقارن فقط وليس قياساً موضوعياً للحقيقة. انقر على أي عقدة للاستكشاف والاستماع. الأرقام في الملخصات مقرّبة، ولوحة التفاصيل تعرض القيم الدقيقة.",
             "connections": "مرتبط بـ",
             "section_ref": "قسم الكتاب",
             "metric": "الرقم الرئيسي",
@@ -369,7 +371,25 @@ GROUPS = [
     {"id": "meta",       "color": "#F4D35E", "cx": 0,    "cy": -420, "label": {"en": "Fairness, AI Audit & Peace", "es": "Equidad, Auditoría IA y Paz", "fr": "Équité, Audit IA & Paix", "de": "Fairness, KI-Audit & Frieden", "pt": "Equidade, Auditoria IA e Paz", "it": "Equità, Audit IA e Pace", "zh": "公平性、AI审计与谦卑", "ar": "الإنصاف والتدقيق والتواضع"}},
 ]
 
+_PCT = re.compile(r"~?(\d+)[.,](\d{2})(\s?%)")
+
+
+def round_pct(text):
+    """Round two-decimal percentages (42.96%, 42,96 %) to whole ones (~43%).
+
+    Badges and summaries are the headline layer, and the inputs behind them are
+    judgments, so they show whole percentages. The English detail panel keeps
+    the exact figures so they can be checked against the book and the engine.
+    """
+    def sub(m):
+        whole = int(Decimal(f"{m.group(1)}.{m.group(2)}").quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        return f"~{whole}{m.group(3)}"
+    return _PCT.sub(sub, text)
+
+
 def node(nid, group, x, y, r, metric, section, title, summary, detail_en, connections):
+    metric = round_pct(metric)
+    summary = {lang: round_pct(text) for lang, text in summary.items()}
     return {
         "id": nid,
         "group": group,

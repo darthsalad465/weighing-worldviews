@@ -486,9 +486,9 @@ def replace_across_runs(p, old, new):
 REV11_TEXT_FIXES = [
     # 1. Naturalism's lead: call it slight, as §3.2.6 defines the term.
     ("There are two comparisons here. Naturalism has the largest named family share.",
-     "There are two comparisons here. Naturalism has the largest named family share, but by the standard in §3.2.6 its lead over the purposive family is slight, because reasonable changes to central assumptions reverse it.", 1),
+     "There are two comparisons here. Naturalism has the largest named family share, but by the standard in §3.2.6 its lead over the purposive family is slight, because reasonable changes to central assumptions reverse it. Figures in this chapter are rounded to whole percentages because the inputs are judgments; §9.22 and Appendix I give the exact values so that each calculation can be checked.", 1),
     ("The difference is substantial within this model. It remains sensitive to what a good creator would be expected to prevent.",
-     "Against perfect theism alone the gap is wider, 24.2 points. It narrows most when less weight is given to what a good creator would be expected to prevent: with no penalty for suffering in the engine, naturalism receives 34.45% and perfect theism 30.23%.", 1),
+     "Against perfect theism alone the gap is wider, about 24 points. It narrows most when less weight is given to what a good creator would be expected to prevent: with no penalty for suffering in the engine, naturalism receives about 34% and perfect theism about 30%.", 1),
     ("Which account leads? Naturalism as a family. The ranking of religions changes with the boundaries of each hypothesis. A clear family lead is compatible with substantial uncertainty about the truth of any complete view.",
      "Which account leads? Naturalism as a family, by a slight margin in the sense of §3.2.6: the reasonable changes named in §11.1 put the purposive family ahead. The ranking of religions changes with the boundaries of each hypothesis. A slight family lead is compatible with substantial uncertainty about the truth of any complete view.", 1),
     ("Naturalism has a clear numerical lead over perfect theism here, but the evidence does not settle a complete worldview.",
@@ -496,22 +496,31 @@ REV11_TEXT_FIXES = [
     ("First as a family, clear lead held with low confidence",
      "First as a family, slight lead held with low confidence", 1),
     ("For the naturalist reader. Naturalism leads perfect theism by 25.3 percentage points and the purposive family by 8.3.",
-     "For the naturalist reader. Naturalism leads perfect theism by 24.2 percentage points and the purposive family by 7.0, a slight lead that reasonable changes reverse (§11.1).", 1),
+     "For the naturalist reader. Naturalism leads perfect theism by about 24 percentage points and the purposive family by about 7, a slight lead that reasonable changes reverse (§11.1).", 1),
     # 2. Revision IX figures that were still presented as current.
     ("With readings mixed, Islam receives 1.19%. Removing the conflict over execution raises it to 2.35%.",
-     "With readings mixed, Islam receives 1.21%. Removing the conflict over execution raises it to 2.38% (1.19% and 2.35% in Revision IX).", 1),
+     "With readings mixed, Islam receives about 1%. Removing the conflict over execution roughly doubles it, to about 2%.", 1),
     ("The classical and moderate branches together receive 1.76%, above either Islam or Nicene Christianity separately.",
-     "The classical and moderate branches together receive 1.79% (1.76% in Revision IX), above either Islam or Nicene Christianity separately.", 1),
+     "The classical and moderate branches together receive about 2%, above either Islam or Nicene Christianity separately.", 1),
     ("A broader divine vindication of Jesus, including prophetic and Nicene branches, receives 3.41%.",
-     "A broader divine vindication of Jesus, including prophetic and Nicene branches, receives 3.46% (3.41% in Revision IX).", 1),
+     "A broader divine vindication of Jesus, including prophetic and Nicene branches, receives about 3%.", 1),
     ("The revised analysis retains 42.39% as a reproducible reference for any deity. Separating half the old log penalty and assigning equal biological predictions gives 44.27%.",
-     "The revised analysis retains 42.39% as a reproducible reference for any deity (43.09% in the Revision X ledger of §9.22). Separating half the old log penalty and assigning equal biological predictions gives 44.27% (44.98% in Revision X).", 1),
+     "The revised analysis retains about 42% as a reproducible reference for any deity (about 43% in the Revision X ledger of §9.22). Separating half the old log penalty and assigning equal biological predictions gives about 44% (about 45% in Revision X).", 1),
     ("The baseline gives perfect theism 18.6% against 43.9% for naturalism.",
      "The baseline gives perfect theism 18.9% against 43.1% for naturalism (18.6% against 43.9% in Revision IX).", 1),
     ("Strongly disfavored overall at 1.23%.", "Strongly disfavored overall at 1.25%.", 1),
     ("Strongly disfavored overall at 1.19%.", "Strongly disfavored overall at 1.21%.", 1),
     ("The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change.",
      "The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change. These tables, and those in §§9.12–9.21, were computed with the Revision IX model. Section 9.22 adds naturalistic simulation, which moves naturalism from 43.90% to 43.13% and any deity from 42.39% to 43.09%; every other family share moves by less than one point at the reference inputs. Current figures are in §9.22 and Chapter 11.", 1),
+    # 5. Summary places round to whole percentages, because the inputs are
+    #    judgments. Chapter 9, the appendices and the engine keep exact figures
+    #    so every calculation can be checked.
+    ("And it must state the result in a form that a reader can check, dispute and revise.",
+     "And it must state the result in a form that a reader can check, dispute and revise. For that reason this chapter, like Appendix I, gives results to two decimal places; the inputs are judgments and are not that precise, so the Abstract and Chapter 11 round them to whole percentages.", 1),
+    ("leaves naturalism at 43.4% and theism at 22.0% in the skeptical test.",
+     "leaves naturalism at about 43% and theism at about 22% in the skeptical test.", 1),
+    ("Removing the mechanisms factor raises the broad estimate to 45.1% (§9.14).",
+     "Removing the mechanisms factor raises the broad estimate to about 45% (§9.14).", 1),
     # 4. "Dissertation" no longer names the book itself (it was never submitted
     #    for a degree). The §10.9 heading keeps the word because it quotes an objection.
     ("How to read this dissertation", "How to read this book", 2),
@@ -696,7 +705,7 @@ def build():
     replace_para_text(
         body[idx_abs],
         elem_text(body[idx_abs]),
-        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Naturalism’s lead of 7.0 points over the purposive family is slight in the sense defined in §3.2.6, because reasonable changes to central assumptions reverse it (§11.1). The ranking is sensitive to how the starting priors are grouped (§10.15): with five equal macro-families, naturalism falls from 43.13% to 20.10% and purposive ultimate reality leads at 33.81% (Q1 = 38.64%, Q2 = 37.15%), while with three equal macro-families naturalism keeps the lead at 33.76% to 25.62% (Q1 = 30.66%, Q2 = 28.16%). Changing how starting probabilities are grouped can therefore decide which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
+        "In the unified Revision X distribution, which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%), naturalism leads with about 43%, perfect theism receives about 19% and purposive ultimate views together about 36%. Across the eight simulation scenarios of §9.22, naturalism stays between about 40% and 45%. Each particular religion receives far less: Nicene Christianity, Islam and theistic Vedānta about 1% each, Judaism together about 2% and traditional Buddhism about 2%. No complete worldview holds a majority. Naturalism’s lead of about 7 points over the purposive family is slight in the sense defined in §3.2.6, because reasonable changes to central assumptions reverse it (§11.1). The ranking is sensitive to how the starting priors are grouped (§10.15): with five equal macro-families, naturalism falls from about 43% to about 20% and purposive ultimate reality leads with about 34%, while with three equal macro-families naturalism keeps the lead, about 34% to 26%. Changing how starting probabilities are grouped can therefore decide which side leads. Separating three previously conflated questions gives about 43% for intentional creation of our observable universe (Q1), about 40% for an intelligent foundation of ultimate reality (Q2), and about 43% for at least one deity excluding simulators (Q3), or about 46% if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by about a quarter of a bit. Across 100,000 Monte Carlo draws (Appendix I), small independent changes to the inputs keep Q1–Q3 in the contested middle, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% band for Q1 to roughly 15%–87%, with about 3% of draws above 95%. These figures are rounded because the inputs are judgments; Chapter 9 and Appendix I give them to two decimal places only so that each calculation can be checked. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
     )
 
     # --- CHAPTER 1 (§1.8): AUTHOR'S PERSONAL STANDPOINT DISCLOSURE ---
@@ -1147,33 +1156,33 @@ def build():
     replace_para_text(
         body[idx_11_nat],
         "Naturalism receives 43.9% and perfect theism 18.6%. The physicalist component alone receives 33.6%.",
-        "In the unified Revision X ledger (§9.22), naturalism receives 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism) and perfect theism 18.92% (compared with 43.90% and 18.62% in Revision IX before splitting simulation).",
+        "In the unified Revision X ledger (§9.22), naturalism receives about 43% (about 30% unsimulated physicalism, 3% naturalistic simulation and 10% Russellian naturalism) and perfect theism about 19%, almost the same as in Revision IX before simulation was split off. Across the eight simulation scenarios of §9.22, naturalism stays between about 40% and 45%.",
     )
     idx_11_purp = find_idx("Theism, deism and a limited creator together receive 35.6%.")
     replace_para_text(
         body[idx_11_purp],
         "Theism, deism and a limited creator together receive 35.6%. This purposive family overtakes naturalism in one cell of §9.8.3.",
-        "Theism, deism and a limited creator together receive 36.18% (35.59% in Revision IX), 7.0 points behind naturalism. By the standard in §3.2.6 this is a slight lead, because reasonable changes to central assumptions reverse it: doubling the theistic prior (Table 45), the cell A = 3, B = 1.5 of §9.8.3, five equal macro-families as starting priors (§10.15, 33.81% against 20.10%) and, in the engine, a suffering factor of 0.70 instead of 0.50 for perfect theism (41.31% against 39.09%). Other reasonable changes widen it, such as doubling the naturalist prior (Table 45) or a suffering factor of 0.25 (50.12% against 27.29%).",
+        "Theism, deism and a limited creator together receive about 36%, about 7 points behind naturalism. By the standard in §3.2.6 this is a slight lead, because reasonable changes to central assumptions reverse it: doubling the theistic prior (Table 45), the cell A = 3, B = 1.5 of §9.8.3, five equal macro-families as starting priors (§10.15, about 34% against 20%) and, in the engine, a suffering factor of 0.70 instead of 0.50 for perfect theism (about 41% against 39%). Other reasonable changes widen it, such as doubling the naturalist prior (Table 45) or a suffering factor of 0.25 (about 50% against 27%).",
     )
     idx_11_nic = find_idx("Nicene Christianity receives 1.23%.")
-    replace_para_text(body[idx_11_nic], "Nicene Christianity receives 1.23%.", "Nicene Christianity receives 1.25% (1.23% in Revision IX).")
+    replace_para_text(body[idx_11_nic], "Nicene Christianity receives 1.23%.", "Nicene Christianity receives about 1%.")
     idx_11_isl = find_idx("Islam and theistic Vedānta each receive 1.19%.")
-    replace_para_text(body[idx_11_isl], "Islam and theistic Vedānta each receive 1.19%.", "Islam and theistic Vedānta each receive 1.21% (1.19% in Revision IX).")
+    replace_para_text(body[idx_11_isl], "Islam and theistic Vedānta each receive 1.19%.", "Islam and theistic Vedānta each receive about 1%.")
     idx_11_jud = find_idx("Judaism receives 1.76% together")
-    replace_para_text(body[idx_11_jud], "Judaism receives 1.76% together, with moderate Judaism at 0.99% and classical Judaism at 0.77%.", "Judaism receives 1.79% together, with moderate Judaism at 1.01% and classical Judaism at 0.78% (1.76% in Revision IX).")
+    replace_para_text(body[idx_11_jud], "Judaism receives 1.76% together, with moderate Judaism at 0.99% and classical Judaism at 0.77%.", "Judaism receives about 2% together, with moderate and classical Judaism about 1% each.")
     idx_11_bud = find_idx("Traditional Buddhism receives 2.03% and Jainism 0.96%.")
-    replace_para_text(body[idx_11_bud], "Traditional Buddhism receives 2.03% and Jainism 0.96%.", "Traditional Buddhism receives 2.06% and Jainism 0.97% (2.03% and 0.96% in Revision IX).")
+    replace_para_text(body[idx_11_bud], "Traditional Buddhism receives 2.03% and Jainism 0.96%.", "Traditional Buddhism receives about 2% and Jainism about 1%.")
 
     idx_11_4_god = find_idx("Does any god exist? The reference answer is about 42%")
     replace_para_text(
         body[idx_11_4_god],
         "The reference answer is about 42% for at least one and 58% for none. Keeping the named classifications fixed and varying just the unresolved 9% puts the first figure between 38.6% and 47.6%.",
-        "The reference answer is about 43% for at least one and 57% for none (43.09% in §9.22; 42.39% in Revision IX). Keeping the named classifications fixed and varying just the unresolved 9% puts the first figure between 39.2% and 48.2%.",
+        "The reference answer is about 43% for at least one and 57% for none (§9.22). Keeping the named classifications fixed and varying just the unresolved 9% puts the first figure between about 39% and 48%.",
     )
     replace_para_text(
         body[idx_11_4_god],
         "Perfect theism is a narrower claim at 18.6%.",
-        "Perfect theism is a narrower claim at 18.9% (18.6% in Revision IX). Once naturalistic simulation is separated in §9.22, the question splits into three: observable universe intentionally created (Q1: 43.0%, or 44.9% with the biological split), ultimate reality grounded in intelligence (Q2: 39.8% / 41.8%), and at least one deity (Q3: 43.1% excluding simulators, or 46.3% if simulators count as creator-deities).",
+        "Perfect theism is a narrower claim at about 19%. Once naturalistic simulation is separated in §9.22, the question splits into three: observable universe intentionally created (Q1: about 43%, or 45% with the biological split), ultimate reality grounded in intelligence (Q2: about 40%, or 42%), and at least one deity (Q3: about 43% excluding simulators, or 46% if simulators count as creator-deities). Under the correlated uncertainty analysis of Appendix I each answer has a wide 10%–90% band, about 15% to 87% for Q1 (Table 86).",
     )
 
     idx_app_a = find_idx("APPENDIX A")
@@ -1183,7 +1192,7 @@ def build():
             "The tenth revision closes a major conceptual gap in the earlier editions by examining the simulation hypothesis (§4.27) and expanding the visual treatment of cosmic-to-personal rarity (§§4.14–4.15). Two overarching lessons emerge. First, the staggering small numbers of human existence—from vacuum energy (10⁻¹²⁰) and Penrose’s initial-entropy ratio (10⁻¹⁰¹²³) to ten-generation pedigrees (10⁻¹⁴⁸⁹⁹)—belong to distinct reference classes and cannot be collapsed into a single argument; retrospective personal specificity cancels out of the likelihood ratio entirely, while independently specified cosmic preconditions remain live but measure-sensitive."
         ),
         make_para(
-            "Second, simulated existence exposes an architectural distinction between local cosmic creation and ultimate metaphysics. Even if decisive evidence tomorrow proved that our observable universe was deliberately programmed, that discovery would resolve Q1 (intentional creation of our universe) while leaving Q2 (whether ultimate base reality has an intelligent foundation) open. Separating Q1 (42.96%), Q2 (39.76%) and Q3 (43.09% excluding simulators; 46.30% including them) prevents a single percentage from concealing how much of the verdict depends on base-level metaphysics versus local cosmic engineering."
+            "Second, simulated existence exposes an architectural distinction between local cosmic creation and ultimate metaphysics. Even if decisive evidence tomorrow proved that our observable universe was deliberately programmed, that discovery would resolve Q1 (intentional creation of our universe) while leaving Q2 (whether ultimate base reality has an intelligent foundation) open. Separating Q1 (about 43%), Q2 (about 40%) and Q3 (about 43% excluding simulators, 46% including them) prevents a single percentage from concealing how much of the verdict depends on base-level metaphysics versus local cosmic engineering."
         ),
         make_para("God bless you all. — Jack Broda"),
     ]

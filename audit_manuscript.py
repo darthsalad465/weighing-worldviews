@@ -178,6 +178,40 @@ def main():
             assert nc in all_text, f"Numerical mismatch / missing value: {nc}"
         print(f"[PASS] All {len(num_checks)} cross-checked model outputs match manuscript text to the exact decimal.")
 
+        # 5b. Summary places (Abstract and Chapter 11) give whole percentages.
+        #     Each rounded headline must equal its exact model output, and no
+        #     two-decimal percentage may appear there.
+        def pct(x):
+            return f"about {int(x * 100 + 0.5)}%"
+        ref = sim_data["rev10_ref"]
+        eq5 = mdl_data["fairness"].get("equal_5_macro", {})
+        abstract = next(p for p in paras if p.startswith("In the unified Revision X distribution"))
+        ch11 = "\n".join(paras[paras.index("Conclusions"):paras.index("APPENDIX A")])
+        rounded_checks = [
+            (abstract, f"naturalism leads with {pct(ref['naturalism_all'])}"),
+            (abstract, f"perfect theism receives {pct(ref['perfect_theism'])}"),
+            (abstract, f"purposive ultimate views together {pct(ref['purposive_ultimate'])}"),
+            (abstract, f"{pct(ref['q1_prop'])} for intentional creation"),
+            (abstract, f"{pct(ref['q2_prop'])} for an intelligent foundation"),
+            (abstract, f"{pct(ref['q3_prop'])} for at least one deity"),
+            (abstract, f"{pct(sim_data['rev10_sim_deity']['q3_prop'])} if creator-simulators count"),
+            (ch11, f"naturalism receives {pct(ref['naturalism_all'])}"),
+            (ch11, f"perfect theism {pct(ref['perfect_theism'])}"),
+            (ch11, f"together receive {pct(ref['purposive_ultimate'])}"),
+            (ch11, f"Q1: {pct(ref['q1_prop'])}"),
+            (ch11, f"Q2: {pct(ref['q2_prop'])}"),
+            (ch11, f"Q3: {pct(ref['q3_prop'])}"),
+        ]
+        if eq5:
+            rounded_checks.append((abstract, f"naturalism falls from {pct(ref['naturalism_all'])} to {pct(eq5['naturalism_all'])}"))
+        sens = [r["nat_pct"] for r in sim_data["sensitivity"]]
+        rounded_checks.append((abstract, f"between {pct(min(sens) / 100)} and {int(max(sens) + 0.5)}%"))
+        for text, phrase in rounded_checks:
+            assert phrase in text, f"Rounded headline missing or not matching model output: {phrase}"
+        two_dec = re.findall(r"\d+\.\d\d?\s?%", abstract + "\n" + ch11)
+        assert not two_dec, f"Decimal percentages left in Abstract or Chapter 11: {two_dec}"
+        print(f"[PASS] All {len(rounded_checks)} rounded headlines in the Abstract and Chapter 11 match the exact model outputs; no decimal percentages there.")
+
         # 6. Check doubled consecutive words in all Revision X sections
         rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
         doubled = []

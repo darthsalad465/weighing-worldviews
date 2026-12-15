@@ -389,7 +389,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 </aside>
 
 <footer>
-  <span id="ui-disclaimer">Comparative scale only — not objective truth measurements. Click any glowing node to explore &amp; listen.</span>
+  <span id="ui-disclaimer">Comparative scale only — not objective truth measurements. Click any glowing node to explore &amp; listen. Summaries are rounded; the detail panel gives exact figures.</span>
   <div class="zoom-controls">
     <button class="btn" onclick="zoomBy(1.22)">+</button>
     <button class="btn" onclick="zoomBy(0.82)">−</button>
@@ -777,7 +777,8 @@ function speakText(text, onEnd) {
     return;
   }
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  // Rounded figures show as ~43%; speak them without the tilde.
+  const u = new SpeechSynthesisUtterance(text.replace(/~/g, ''));
   const bcp = DATA.languages[LANG].speech;
   u.lang = bcp;
   const v = pickVoice(bcp);
