@@ -512,6 +512,22 @@ REV11_TEXT_FIXES = [
     ("Strongly disfavored overall at 1.19%.", "Strongly disfavored overall at 1.21%.", 1),
     ("The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change.",
      "The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change. These tables, and those in §§9.12–9.21, were computed with the Revision IX model. Section 9.22 adds naturalistic simulation, which moves naturalism from 43.90% to 43.13% and any deity from 42.39% to 43.09%; every other family share moves by less than one point at the reference inputs. Current figures are in §9.22 and Chapter 11.", 1),
+    # 4. "Dissertation" no longer names the book itself (it was never submitted
+    #    for a degree). The §10.9 heading keeps the word because it quotes an objection.
+    ("How to read this dissertation", "How to read this book", 2),
+    ("This dissertation was prepared by Jack Broda", "This monograph was prepared by Jack Broda", 1),
+    ("This dissertation compares philosophical naturalism", "This monograph compares philosophical naturalism", 1),
+    ("This dissertation asks a comparative question instead.", "This study asks a comparative question instead.", 1),
+    ("The core of this dissertation began as an exercise", "The core of this book began as an exercise", 1),
+    ("The first version of this dissertation kept that verdict", "The first version of this study kept that verdict", 1),
+    ("A reader who finishes this dissertation unconvinced", "A reader who finishes this book unconvinced", 1),
+    ("This dissertation tries to fill part of that gap.", "This study tries to fill part of that gap.", 1),
+    ("The source analysis on which this dissertation is built", "The source analysis on which this monograph is built", 1),
+    ("the method of this dissertation tries to keep", "the method of this study tries to keep", 1),
+    ("a mean probability for this dissertation’s hypotheses", "a mean probability for the hypotheses compared here", 1),
+    ("This dissertation asked which account of ultimate reality", "This study asked which account of ultimate reality", 1),
+    ("Their contents are reported in this dissertation from", "Their contents are reported here from", 1),
+    ("B.7 Sources added for this dissertation", "B.7 Sources added for this monograph", 1),
     # 3. Scripts cited by earlier editions that are not in the repository.
     ("Replication. The odds function in model.py prints the unrounded numerical checks for the main examples.",
      "Replication. The earlier script that printed unrounded checks for these examples (model.py) is not included in this repository, so each example is checked from the arithmetic shown in the text.", 1),
@@ -1355,7 +1371,7 @@ def build():
             [600, 2100, 6603],
         ),
         make_how_to_read(
-            "Open engine/index.html directly in any modern web browser (no internet connection or server required) to challenge every assumption in this dissertation and export reproducible JSON or CSV snapshots."
+            "Open engine/index.html directly in any modern web browser (no internet connection or server required) to challenge every assumption in this book and export reproducible JSON or CSV snapshots."
         ),
         make_callout(
             "Engine Verdict.",

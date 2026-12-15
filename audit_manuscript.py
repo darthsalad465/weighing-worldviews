@@ -143,7 +143,8 @@ def main():
                        "The difference is substantial within this model",
                        "leads perfect theism by 25.3", "receives 3.41%.", "Islam receives 1.19%.",
                        "Run python model.py", "Run python joint.py", "Run python biology.py",
-                       "were consolidated into simulation_model.py"]:
+                       "were consolidated into simulation_model.py",
+                       "this dissertation", "This dissertation"]:
             assert phrase not in body_text, f"Stale Revision XI phrase still present: {phrase}"
         print("[PASS] No overstated-lead wording, stale Revision IX headline figures or missing-script run instructions.")
 

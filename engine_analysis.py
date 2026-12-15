@@ -7,7 +7,7 @@ Worldview Probability Engine — Core Python Verification & 100,000-Run Monte Ca
 3. Runs a 100,000-draw Monte Carlo sensitivity simulation over defensible log-normal / beta
    uncertainty distributions around the Revision X inputs, reporting median, 10-90% credible
    intervals, probability of crossing 50%, and 50%/95%/99% adversarial Bayes-factor thresholds.
-4. Generates Figure 8 (figures/fig8_monte_carlo_and_ladder.png) for Appendix I of the dissertation.
+4. Generates Figure 8 (figures/fig8_monte_carlo_and_ladder.png) for Appendix I of the monograph.
 """
 
 import json
