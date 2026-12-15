@@ -1,0 +1,213 @@
+{
+  "levels_ref": [
+    {
+      "level": 1,
+      "name": "Reality has a non-brute metaphysical ground (excl. physicalism)",
+      "prob": 0.6406355158202017
+    },
+    {
+      "level": 2,
+      "name": "A necessary/value/mental ultimate foundation exists",
+      "prob": 0.4927381210497017
+    },
+    {
+      "level": 3,
+      "name": "Mind or consciousness is fundamental to ultimate reality",
+      "prob": 0.47533956851079834
+    },
+    {
+      "level": 4,
+      "name": "Our observable universe was intentionally created (Q1)",
+      "prob": 0.42962036205656284
+    },
+    {
+      "level": 5,
+      "name": "At least one deity exists (Q3 excl. / Q3* incl. simulator)",
+      "prob": 0.43090731184581177,
+      "prob_alt": 0.46295788956630674
+    },
+    {
+      "level": 6,
+      "name": "Ultimate reality has an intelligent Creator foundation (Q2)",
+      "prob": 0.3975697843360679
+    },
+    {
+      "level": 7,
+      "name": "An omnipotent, omniscient, perfectly good God exists",
+      "prob": 0.20794112725668354
+    },
+    {
+      "level": 8,
+      "name": "God has specifically communicated with humanity (any revelation)",
+      "prob": 0.09977673515267262
+    },
+    {
+      "level": 9,
+      "name": "A particular major religion is true (Nicene / Islam / Jud. / Bud.)",
+      "prob": 0.013687712164434835,
+      "details": {
+        "Nicene Christianity": 0.013687712164434835,
+        "Islam": 0.013274720849128608,
+        "Judaism (together)": 0.01966625310982017,
+        "Traditional Buddhism": 0.022669518706625813
+      }
+    }
+  ],
+  "levels_eq9": [
+    {
+      "level": 1,
+      "name": "Reality has a non-brute metaphysical ground (excl. physicalism)",
+      "prob": 0.8060002669078513
+    },
+    {
+      "level": 2,
+      "name": "A necessary/value/mental ultimate foundation exists",
+      "prob": 0.5412541391611247
+    },
+    {
+      "level": 3,
+      "name": "Mind or consciousness is fundamental to ultimate reality",
+      "prob": 0.4574386297768374
+    },
+    {
+      "level": 4,
+      "name": "Our observable universe was intentionally created (Q1)",
+      "prob": 0.4097562948394887
+    },
+    {
+      "level": 5,
+      "name": "At least one deity exists (Q3 excl. / Q3* incl. simulator)",
+      "prob": 0.43962277270964606,
+      "prob_alt": 0.5168227435605914
+    },
+    {
+      "level": 6,
+      "name": "Ultimate reality has an intelligent Creator foundation (Q2)",
+      "prob": 0.33255632398854323
+    },
+    {
+      "level": 7,
+      "name": "An omnipotent, omniscient, perfectly good God exists",
+      "prob": 0.0715523048910084
+    },
+    {
+      "level": 8,
+      "name": "God has specifically communicated with humanity (any revelation)",
+      "prob": 0.03433306084688429
+    },
+    {
+      "level": 9,
+      "name": "A particular major religion is true (Nicene / Islam / Jud. / Bud.)",
+      "prob": 0.004709926155401888,
+      "details": {
+        "Nicene Christianity": 0.004709926155401888,
+        "Islam": 0.00456781631450614,
+        "Judaism (together)": 0.006767135280749838,
+        "Traditional Buddhism": 0.07280518513034986
+      }
+    }
+  ],
+  "monte_carlo": {
+    "n_draws": 100000,
+    "q1": {
+      "median": 0.4481015783306773,
+      "mean": 0.45342568546958983,
+      "p05": 0.268691454069903,
+      "p10": 0.30362726333354495,
+      "p90": 0.6098236186777336,
+      "p95": 0.654998301730972,
+      "prob_gt_50": 0.34013,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.0
+    },
+    "q2": {
+      "median": 0.4147853268073894,
+      "mean": 0.4212370824463492,
+      "p05": 0.23237863552109864,
+      "p10": 0.2669168505935105,
+      "p90": 0.5841040624465986,
+      "p95": 0.6319060441516914,
+      "prob_gt_50": 0.25993,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.0
+    },
+    "q3_ex": {
+      "median": 0.4471229813523703,
+      "mean": 0.4532129959442429,
+      "p05": 0.27475485993316434,
+      "p10": 0.3073844295849872,
+      "p90": 0.6070951012566081,
+      "p95": 0.6523757794471002,
+      "prob_gt_50": 0.33442,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.0
+    },
+    "q3_in": {
+      "median": 0.48063252930428935,
+      "mean": 0.4854015989674836,
+      "p05": 0.3107667373050641,
+      "p10": 0.3439749933366021,
+      "p90": 0.6330159668657412,
+      "p95": 0.6756073762529479,
+      "prob_gt_50": 0.43463,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.0
+    },
+    "perfect_theism": {
+      "median": 0.19809151349811818,
+      "mean": 0.20874414960450938,
+      "p05": 0.08892983692973869,
+      "p10": 0.10768066164749485,
+      "p90": 0.3244271119164928,
+      "p95": 0.3643291169433211,
+      "prob_gt_50": 0.00223,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.00351
+    },
+    "sim": {
+      "median": 0.023989423762952385,
+      "mean": 0.02929162875114897,
+      "p05": 0.005278261975628252,
+      "p10": 0.007704098514408423,
+      "p90": 0.057700583023654675,
+      "p95": 0.07141842842524083,
+      "prob_gt_50": 0.0,
+      "prob_gt_95": 0.0,
+      "prob_lt_05": 0.85274
+    }
+  },
+  "thresholds": {
+    "Q1": {
+      "p0": 0.42962036205656284,
+      "bf_to_50": 1.3276364165168277,
+      "bf_to_95": 25.22509191381973,
+      "bf_to_99": 131.43600523516594,
+      "bf_against_to_05": 14.31114706076547,
+      "bf_against_to_01": 74.56860836925166
+    },
+    "Q2": {
+      "p0": 0.3975697843360679,
+      "bf_to_50": 1.5152816924203036,
+      "bf_to_95": 28.79035215598577,
+      "bf_to_99": 150.01288754961007,
+      "bf_against_to_05": 12.538922693411546,
+      "bf_against_to_01": 65.33438666567069
+    },
+    "Q3_excl": {
+      "p0": 0.43090731184581177,
+      "bf_to_50": 1.3206846867286908,
+      "bf_to_95": 25.093009047845126,
+      "bf_to_99": 130.7477839861404,
+      "bf_against_to_05": 14.386477098528804,
+      "bf_against_to_01": 74.96111751338692
+    },
+    "Q3_incl": {
+      "p0": 0.46295788956630674,
+      "bf_to_50": 1.1600236706988356,
+      "bf_to_95": 22.040449743277875,
+      "bf_to_99": 114.84234339918473,
+      "bf_against_to_05": 16.378976119128488,
+      "bf_against_to_01": 85.34308609440635
+    }
+  }
+}

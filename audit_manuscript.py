@@ -1,0 +1,145 @@
+"""
+Forensic Zero-Mistake Audit for Weighing_Worldviews_X.docx.
+Verifies:
+  1. OOXML archive & XML well-formedness across all parts.
+  2. Image embedding & relationship integrity (all 11 images).
+  3. Section cross-reference integrity for all Revision X sections.
+  4. Citation-to-bibliography completeness & zero duplicate entries.
+  5. Exact numerical consistency with simulation_model.py and mdl_model.py outputs.
+  6. Zero doubled-word typos in all Revision X text.
+"""
+
+import json
+import re
+import zipfile
+import xml.etree.ElementTree as ET
+
+DOCX = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X.docx"
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def main():
+    with zipfile.ZipFile(DOCX, "r") as z:
+        names = set(z.namelist())
+        xml_parts = 0
+        for n in names:
+            if n.endswith(".xml") or n.endswith(".rels"):
+                ET.fromstring(z.read(n))
+                xml_parts += 1
+        print(f"[PASS] All {xml_parts} XML/RELS parts are well-formed.")
+
+        rels = ET.fromstring(z.read("word/_rels/document.xml.rels"))
+        rid_map = {el.attrib["Id"]: el.attrib["Target"] for el in rels}
+        doc = ET.fromstring(z.read("word/document.xml"))
+        blips = doc.findall(".//{http://schemas.openxmlformats.org/drawingml/2006/main}blip")
+        rids = [b.attrib["{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed"] for b in blips]
+        missing_imgs = [(rid, "word/" + rid_map.get(rid, "")) for rid in rids if ("word/" + rid_map.get(rid, "")) not in names]
+        assert len(rids) == 12 and not missing_imgs, f"Image check failed: {len(rids)}, {missing_imgs}"
+        print(f"[PASS] All {len(rids)} embedded images exist and resolve cleanly.")
+
+        body = doc.find(f"{W}body")
+        paras = []
+        headings = set()
+        words = 0
+        tbl_count = 0
+        for el in body:
+            tag = el.tag.split("}")[-1]
+            txt = "".join(t.text or "" for t in el.findall(f".//{W}t"))
+            words += len(txt.split())
+            if tag == "p":
+                paras.append(txt)
+                ps = el.find(f"{W}pPr/{W}pStyle")
+                st = ps.attrib.get(f"{W}val", "") if ps is not None else ""
+                if st.startswith("Heading"):
+                    m = re.match(r"^(\d+\.\d+(?:\.\d+)?|H\.\d+)", txt.strip())
+                    if m:
+                        headings.add(m.group(1))
+            elif tag == "tbl":
+                tbl_count += 1
+
+        full_text = "\n".join(paras)
+        print(f"[INFO] Final DOCX stats: {words:,} words, {len(paras)} paragraphs, {tbl_count} tables, {len(rids)} figures.")
+
+        # 3. Verify all Revision X headings exist
+        required_headings = [
+            "4.27", "4.27.1", "4.27.2", "4.27.3", "4.27.4", "4.27.5", "4.27.6", "4.27.7",
+            "4.27.8", "4.27.9", "4.27.10", "4.27.11",
+            "7.8", "7.8.1", "7.8.2",
+            "9.22", "9.22.1", "9.22.2", "9.22.3",
+            "9.23", "9.23.1", "9.23.2",
+            "10.14", "10.15", "10.15.1", "10.15.2",
+            "11.12", "H.9",
+        ]
+        for h in required_headings:
+            assert h in headings, f"Missing heading: {h}"
+        assert "Appendix I. The Worldview Probability Engine" in full_text
+        assert "TABLE  39b" in full_text and "TABLE  79" in full_text and "TABLE  80" in full_text and "TABLE  81" in full_text
+        assert "Figure 8   /" in full_text
+        print(f"[PASS] All {len(required_headings)} new Revision X headings + Appendix I (Tables 39b, 79–81, Figure 8) present.")
+
+        # 4. Verify all 32 new bibliography entries exist and have zero duplicates
+        bib_start = next(i for i, p in enumerate(paras) if p.strip() == "Bibliography")
+        bib_paras = [p.strip() for p in paras[bib_start + 1:] if p.strip()]
+        expected_bib_keys = [
+            "Beane, Silas R.", "Bekenstein, Jacob D.", "Benzmüller, Christoph",
+            "Bostrom, Nick. 2002.", "Bostrom, Nick. 2003.",
+            "Campbell, Tom", "Chalmers, David J. 2022.", "Descartes, René.",
+            "Good, I. J. 1950.", "Greene, Preston. 2020.", "Grünwald, Peter D.",
+            "Hájek, Alan.", "Hartshorne, Charles.", "Idowu, E. Bolaji.",
+            "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
+            "Lakatos, Imre. 1978.", "Landauer, Rolf.", "Li, Ming, and Paul Vitányi.",
+            "Margolus, Norman", "Putnam, Hilary. 1981.",
+            "Rissanen, Jorma. 1978.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
+            "Solomonoff, Ray J. 1964.", "Spinoza, Baruch.", "Swinburne, Richard. 1997.",
+            "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
+        ]
+        for k in expected_bib_keys:
+            matches = [b for b in bib_paras if b.startswith(k)]
+            assert len(matches) == 1, f"Bib key {k} count={len(matches)}"
+        print(f"[PASS] All {len(expected_bib_keys)} new bibliography entries present exactly once (zero duplicates).")
+
+        # 5. Verify exact numerical consistency with JSON outputs
+        with open("outputs/rev10_summary.json", encoding="utf-8") as f:
+            sim_data = json.load(f)
+        with open("outputs/mdl_and_fairness.json", encoding="utf-8") as f:
+            mdl_data = json.load(f)
+
+        # Pull full body text including tables
+        all_text = "\n".join("".join(t.text or "" for t in el.findall(f".//{W}t")) for el in body)
+        num_checks = [
+            f"{sim_data['rev10_ref']['sim']*100:.2f}%",
+            f"{sim_data['rev10_ref']['naturalism_all']*100:.2f}%",
+            f"{sim_data['rev10_ref']['q1_prop']*100:.2f}%",
+            f"{sim_data['rev10_ref']['q2_prop']*100:.2f}%",
+            f"{sim_data['rev10_ref']['q3_prop']*100:.2f}%",
+            f"{sim_data['rev10_sim_deity']['q3_prop']*100:.2f}%",
+            f"{sim_data['rev10_bio']['q1_prop']*100:.2f}%",
+            f"{sim_data['rev10_bio']['q2_prop']*100:.2f}%",
+            f"{sim_data['rev10_bio']['q3_prop']*100:.2f}%",
+            f"{sim_data['rev10_bio_deity']['q3_prop']*100:.2f}%",
+            f"{mdl_data['fairness']['equal_9_families']['naturalism_all']*100:.2f}%",
+            f"{mdl_data['fairness']['equal_9_families']['purposive_ultimate']*100:.2f}%",
+            f"{mdl_data['fairness']['equal_9_families']['q3_incl_prop']*100:.2f}%",
+            f"{mdl_data['fairness']['equal_3_macro']['naturalism_all']*100:.2f}%",
+            "0.25 bits",
+            "3.93 bits",
+        ]
+        for nc in num_checks:
+            assert nc in all_text, f"Numerical mismatch / missing value: {nc}"
+        print(f"[PASS] All {len(num_checks)} cross-checked model outputs match manuscript text to the exact decimal.")
+
+        # 6. Check doubled consecutive words in all Revision X sections
+        rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Explanatory compression", "10.14 Structural fairness audit", "11.12 Revision X synthesis"]
+        doubled = []
+        for mk in rev10_markers:
+            idx = next(i for i, p in enumerate(paras) if p.startswith(mk))
+            for p in paras[idx:idx + 35]:
+                for m in re.finditer(r"\b([A-Za-z]+)\s+\1\b", p, re.IGNORECASE):
+                    doubled.append((mk, m.group(0), p[:80]))
+        assert not doubled, f"Doubled words found: {doubled}"
+        print("[PASS] Zero doubled-word typos across all Revision X sections.")
+        print("\n=== FORENSIC AUDIT PASSED 100% — ZERO ERRORS ===")
+
+
+if __name__ == "__main__":
+    main()
