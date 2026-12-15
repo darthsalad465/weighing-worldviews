@@ -406,7 +406,7 @@ def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
 
-    # 1. Register 8 new images in word/media/ and word/_rels/document.xml.rels
+    # 1. Register 9 new images in word/media/ and word/_rels/document.xml.rels
     new_images = [
         ("rId101", 101, "image6.png",  os.path.join(FIG_DIR, "fig1b_existence_cascade.png")),
         ("rId102", 102, "image7.png",  os.path.join(FIG_DIR, "fig1c_pedigree_collapse.png")),
@@ -416,6 +416,7 @@ def build():
         ("rId106", 106, "image11.png", os.path.join(FIG_DIR, "fig7_pareto_mdl.png")),
         ("rId107", 107, "image12.png", os.path.join(FIG_DIR, "fig8_monte_carlo_and_ladder.png")),
         ("rId108", 108, "image13.png", os.path.join(FIG_DIR, "fig1e_human_scale_intuition.png")),
+        ("rId109", 109, "image14.png", os.path.join(FIG_DIR, "fig9_quantum_wall.png")),
     ]
 
     rels_root = ET.fromstring(files["word/_rels/document.xml.rels"])
@@ -1208,6 +1209,46 @@ def build():
         make_callout(
             "Engine Verdict.",
             "Across 100,000 tight independent Monte Carlo runs, the public evidence leaves Q1 (44.81% median), Q2 (41.48%) and Q3 (44.71% / 48.06%) squarely in the contested middle—crossing 50% in 26% to 43% of defensible scenarios while reaching dogmatic >95% or <5% certainty in 0.000% of draws. Under realistic cross-parameter correlation (ρ = 0.55), the medians stay in the middle (45.76%, 42.26% and 45.45% / 48.96%), but 42% to 49% of draws cross 50% and about 2.7% to 3.1% exceed 95%. Achieving >95% certainty for creation from the baseline requires an additional independent Bayes factor of 22× to 29×; pushing below 5% requires 12.5× to 16.4× against."
+        ),
+        make_heading3("I.4 Bonus empirical demonstration (strictly extra): hitting the quantum simulation wall on a home PC"),
+        make_callout(
+            "Just-for-Fun Extra — Not Part of the Formal Argument.",
+            "This closing mini-section is strictly an optional bonus demonstration added out of sheer curiosity. None of its numbers enter the Bayesian ledger in Chapter 9, the Shannon log-odds accounting in §9.23, or the Monte Carlo distributions in Table 80. Readers who want only the formal philosophical and statistical argument can skip §I.4 completely without missing a single premise."
+        ),
+        make_para(
+            "In §4.27.9 we noted that simulating a quantum universe on a classical computer runs into an exponential memory wall: N entangled quantum bits (qubits) do not require N numbers to store—they require 2ᴺ complex probability amplitudes, doubling every single time you add one more particle. Rather than leaving that claim as pure textbook arithmetic, we ran a live statevector quantum simulator (quantum_benchmark.py) right on the author’s home PC to watch the wall arrive in real time."
+        ),
+        make_para(
+            "Experiment 1 (The 2ᴺ Entanglement Wall): For each system size from N = 4 up to N = 24 entangled qubits, the script allocates an exact double-precision complex statevector (16 bytes per amplitude), puts all N qubits into a maximally entangled Greenberger–Horne–Zeilinger (GHZ) state, applies a global quantum rotation gate across every pair of amplitudes, and measures the exact RAM and wall-clock runtime. Table 82 records the live measurements. Up to 16 qubits, a home PC handles the entire quantum state in 1 MB and 2.3 milliseconds. Adding just 8 more qubits (to N = 24) explodes the state to 16,777,216 complex amplitudes—256 MB and nearly 0.6 seconds for a single gate. Only 6 qubits further (N = 30) fills 16 GB of desktop RAM; N = 50 exhausts a 16-petabyte national supercomputer; and by roughly N = 262 entangled qubits, the number of complex amplitudes exceeds the estimated 10⁸⁰ atoms in the entire observable universe."
+        ),
+        make_caption_title("TABLE  82     /     Bonus live quantum statevector benchmark on a home PC (quantum_benchmark.py — strictly extra)"),
+        make_table(
+            ["Entangled Qubits (N)", "Complex Amplitudes (2ᴺ)", "Exact RAM Required", "Measured Gate Time", "Physical Scale Comparison"],
+            [
+                ["4",   "16",            "0.0002 MB", "0.50 ms",   "Trivial (fits in CPU cache)"],
+                ["8",   "256",           "0.0039 MB", "0.06 ms",   "Trivial (tiny fraction of 1 KB)"],
+                ["12",  "4,096",         "0.0625 MB", "0.22 ms",   "Size of a small text file"],
+                ["16",  "65,536",        "1.00 MB",   "2.34 ms",   "One compressed photo"],
+                ["18",  "262,144",       "4.00 MB",   "10.41 ms",  "One MP3 song"],
+                ["20",  "1,048,576",     "16.00 MB",  "46.45 ms",  "Over 1 million amplitudes"],
+                ["22",  "4,194,304",     "64.00 MB",  "206.82 ms", "Noticeable pause per gate"],
+                ["24",  "16,777,216",    "256.00 MB", "595.65 ms", "Over half a second for one gate"],
+                ["30*", "1.07 × 10⁹",    "16 GB",     "Extrapolated", "Fills a standard home PC"],
+                ["50*", "1.13 × 10¹⁵",   "16 PB",     "Extrapolated", "Fills a national supercomputer"],
+                ["262*","7.4 × 10⁷⁸",    "~10⁸⁰ B",   "Extrapolated", "Exceeds all atoms in the observable universe"],
+            ],
+            [1400, 1750, 1450, 1450, 3253],
+        ),
+        make_how_to_read(
+            "Rows N = 4 through 24 are live wall-clock measurements from quantum_benchmark.py on the author’s PC; starred rows (30*, 50*, 262*) are exact 16 × 2ᴺ extrapolations. Strictly an optional bonus illustration—not entered into Chapter 9."
+        ),
+        make_para(
+            "Experiment 2 (Why Shortcuts Are Hard — The 100,000-Shot Bell Test): A clever reader might ask whether a cosmic simulator could cheat by giving each particle its own local classical rulebook and only faking quantum weirdness when someone looks. That is precisely what John Bell’s 1964 theorem tests. In the Clauser–Horne–Shimony–Holt (CHSH) version of Bell’s experiment, any local classical computer where separated particles carry pre-agreed local instructions can never score above S = 2.000. Running 100,000 quantum measurement shots per detector angle on an entangled Bell pair in quantum_benchmark.py yields S = 2.832 (matching the exact quantum-mechanical Tsirelson ceiling of 2√2 ≈ 2.828). Figure 9 displays both live results side by side. What does this fun experiment actually prove? Not that a simulation is impossible—as §4.27.9 notes, a simulator running on a native quantum computer in base reality, or coarse-graining unmeasured macroscopic regions, sidesteps a classical RAM bottleneck. What it does show vividly, on a desktop screen, is why our universe’s quantum entanglement cannot be dismissed as a cheap local video-game trick."
+        ),
+        make_image_para("rId109", 109, "fig9_quantum_wall.png", new_images[8][3]),
+        make_caption_title("Figure 9   /   Bonus live demonstration (extra): the 2ᴺ quantum entanglement wall and 100,000-shot Bell-inequality violation"),
+        make_how_to_read(
+            "Panel A plots live RAM measurements from N = 4 to 24 entangled qubits (copper dots) on the exact 16 × 2ᴺ scaling line (teal), showing how rapidly classical simulation hits desktop RAM (N = 30), supercomputer capacity (N = 50), and the observable-universe atom count (~10⁸⁰, N ≈ 262). Panel B shows the 100,000-shot CHSH Bell test (S = 2.832), decisively exceeding the classical local limit (S = 2.000) and matching quantum theory (2√2 ≈ 2.828). Strictly an extra illustration."
         ),
     ]
     for offset, el in enumerate(h9_elems):
