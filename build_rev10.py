@@ -742,6 +742,325 @@ def add_uthman_burning(body):
         body.insert(prev[0] + 1, make_bib_para(entry))
 
 
+# --- §8.12.5: historical, literary and audience context (revised) -------------
+# Every contextual claim below carries a citation that was checked against a
+# publisher, catalogue or primary-text record (see the working notes). Context is
+# applied to admired and troubling passages alike, in all nine traditions.
+
+CONTEXT_PARAS = [
+    (None,
+     "The survey in §8.12.2 quotes short passages, and a short quotation can mislead when it ignores when a text was written, "
+     "where, by whom and for whom. This section asks those four questions of the passages §8.12.2 judges, in every tradition, "
+     "and of the admired passages as well as the troubling ones. Context can do three different things. It can change what a "
+     "passage means or commands. It can explain why something was said without changing what it permits. Or it can make a "
+     "passage harder, by showing that a humane rule or an admired saying was narrower than it looks. Where scholars disagree "
+     "about the context itself, the disagreement is reported and the reading is marked as disputed."),
+    ("Christianity. ",
+     "Luke 14:26 tells disciples to “hate” father and mother. Biblical Hebrew uses “love” and “hate” for preferring one person "
+     "to another (Genesis 29:30–31; Malachi 1:2–3), and Matthew’s parallel reads “whoever loves father or mother more than me” "
+     "(Matthew 10:37). Here context changes the meaning: the verse ranks loyalties and does not command hostility. Ephesians "
+     "6:5–9 belongs to a type of ancient household instruction addressed in turn to wives, children and slaves. It reminds "
+     "masters that they too have a Master in heaven (Ephesians 6:9), and Paul asks Philemon to receive the runaway Onesimus as "
+     "a beloved brother (Philemon 16). Context explains the instruction, but the passage still tells slaves to obey, and no "
+     "New Testament text tells masters to free them. First Timothy 2:12 is often set beside the women Paul commends in Romans "
+     "16, such as Phoebe and Junia. Most critical scholars, however, date 1 Timothy after Paul’s death (Ehrman 2013; Appendix "
+     "F), so its rule cannot simply be weighed against Paul’s own letters as his word. Its purpose is also disputed. Richard "
+     "and Catherine Kroeger read the verse as a response to a local heresy shaped by the cult of Artemis at Ephesus (Kroeger "
+     "and Kroeger 1992). The contributors to Köstenberger and Schreiner (2016), including S. M. Baugh in his study of "
+     "first-century Ephesus, reject that reconstruction and read the verse as a general rule for the churches. Matthew "
+     "25:46 closes an apocalyptic judgment scene, and readings of its “eternal punishment” differ (§8.8). The same filter "
+     "narrows an admired text. “Neither slave nor free … male nor female” (Galatians 3:28) concerns standing before God "
+     "through faith (Galatians 3:26–29), and Paul did not draw from it a rule against slavery (Philemon)."),
+    ("Judaism. ",
+     "The commands to destroy the Canaanites and the Amalekites (Deuteronomy 20:16–17; 1 Samuel 15:3) use language that "
+     "ancient victory reports often exaggerated. The Moabite king Mesha boasted that Israel had been destroyed forever (Mesha "
+     "Stele, line 7), and the Bible itself reports total destruction in Joshua 10:40 while Judges 1:21–33 shows the same "
+     "peoples still living in the land. Paul Copan reads the commands as partly hyperbolic war rhetoric (Copan 2011). John "
+     "Collins replies that such texts still present killing as obedience to God and have been used to legitimate violence "
+     "(Collins 2003). On either reading the text commands the destruction it describes, so context explains the genre without "
+     "changing what is commanded. Deuteronomy 23:15–16 forbids returning an escaped slave to his master, where the Laws of "
+     "Hammurabi made sheltering a runaway slave a capital crime (Laws of Hammurabi §§15–16). The scope of the law is "
+     "disputed. The Talmud and Maimonides apply it to a slave who flees into the land of Israel from abroad (Babylonian "
+     "Talmud, Gittin 45a; Maimonides, Mishneh Torah, Slaves 8:10–11), while Jeffrey Tigay reads it as making the whole land "
+     "a sanctuary (Tigay 1996). Context also makes a humane law harder. The rules that forbid treating a poor Israelite as a "
+     "slave (Leviticus 25:39–43) are followed at once by permission to buy foreign slaves as permanent property (Leviticus "
+     "25:44–46). The admired command to love one’s neighbor (Leviticus 19:18) speaks in the same verse of “the children of "
+     "your people”, that is, fellow Israelites. Leviticus 19:34 extends the same love to the resident foreigner, which is why "
+     "§8.12.2 cites both. Finally, Mishnah Makkot 1:10 records a debate. One view calls a court that executes once in seven "
+     "years destructive and another says once in seventy. Rabbis Tarfon and Akiva say that no one would ever have been "
+     "executed by a court on which they sat, and Rabban Simeon ben Gamaliel objects that they would multiply murderers in "
+     "Israel. The passage shows a strong tendency to restrict the death penalty, not a settled abolition."),
+    ("Islam. ",
+     "Q 9:29 orders war against those given earlier scriptures who do not believe “until they pay the jizya”. Commentators "
+     "usually link it to the expedition to Tabūk in 630. The dominant classical reading, represented by al-Shāfiʿī, made it "
+     "a standing basis for fighting the People of the Book on grounds of religion. Restricting it to those at war with the "
+     "early community is mainly a modern reading, although Asma Afsaruddin finds narrower readings among some early "
+     "commentators (Afsaruddin 2013). The Qur’an names no worldly penalty for apostasy, and Q 2:256 says there is no "
+     "compulsion in religion. The classical Sunni schools nevertheless prescribed death for an adult male apostate who would "
+     "not repent, citing hadith such as Bukhārī 6922 (“whoever changes his religion, kill him”). The reading that ties the "
+     "penalty to wartime treason or political rebellion is largely modern (Saeed and Saeed 2004). Precolonial exegetes and "
+     "jurists did not read Q 4:34 as forbidding a husband to strike his wife. They limited how and how hard he might strike "
+     "(Chaudhry 2013). The report that Muhammad never struck a woman or a servant (Muslim 2328) supported those limits "
+     "without removing the permission. Strict rules of evidence and the defense of doubt narrowed convictions for the fixed "
+     "penalty of Q 5:38 (Peters 2005), but classical law kept amputation as that penalty, and judges could still punish under "
+     "discretionary law. In these four cases context explains the occasion and the limits without changing what classical "
+     "law permitted. Context also narrows an admired verse. The teaching that killing one person is like killing all humanity "
+     "(Q 5:32) is addressed to the Children of Israel, and the next verse prescribes death, crucifixion or amputation for "
+     "those who wage war against God and his messenger (Q 5:33)."),
+    ("Hindu traditions. ",
+     "The Bhagavad Gītā is a dialogue on a battlefield in which Krishna urges the warrior Arjuna to fight (2.31–38). Its "
+     "teaching on one’s own duty (18.47) is spoken to a member of the warrior class. Context does not confine that teaching "
+     "to Arjuna, however. Krishna says that he created the fourfold class order “according to the division of qualities and "
+     "actions” (4.13), and the Gītā assigns each class its duties (18.41–44). Whether “qualities and actions” means birth or "
+     "character is disputed, but the text endorses the class order itself. The admired verse on the wise who see the same in "
+     "a learned priest, a cow, an elephant, a dog and an outcaste (5.18) describes the sage’s vision of one self in all "
+     "beings. Its word for the outcaste, “dog-cooker” (śvapāka), presupposes the hierarchy, so the verse is not a rule of "
+     "social equality. The law book of Manu is a remembered text (smṛti), probably composed in the second or third century "
+     "CE (Olivelle 2005). Its date and lesser authority explain how later Hindus could set aside 5.148 and 8.270. They do not "
+     "change what those verses command."),
+    ("Buddhism and Jainism. ",
+     "The rule that a nun of a hundred years must bow to a monk ordained that day is one of eight rules the Vinaya says the "
+     "Buddha laid down when he admitted women (Cullavagga 10.1). Theravāda tradition accepts that account. Comparison of the "
+     "surviving Vinaya versions suggests that at least some of the eight rules took their present wording later (Tsedroen and "
+     "Anālayo 2013). If so, context changes who is responsible for the rule but not what the canonical rule requires. The "
+     "teaching that killing leads to a short life in a later birth (Majjhima Nikāya 135) is qualified elsewhere in the canon. "
+     "In the Sīvaka Sutta the Buddha denies that everything a person feels comes from past action and names bile, phlegm, "
+     "wind, the seasons, careless conduct and assault among other causes (Saṃyutta Nikāya 36.21). That changes the meaning "
+     "for the sick: illness need not be deserved. The admired simile of the saw (Majjhima Nikāya 21) is addressed to monks, "
+     "which is why §8.12.2 treats its application to lay defense as disputed. In Jainism, the Digambara view that women "
+     "cannot reach liberation in a female body is tied to the rule that a monk renounce all clothing, which nuns may not do. "
+     "The Śvetāmbara tradition rejects that view and holds that the nineteenth ford-maker, Mallī, was a woman (Jaini 1991). "
+     "Context shows a sectarian dispute rather than a teaching of all Jainism."),
+    ("Sikhism, Confucianism and Daoism. ",
+     "Guru Gobind Singh’s Zafarnama is a Persian verse letter to the emperor Aurangzeb, written after the fall of Anandpur in "
+     "1704 and a broken promise of safe conduct (Fenech 2013). Its verse that the sword is just once all other means have "
+     "failed (22) defends a community under attack, and context confirms the last-resort condition that §8.12.2 already "
+     "credits. Analects 17.25 says that women (nüzi) and petty people (xiaoren) are hard to look after. Zhu Xi took the petty "
+     "people to be household servants and read the saying as advice on how a gentleman should treat his servants and "
+     "concubines (Zhu Xi, Collected Commentaries on the Analects, 17.25). Many modern readers take it to mean women in "
+     "general, and the scope is disputed. On either reading it is a complaint about managing dependents, not a rule that "
+     "removes their protection. Analects 13.18, where Confucius says that father and son conceal each other’s wrongdoing, "
+     "answers the Duke of She’s boast that in his country a son testified against his father who had stolen a sheep. It "
+     "ranks family loyalty above public testimony, and context leaves that conflict in place. Daodejing 65 says that those "
+     "who practiced the Way of old did not use it to make the people clever but to keep them simple, and that ruling a state "
+     "by cleverness harms it. Readers divide over whether this counsels keeping the people ignorant or rejecting rule by "
+     "cunning, the ruler’s included. The chapter’s own condemnation of the ruler’s cleverness supports the second reading in "
+     "part, but it does not remove the advice not to enlighten the people. The admired counsels to answer injury with virtue "
+     "(63) and to treat the good and the not good alike (49) are likewise addressed to the sage who rules."),
+]
+
+CONTEXT_TABLE_ROWS = [
+    ["Christianity", "Luke 14:26", "Semitic idiom of preference (Matt 10:37)", "Changes meaning"],
+    ["Christianity", "Eph 6:5–9; Philem 16", "Household instruction; masters warned, slavery kept", "Explains only"],
+    ["Christianity", "1 Tim 2:12", "Widely dated after Paul; Ephesus heresy reading disputed", "Disputed"],
+    ["Christianity", "Gal 3:28 (admired)", "Standing before God, not a rule against slavery", "Narrows"],
+    ["Judaism", "Deut 20:16–17; 1 Sam 15:3", "War rhetoric (Copan) or legitimated violence (Collins)", "Explains only"],
+    ["Judaism", "Deut 23:15–16", "Reverses Hammurabi §§15–16; scope disputed", "Disputed"],
+    ["Judaism", "Lev 25:39–46", "Protection for Israelite servants only", "Makes harder"],
+    ["Judaism", "Lev 19:18 (admired)", "Fellow Israelite; 19:34 adds the foreigner", "Narrows"],
+    ["Judaism", "m. Makkot 1:10", "Recorded debate with a dissent", "Explains only"],
+    ["Islam", "Q 9:29", "Tabūk occasion; classical reading general", "Explains only"],
+    ["Islam", "Apostasy hadith", "Classical death penalty; treason reading modern", "Explains only"],
+    ["Islam", "Q 4:34; Q 5:38", "Classical limits, permission and penalty kept", "Explains only"],
+    ["Islam", "Q 5:32 (admired)", "Addressed to Israel; followed by Q 5:33", "Narrows"],
+    ["Hindu", "Gītā 18.47; 4.13", "Warrior’s dialogue, but class order endorsed", "Explains only"],
+    ["Hindu", "Gītā 5.18 (admired)", "Sage’s vision; presupposes the hierarchy", "Narrows"],
+    ["Hindu", "Manusmṛti 5.148; 8.270", "Remembered text, 2nd or 3rd century CE", "Explains only"],
+    ["Buddhism", "Cullavagga 10.1", "Parts likely later; rule still canonical", "Explains only"],
+    ["Buddhism", "MN 135", "Qualified by SN 36.21", "Changes meaning"],
+    ["Jainism", "Digambara limit on women", "Sectarian; Śvetāmbara dissent", "Explains only"],
+    ["Sikhism", "Zafarnama 22", "Letter after Anandpur; last resort", "Explains only"],
+    ["Confucianism", "Analects 17.25", "Household dependents (Zhu Xi) or women generally", "Disputed; score revised"],
+    ["Confucianism", "Analects 13.18", "Reply to the Duke of She; family over testimony", "Explains only"],
+    ["Daoism", "Daodejing 65", "Against rule by cunning, or keeping people simple", "Disputed"],
+]
+
+CONTEXT_SCORE_PARA = (
+    "Most contextual readings explain a passage without changing what it permits, so most scores in Tables 40 and 41 "
+    "stand. Two readings change meaning, Luke 14:26 and Majjhima Nikāya 135. Neither changes a score, because §8.12.2 "
+    "already read Luke 14:26 as a comparison and the Buddhist score for protecting vulnerable people already stood at 2 "
+    "because of the nuns’ rules. The narrowed admired passages leave their scores in place as well. Christianity, Judaism "
+    "and Islam already received 2 for breadth, and the Hindu 3 rests also on Mahābhārata 13.113.8 and on nonviolence toward "
+    "animals. One score changes. The Confucian score for protecting vulnerable people rested on Analects 17.25. Read in "
+    "context, that saying is a disputed complaint about household dependents, not a norm that removes protection, so under "
+    "§8.12.1 it enters as mixed evidence. The score moves from 1 to 2, and the Confucian total from 17 to 18. In Table 41 the "
+    "Confucian row moves from 17, 24, 22 and 17 to 18, 25, 23 and 18. Confucianism moves above Daoism and remains below the "
+    "other seven traditions."
+)
+
+CONTEXT_QUESTION_PARA = (
+    "Every passage examined here fits its time and place. The laws answer Iron Age legal problems, the letters answer "
+    "first-century churches, the Gītā answers a warrior’s doubt and the Zafarnama answers an emperor. Human authorship "
+    "predicts that fit directly, because people write for the problems and audiences in front of them, improving on some "
+    "local norms and sharing others. Divine accommodation is the rival explanation. Jewish and Christian thinkers long held "
+    "that God speaks in terms an audience can receive (Benin 1993). Jesus says that Moses allowed divorce “because of the "
+    "hardness of your hearts” (Matthew 19:8), and Maimonides explains sacrifice as a concession to the habits of its time "
+    "(Guide of the Perplexed 3.32). The Qur’an’s staged treatment of wine (Q 2:219; 4:43; 5:90) is often read the same "
+    "way. Accommodation explains the reforms well, such as asylum for escaped slaves, limits on executions and the "
+    "encouragement to free slaves. It explains less well the cases where context makes a text harder, such as permanent "
+    "foreign slavery in Leviticus 25:44–46, and it must add an account of why each accommodation stopped where it did. Human "
+    "authorship explains both the reforms and the limits without that addition, but it must treat the moral advances as "
+    "ordinary human achievement, which the parallels in §8.12.4 make plausible. The same fit to time and place appears in "
+    "Buddhist, Jain, Confucian and Daoist texts that claim no divine author. The pattern therefore fits human authorship "
+    "somewhat better without discriminating sharply, and a reader who gives accommodation more weight is not being "
+    "unreasonable. As in §8.12.4, it enters no multiplier in Chapter 9, and no number in that chapter changes."
+)
+
+
+def build_context_section():
+    elems = [make_heading3("8.12.5 Historical, literary and audience context across the traditions")]
+    for lead, text in CONTEXT_PARAS:
+        elems.append(make_para(text, lead_bold=lead))
+    elems.append(make_caption_title(
+        "TABLE  41b     /     What context does to the passages of §8.12.2, in all nine traditions"))
+    elems.append(make_table(
+        ["Tradition", "Passage", "What context shows", "Effect"],
+        CONTEXT_TABLE_ROWS,
+        [1300, 1950, 4153, 1900],
+    ))
+    elems.append(make_how_to_read(
+        "Changes meaning: the passage says something different from its surface reading. Explains only: context accounts "
+        "for why it was said but leaves what it permits. Narrows and Makes harder: context limits an admired passage or "
+        "shows that a humane rule was restricted. Disputed: scholars disagree about the context itself."))
+    elems.append(make_para(CONTEXT_SCORE_PARA, lead_bold="Effect on the scores. "))
+    elems.append(make_para(CONTEXT_QUESTION_PARA, lead_bold="Context and the question of this book. "))
+    elems.append(make_callout(
+        "Contextual symmetry.",
+        "The same four questions were put to every tradition and to admired as well as troubling passages. Context "
+        "changed the meaning of two passages, left most as they stood, and narrowed or hardened five. It favors no "
+        "tradition. The scores of §8.12.3 therefore remain illustrative, and §8.12 enters no separate multiplier into "
+        "Chapter 9."))
+    return elems
+
+
+# Changes that carry the contextual readings into §8.12.2 and Tables 40 and 41.
+MORAL_TEXT_EDITS = [
+    ("Paul declares that in Christ there is neither slave nor free, male nor female (Galatians 3:28).",
+     "Paul declares that in Christ there is neither slave nor free, male nor female (Galatians 3:28), a statement about "
+     "standing before God that he did not apply as a rule against slavery (§8.12.5)."),
+    ("forbids women to teach men (1 Timothy 2:12)",
+     "forbids women to teach men in a letter most critical scholars date after Paul (1 Timothy 2:12)"),
+    ("The Hebrew Bible teaches love of the neighbor (Leviticus 19:18)",
+     "The Hebrew Bible teaches love of the neighbor, in context a fellow Israelite (Leviticus 19:18),"),
+    ("the slave laws (Leviticus 25:44-46)",
+     "the slave laws of Leviticus 25:39-46, which protect Israelite servants but allow foreign slaves to be held as "
+     "permanent property,"),
+    ("the Mishnah records the view that a court which executes once in seven years is called murderous (Mishnah Makkot 1:10).",
+     "the Mishnah records the view that a court which executes once in seven years is called murderous, together with the "
+     "objection that such restraint would multiply murderers (Mishnah Makkot 1:10)."),
+    ("It repeats the rabbinic teaching on the worth of a single life (Q 5:32).",
+     "It repeats the rabbinic teaching on the worth of a single life, in a verse addressed to the Children of Israel "
+     "(Q 5:32)."),
+    ("The apostasy reports are hadith, distinct from the Qur’an.",
+     "The apostasy reports are hadith, distinct from the Qur’an, but classical law made death the penalty for an "
+     "unrepentant male apostate (§8.12.5)."),
+    ("teaches that it is better to do one’s own duty badly than another’s well (Bhagavad Gītā 18.47).",
+     "teaches that it is better to do one’s own duty badly than another’s well (Bhagavad Gītā 18.47). Krishna also says "
+     "that he created the four classes (Bhagavad Gītā 4.13)."),
+    ("can present the misfortunes of the sick and disabled as deserved.",
+     "can present the misfortunes of the sick and disabled as deserved, although elsewhere the Buddha denies that "
+     "everything a person feels comes from past action (Saṃyutta Nikāya 36.21)."),
+    ("and he called women and petty people hard to deal with (Analects 17.25).",
+     "and he called women and petty people hard to deal with (Analects 17.25), a saying Zhu Xi read as concerning "
+     "household servants and concubines (§8.12.5)."),
+    ("It advises rulers not to enlighten the people (Daodejing 65).",
+     "It advises rulers not to enlighten the people, in a chapter that also condemns ruling by cleverness (Daodejing 65)."),
+    ("Confucianism and Daoism receive 17.",
+     "Confucianism receives 18 and Daoism 17. The Confucian total rose from 17 after the contextual reading of §8.12.5."),
+]
+
+PRIMARY_SOURCE_EDITS = [
+    ("Mishnah Makkot 1:10; Babylonian Talmud Bava Metzia 59b,",
+     "Mishnah Makkot 1:10; Babylonian Talmud Bava Metzia 59b, Gittin 45a,"),
+    ("Maimonides, Mishneh Torah, Kings and Wars 8:11;",
+     "Maimonides, Mishneh Torah, Kings and Wars 8:11 and Slaves 8:10–11;"),
+    ("Majjhima Nikāya 21 and 135, Pali Text Society numbering.",
+     "Majjhima Nikāya 21 and 135 and Saṃyutta Nikāya 36.21, Pali Text Society numbering."),
+    ("Confucius, Analects, in the translations of D. C. Lau and James Legge;",
+     "Confucius, Analects, in the translations of D. C. Lau and James Legge, with Zhu Xi’s Collected Commentaries "
+     "(Lunyu jizhu);"),
+    ("Hume, David. An Enquiry Concerning Human Understanding (1748), section X.",
+     "Hume, David. An Enquiry Concerning Human Understanding (1748), section X. Laws of Hammurabi, translated by L. W. "
+     "King, Avalon Project, Yale Law School. Mesha Stele (Moabite Stone), by line."),
+]
+
+CONTEXT_BIB = [
+    ('Aguirre, Anthony',
+     'Afsaruddin, Asma. 2013. Striving in the Path of God: Jihād and Martyrdom in Islamic Thought. New York: Oxford University Press.'),
+    ('Benson, Herbert',
+     'Benin, Stephen D. 1993. The Footprints of God: Divine Accommodation in Jewish and Christian Thought. Albany: State University of New York Press.'),
+    ('Fitelson, Branden',
+     'Fenech, Louis E. 2013. The Sikh Ẓafar-nāmah of Guru Gobind Singh: A Discursive Blade in the Heart of the Mughal Empire. New York: Oxford University Press.'),
+    ('Krinis, Ehud',
+     'Köstenberger, Andreas J., and Thomas R. Schreiner, eds. 2016. Women in the Church: An Interpretation and Application of 1 Timothy 2:9–15. 3rd ed. Wheaton, IL: Crossway.'),
+    ('Kronen, John',
+     'Kroeger, Richard Clark, and Catherine Clark Kroeger. 1992. I Suffer Not a Woman: Rethinking 1 Timothy 2:11–15 in Light of Ancient Evidence. Grand Rapids, MI: Baker Book House.'),
+    ('Oppy, Graham. 1995',
+     'Olivelle, Patrick. 2005. Manu’s Code of Law: A Critical Edition and Translation of the Mānava-Dharmaśāstra. New York: Oxford University Press.'),
+    ('Pew Research Center. 2025a',
+     'Peters, Rudolph. 2005. Crime and Punishment in Islamic Law: Theory and Practice from the Sixteenth to the Twenty-first Century. Cambridge: Cambridge University Press.'),
+    ('Salimpoor, Valorie N.',
+     'Saeed, Abdullah, and Hassan Saeed. 2004. Freedom of Religion, Apostasy and Islam. Aldershot, UK: Ashgate.'),
+    ('Tillemans, Tom',
+     'Tigay, Jeffrey H. 1996. Deuteronomy: The Traditional Hebrew Text with the New JPS Translation. JPS Torah Commentary. Philadelphia: Jewish Publication Society.'),
+    ('Tsirelson',
+     'Tsedroen, Jampa, and Bhikkhu Anālayo. 2013. “The Gurudharma on Bhikṣuṇī Ordination in the Mūlasarvāstivāda Tradition.” Journal of Buddhist Ethics 20: 743–774.'),
+]
+
+
+def _set_cell_text(tc, value):
+    ts = tc.findall(f".//{w('t')}")
+    ts[0].text = value
+    for t in ts[1:]:
+        t.text = ""
+
+
+def _table_after_caption(body, caption):
+    hits = [i for i, el in enumerate(body) if el.tag == w("p") and elem_text(el).startswith(caption)]
+    if len(hits) != 1:
+        raise ValueError(f"Caption {caption!r} found {len(hits)} times")
+    for j in range(hits[0] + 1, hits[0] + 4):
+        if body[j].tag == w("tbl"):
+            return body[j]
+    raise ValueError(f"No table after {caption!r}")
+
+
+def _update_row(tbl, first_cell, expected, new):
+    rows = [tr for tr in tbl.findall(w("tr")) if elem_text(tr.findall(w("tc"))[0]).strip() == first_cell]
+    if len(rows) != 1:
+        raise ValueError(f"Row {first_cell!r} found {len(rows)} times")
+    cells = rows[0].findall(w("tc"))
+    got = [elem_text(c).strip() for c in cells]
+    if got != expected:
+        raise ValueError(f"Row {first_cell!r} is {got}, expected {expected}")
+    for c, old, val in zip(cells, expected, new):
+        if old != val:
+            _set_cell_text(c, val)
+
+
+def apply_context_moral_revisions(body):
+    paras = [el for el in body if el.tag == w("p")]
+    for old, new in MORAL_TEXT_EDITS + PRIMARY_SOURCE_EDITS:
+        changed = sum(replace_across_runs(p, old, new) for p in paras)
+        if changed != 1:
+            raise ValueError(f"Context edit matched {changed} times: {old[:60]!r}")
+
+    _update_row(_table_after_caption(body, "TABLE  40 "), "Confucianism",
+                ["Confucianism", "2", "2", "1", "3", "2", "2", "2", "3", "17"],
+                ["Confucianism", "2", "2", "2", "3", "2", "2", "2", "3", "18"])
+    _update_row(_table_after_caption(body, "TABLE  41 "), "Confucianism",
+                ["Confucianism", "17", "24", "22", "17"],
+                ["Confucianism", "18", "25", "23", "18"])
+
+    for before, entry in CONTEXT_BIB:
+        if any(elem_text(el).startswith(entry[:40]) for el in body):
+            raise ValueError(f"Bibliography entry already present: {entry[:40]}")
+        nxt = [i for i, el in enumerate(body) if elem_text(el).startswith(before)]
+        if len(nxt) != 1:
+            raise ValueError(f"Bibliography anchor {before!r} found {len(nxt)} times")
+        body.insert(nxt[0], make_bib_para(entry))
+
+
 def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
@@ -1080,44 +1399,7 @@ def build():
 
     # --- CHAPTER 8: NEW §8.12.5 HISTORICAL, LITERARY & AUDIENCE CONTEXT ACROSS ALL TRADITIONS ---
     idx_ch9 = find_idx("CHAPTER  09")
-    ch8_context_elems = [
-        make_heading3("8.12.5 Historical, literary and audience context across the traditions"),
-        make_para(
-            "A serious methodological danger in any rapid cross-tradition survey like §8.12.2 is prooftexting—lifting isolated ancient verses out of their historical time, geographical setting, literary genre, authorial voice and original audience. Reading a first-century pastoral letter, an Iron Age warfare narrative, a seventh-century Medinan wartime treaty, a battlefield philosophical epic or a Warring States political satire as if each were a flat modern legal statute distorts every tradition equally. Fairness therefore requires applying the exact same four-part historical-contextual filter—time, place, who was writing, and who they were writing to—uniformly across all nine traditions sampled above."
-        ),
-        make_para(
-            "In Christianity, several of the difficult passages cited in §8.12.2 shift substantially once read in their first-century Greco-Roman and Semitic setting. Luke 14:26 (“hate father and mother”) uses a standard Semitic idiom of comparative preference—confirmed by Genesis 29:31, Malachi 1:2–3 and the explicit parallel in Matthew 10:37 (“anyone who loves father or mother more than me”)—rather than commanding literal animosity. Ephesians 6:5–9 belongs to the Greco-Roman household-code genre (Haustafeln) addressed to a politically powerless minority under Roman law, where slave revolt meant mass crucifixion; the same passage immediately warns masters that they answer to an impartial Master (Ephesians 6:9), while Paul’s personal letter to Philemon urges him to receive the runaway slave Onesimus “no longer as a slave, but better than a slave, as a dear brother” (Philemon 16). First Timothy 2:12 addresses a specific local false-teaching crisis in Ephesus (centered on the Artemis cult) using the rare Greek verb authentein (whose sense—domineering/usurping authority versus ordinary teaching—remains actively debated), and sits alongside Paul’s own commendation of Phoebe the deacon (Romans 16:1), Junia among the apostles (Romans 16:7) and Priscilla instructing Apollos (Acts 18:26). Likewise, Matthew 25:46 is an apocalyptic judgment parable whose phrase aiōnios kolasis has been interpreted since early Christianity as eternal conscious torment, conditional immortality or restorative purification."
-        ),
-        make_para(
-            "The exact same contextual discipline reshapes how we read the other eight traditions. In Judaism, comparative Ancient Near Eastern inscriptions (such as the Mesha and Merneptah steles) show that “utterly destroy” (ḥerem) in Deuteronomy 20:16–17 and 1 Samuel 15:3 employed standard Iron Age hyperbolic warfare rhetoric—confirmed internally when Joshua 10–11 reports total annihilation while Judges 1 shows the same populations still living in the land. Iron Age Israelite servitude laws (Exodus 21; Leviticus 25) also introduced striking ancient-world protections—including Sabbath rest and fugitive-slave asylum (Deuteronomy 23:15–16), the direct opposite of Hammurabi’s Code—while later rabbinic jurisprudence effectively neutralized capital punishment (Mishnah Makkot 1:10). In Islam, Qur’an 9:29 emerged in a late Medinan wartime setting (the 630 CE Tabūk campaign against Byzantine-allied forces), leading many classical Ḥanafī and Mālikī jurists as well as modern contextualists to restrict its scope to active belligerents; classical jurists severely narrowed theft penalties (Q 5:38) through strict evidentiary thresholds and famine suspension under Caliph ʿUmar; Qur’an 4:34’s iḍribūhunna is read by many exegetes alongside reports that Muhammad never struck a woman; and the Qur’an itself assigns no worldly capital penalty for apostasy (cf. Q 2:256, “no compulsion in religion”), with later capital rules deriving from wartime hadith tied to political defection."
-        ),
-        make_para(
-            "The Asian traditions show parallel contextual nuance. In Hindu traditions, the Bhagavad Gītā (2.31–38; 18.47) is an epic philosophical dialogue spoken specifically to a warrior prince (Arjuna) facing a dynastic civil war, addressing vocational duty (svadharma) rather than endorsing caste cruelty; the harsh rules of the Manusmṛti (5.148; 8.270) come from a post-Vedic Brahminical legal treatise (smṛti, c. 2nd century BCE–3rd century CE), never holding the revealed authority of the Vedas (śruti) and long challenged from within by egalitarian bhakti poets. In Buddhism, the Eight Heavy Rules for nuns (Vinaya, Cullavagga 10.1) reflect patriarchal North Indian institutional pressures (with many scholars viewing them as later redactional additions contrasting with the Therīgāthā’s awakened women), and the karma-and-illness passage of Majjhima Nikāya 135 is explicitly counterbalanced by the Sīvaka Sutta (Saṃyutta Nikāya 36.21), where the Buddha flatly rejects the claim that all illness and suffering come from past karma. In Jainism, the Digambara restriction on female liberation reflects an internal monastic dispute over nudity that the Śvetāmbara tradition explicitly rejects (recognizing the 19th Tīrthaṅkara, Mallīnātha, as female). In Sikhism, Guru Gobind Singh wrote Zafarnāma 22 in 1705 CE directly to Emperor Aurangzeb after imperial siege and the killing of his sons, framing force strictly as a last resort after peaceful appeal failed. In Confucianism, Analects 17.25 likely addressed aristocratic household attendants (nüzi and xiaoren) in a Spring-and-Autumn court rather than all women universally, while Analects 13.18 reflects distrust of harsh Legalist state informants. Finally, Daodejing 65 (“not to enlighten the people”) addresses Warring States rulers in a paradoxical anti-Legalist register—warning against cunning state manipulation and propaganda (zhì), not advocating oppression."
-        ),
-        make_caption_title("TABLE  41b     /     Historical, literary and audience context across all nine sampled traditions"),
-        make_table(
-            ["Tradition", "Difficult texts in §8.12.2", "Time, place, author & audience context", "Residual ethical tension"],
-            [
-                ["Christianity", "Luke 14:26; Eph 6:5; 1 Tim 2:12; Matt 25:46", "Semitic preference idiom (Matt 10:37); 1st-c. Roman Haustafeln + Philemon 16; local Ephesus crisis; apocalyptic parable genre", "Accommodation of Roman slavery/patriarchy without explicit abolition; eternal-torment readings"],
-                ["Judaism", "Deut 20:16–17; 1 Sam 15:3; Lev 25:44–46", "Iron Age ANE hyperbolic warfare rhetoric (Josh 10 vs Judg 1); asylum law (Deut 23:15); rabbinic limits (m. Makkot 1:10)", "Harsh conquest framing and non-Israelite chattel distinctions in foundational Torah text"],
-                ["Islam", "Q 9:29; Q 5:38; Q 4:34; apostasy hadith", "Late Medinan Byzantine/Tabūk wartime context; high juristic hurdles for hudūd; wartime treason backdrop for apostasy", "Classical legal codification as standing divine law makes historical restriction harder"],
-                ["Hinduism", "Gītā 18.47; Manusmṛti 5.148, 8.270", "Epic battlefield dialogue to a kṣatriya prince; Manusmṛti is post-Vedic smṛti (not śruti), contested by bhakti movements", "Birth-based varṇa/caste hierarchies and gender restrictions shaped classical law"],
-                ["Buddhism", "Cullavagga 10.1; MN 135", "Patriarchal North Indian monastic redaction vs Therīgāthā; SN 36.21 explicitly rejects all-karma explanations of illness", "Institutional subordination of bhikkhunī orders persisted across monastic lineages"],
-                ["Jainism", "Digambara female liberation limit", "Sectarian monastic debate over sky-clad nudity; Śvetāmbara tradition affirms female mokṣa (Mallīnātha)", "Monastic austerity ideals remain sharply divided along gender lines in Digambara order"],
-                ["Sikhism", "Zafarnāma 22 (armed force)", "1705 CE Persian letter from Guru Gobind Singh to Emperor Aurangzeb after siege and martyrdom of his sons", "Last-resort force still differs from categorical pacifism under §8.12.1’s rubric"],
-                ["Confucianism", "Analects 17.25; 13.18; Mencius 3B9", "Spring-and-Autumn aristocratic court (household attendants) and Warring States resistance to Legalist coercion", "Graded filial obligation still conflicts with modern impartial civic equality"],
-                ["Daoism", "Daodejing 65 (“not to enlighten”)", "Warring States anti-Legalist satire warning rulers against cunning propaganda and technocratic artifice (zhì)", "Quietist anti-institutionalism offers thin guidance for adjudicating rights and justice"],
-            ],
-            [1350, 1750, 3450, 2753],
-        ),
-        make_how_to_read(
-            "Applying uniform historical-critical context rescues every tradition from lazy prooftexting while candidly preserving the real ethical tensions that remain once context is accounted for."
-        ),
-        make_callout(
-            "Contextual Symmetry.",
-            "Historical, literary and audience context cuts cleanly in both directions. It prevents hostile caricature of every scripture—from Luke 14:26 and Deuteronomy 23 to Saṃyutta Nikāya 36.21 and Daodejing 65—while leaving intact the deeper philosophical question critics still press against claims of timeless divine inerrancy: why an omniscient moral lawgiver accommodated local patriarchal or slaveholding structures rather than repudiating them outright. That is why §8.12 treats textual moral scores as illustrative and enters no separate multiplier into Chapter 9."
-        ),
-    ]
+    ch8_context_elems = build_context_section()
     for offset, el in enumerate(ch8_context_elems):
         body.insert(idx_ch9 + offset, el)
 
@@ -1457,7 +1739,7 @@ def build():
     body.insert(
         idx_app_f + 1,
         make_para(
-            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 adversarial AI peer-review panel (three AI reviewer personas playing specialist roles, recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting the 10,000-dot grid of the human-scale figure (now Figure 1d) and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 85’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents. Chapter 11 also gained §11.13, on reasonable disagreement and its limits.",
+            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 adversarial AI peer-review panel (three AI reviewer personas playing specialist roles, recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting the 10,000-dot grid of the human-scale figure (now Figure 1d) and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 85’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents. Chapter 11 also gained §11.13, on reasonable disagreement and its limits. Section 8.12.5 now reads the passages that §8.12.2 judges in their historical, literary and audience context for all nine traditions, admired and troubling alike. That reading raises the illustrative Confucian moral total from 17 to 18 and changes no number in Chapter 9.",
             lead_bold="Eleventh revision. ",
         ),
     )
@@ -1708,6 +1990,7 @@ def build():
 
     # --- §6.3.2: THE BURNING OF RIVAL COPIES AND THE RECORD OF VARIATION ---
     add_uthman_burning(body)
+    apply_context_moral_revisions(body)
 
     # --- AUTOMATIC CONTENTS (TOC FIELD BUILT FROM THE HEADINGS) ---
     make_contents_automatic(body)

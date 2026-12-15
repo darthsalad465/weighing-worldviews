@@ -131,6 +131,10 @@ def main():
             "Rissanen, Jorma. 1978.", "Roko. 2010.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
             "Solomonoff, Ray J. 1964.", "Spinoza, Baruch.", "Swinburne, Richard. 1997.",
             "Tsirelson (Cirel’son), Boris S.", "Wang, Richard J.", "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
+            "Afsaruddin, Asma. 2013.", "Benin, Stephen D. 1993.", "Fenech, Louis E. 2013.",
+            "Köstenberger, Andreas J., and Thomas R. Schreiner, eds. 2016.", "Kroeger, Richard Clark, and Catherine Clark Kroeger. 1992.",
+            "Olivelle, Patrick. 2005.", "Peters, Rudolph. 2005.", "Saeed, Abdullah, and Hassan Saeed. 2004.",
+            "Tigay, Jeffrey H. 1996.", "Tsedroen, Jampa, and Bhikkhu Anālayo. 2013.",
         ]
         for k in expected_bib_keys:
             matches = [b for b in bib_paras if b.startswith(k)]
@@ -262,6 +266,32 @@ def main():
         styles_xml = z.read("word/styles.xml").decode("utf-8")
         assert 'w:styleId="TOC1"' in styles_xml and 'w:styleId="TOC2"' in styles_xml, "Contents paragraph styles missing"
         print(f"[PASS] Contents is an automatic table of contents: all {len(toc_lines)} lines are tied to exactly one heading each, with no typed page numbers.")
+
+        # 5d. §8.12 moral tables: every total equals its row, Table 41 follows from
+        #     Table 40, and §8.12.5 carries no em-dashes and no stale claims.
+        def table_after(caption):
+            i = next(k for k, t in enumerate(texts) if t.startswith(caption))
+            for el in body_list[i + 1:i + 4]:
+                if el.tag == f"{W}tbl":
+                    return [["".join(t.text or "" for t in tc.findall(f".//{W}t")).strip()
+                             for tc in tr.findall(f"{W}tc")] for tr in el.findall(f"{W}tr")]
+            raise AssertionError(f"No table after {caption}")
+        t40 = {r[0]: [int(v) for v in r[1:]] for r in table_after("TABLE  40 ")[1:]}
+        t41 = {r[0]: [int(v) for v in r[1:]] for r in table_after("TABLE  41 ")[1:]}
+        assert len(t40) == 9 and len(t41) == 9
+        for trad, v in t40.items():
+            sc, foes, risk, aid, harm, just, truth, fid, total = v
+            assert sum(v[:8]) == total, f"Table 40 {trad}: row sums to {sum(v[:8])}, total says {total}"
+            assert t41[trad][:3] == [total, total + just + truth + fid, total + aid + foes], f"Table 41 {trad} does not follow from Table 40"
+        assert t40["Confucianism"][2] == 2 and t40["Confucianism"][8] == 18
+        i_ctx = next(k for k, t in enumerate(texts) if t.startswith("8.12.5 "))
+        i_end = next(k for k, t in enumerate(texts) if k > i_ctx and t == "CHAPTER  09")
+        ctx = "\n".join(texts[i_ctx:i_end])
+        assert "—" not in ctx, "§8.12.5 contains an em-dash"
+        for stale in ["rescues every tradition", "effectively neutralized", "Paul’s own commendation", "anti-Legalist",
+                      "the direct opposite of Hammurabi", "wartime hadith"]:
+            assert stale not in ctx, f"Stale §8.12.5 claim still present: {stale}"
+        print("[PASS] §8.12 moral tables are internally consistent (Confucian total 18), and §8.12.5 has no em-dashes or withdrawn claims.")
 
         # 6. Check doubled consecutive words in all Revision X sections
         rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
