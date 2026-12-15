@@ -105,6 +105,107 @@ def make_cover_perfected():
     print("Saved", out)
 
 
+def make_cover_sepia():
+    """Warm Sepia / Illuminated Manuscript Cover: Antique Astrolabe & Precision Scales on Parchment."""
+    PARCH = "#F6F1E7"
+    INK = "#2B2118"
+    CRIMSON = "#8B2E24"
+    GOLD = "#B5852A"
+    fig, ax = plt.subplots(figsize=(11.0, 3.6), dpi=300, facecolor=PARCH)
+    ax.set_facecolor(PARCH)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.96, bottom=0.04)
+    ax.axis("off")
+
+    # Ornate double antique border rule
+    for pad, lw, col in [(0.0, 1.4, GOLD), (0.06, 0.7, INK)]:
+        rect = patches.Rectangle((-5.4 + pad, -1.55 + pad), 10.8 - 2 * pad, 3.1 - 2 * pad,
+                                 fill=False, edgecolor=col, linewidth=lw, alpha=0.65)
+        ax.add_patch(rect)
+
+    # Central illuminated astrolabe rings
+    t = np.linspace(0, 2 * np.pi, 600)
+    for r, col, lw, al in [(1.28, INK, 1.3, 0.7), (1.16, GOLD, 1.0, 0.8), (0.88, CRIMSON, 1.2, 0.75), (0.52, GOLD, 0.9, 0.7)]:
+        ax.plot(r * np.cos(t), r * np.sin(t), color=col, linewidth=lw, alpha=al)
+    # Astrolabe meridian arcs & compass rays
+    for ang in np.linspace(0, np.pi, 12, endpoint=False):
+        ax.plot([-1.28 * np.cos(ang), 1.28 * np.cos(ang)], [-1.28 * np.sin(ang), 1.28 * np.sin(ang)],
+                color=INK, linewidth=0.6, alpha=0.25)
+
+    # Balanced horizontal beam with twin suspended scale arcs (left & right)
+    ax.plot([-3.8, 3.8], [0, 0], color=INK, linewidth=1.6, zorder=4)
+    for sx, pan_col in [(-3.1, INK), (3.1, CRIMSON)]:
+        ax.plot([sx, sx - 0.58], [0, -0.78], color=GOLD, linewidth=1.0, alpha=0.8)
+        ax.plot([sx, sx + 0.58], [0, -0.78], color=GOLD, linewidth=1.0, alpha=0.8)
+        arc = np.linspace(np.pi, 2 * np.pi, 200)
+        ax.fill(sx + 0.62 * np.cos(arc), -0.78 + 0.28 * np.sin(arc), color=pan_col, alpha=0.14)
+        ax.plot(sx + 0.62 * np.cos(arc), -0.78 + 0.28 * np.sin(arc), color=pan_col, linewidth=1.8)
+        ax.scatter([sx], [0], color=GOLD, edgecolor=INK, linewidth=0.9, s=36, zorder=5)
+
+    # Central crimson & gold compass star
+    star_x, star_y = [], []
+    for k in range(17):
+        a = k * np.pi / 8
+        r = 0.86 if k % 2 == 0 else 0.28
+        star_x.append(r * np.cos(a)); star_y.append(r * np.sin(a))
+    ax.fill(star_x, star_y, color=CRIMSON, alpha=0.14, zorder=3)
+    ax.plot(star_x, star_y, color=CRIMSON, linewidth=1.8, zorder=4)
+    ax.scatter([0], [0], color=GOLD, edgecolor=CRIMSON, linewidth=1.4, s=56, zorder=6)
+
+    ax.set_xlim(-5.6, 5.6); ax.set_ylim(-1.68, 1.68); ax.set_aspect("equal")
+    out = os.path.join(FIG_DIR, "cover_sepia.png")
+    fig.savefig(out, dpi=300, facecolor=PARCH)
+    plt.close(fig)
+    print("Saved", out)
+
+
+def make_cover_dark():
+    """Dark / Midnight Cosmos Cover: Luminous Celestial Starfield & Golden Wave Horizon."""
+    BG = "#0E1722"
+    CYAN = "#48CAE4"
+    TEAL_G = "#2EC4B6"
+    GOLD = "#E2A45B"
+    rng = np.random.default_rng(42)
+
+    fig, ax = plt.subplots(figsize=(11.0, 3.6), dpi=300, facecolor=BG)
+    ax.set_facecolor(BG)
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.96, bottom=0.06)
+    ax.axis("off")
+
+    # Subtle twinkling starfield
+    sx = rng.uniform(-5.5, 5.5, 160)
+    sy = rng.uniform(0.05, 1.06, 160)
+    ss = rng.uniform(1.0, 8.0, 160)
+    sa = rng.uniform(0.15, 0.72, 160)
+    for x0, y0, s0, a0 in zip(sx, sy, ss, sa):
+        ax.scatter([x0], [y0], s=s0, color="#E6F1FF", alpha=a0, linewidths=0, zorder=1)
+
+    # Luminous constellation arcs & celestial orbits
+    x = np.linspace(-5.5, 5.5, 2000)
+    env = np.power(0.5 * (1.0 + np.cos(np.pi * np.clip(np.abs(x) / 5.35, 0, 1))), 0.4)
+    cmap_dark = LinearSegmentedColormap.from_list("dark_celest", ["#1E4E79", TEAL_G, CYAN])
+    for i, mu in enumerate(np.linspace(-2.2, 2.2, 19)):
+        t = i / 18.0
+        sig = 0.90 + 0.14 * np.cos(np.pi * (t - 0.5))
+        y = 0.92 * np.exp(-0.5 * ((x - mu) / sig) ** 2) * env
+        ax.plot(x, y, color=cmap_dark(t), linewidth=1.15, alpha=0.58, zorder=2)
+
+    # Glowing molten-gold focal curve
+    mu_c = 0.35
+    yc = 0.95 * np.exp(-0.5 * ((x - mu_c) / 0.88) ** 2) * env
+    ax.fill_between(x, 0, yc, color=GOLD, alpha=0.12, zorder=3)
+    ax.plot(x, yc, color=GOLD, linewidth=6.5, alpha=0.18, solid_capstyle="round", zorder=4)
+    ax.plot(x, yc, color=GOLD, linewidth=2.8, solid_capstyle="round", zorder=5)
+    ax.scatter([mu_c], [0.95], color="#FFF3D6", edgecolor=GOLD, linewidth=2.0, s=64, zorder=6)
+
+    # Glowing horizon baseline
+    ax.plot([-5.5, 5.5], [0, 0], color=CYAN, linewidth=1.3, alpha=0.75, zorder=6)
+    ax.set_xlim(-5.65, 5.65); ax.set_ylim(-0.08, 1.10)
+    out = os.path.join(FIG_DIR, "cover_dark.png")
+    fig.savefig(out, dpi=300, facecolor=BG)
+    plt.close(fig)
+    print("Saved", out)
+
+
 # =====================================================================
 # 2. ELEVEN COHESIVE CHAPTER OPENING ART PLATES
 # =====================================================================
@@ -506,6 +607,8 @@ def make_fig7b_five_family_flip():
 
 def main():
     make_cover_perfected()
+    make_cover_sepia()
+    make_cover_dark()
     make_chapter_plates()
     make_fig0_bayesian_flow()
     make_fig1f_christian_timeline()

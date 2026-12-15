@@ -340,6 +340,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <canvas id="starfield"></canvas>
   <svg id="atlas-svg" viewBox="-820 -560 1640 1120">
     <g id="viewport">
+      <g id="layer-theme-art"></g>
       <g id="layer-halos"></g>
       <g id="layer-edges"></g>
       <g id="layer-nodes"></g>
@@ -535,8 +536,50 @@ function initLanguageDropdown() {
   sel.value = LANG;
 }
 
+function renderThemeArt(theme) {
+  const g = document.getElementById('layer-theme-art');
+  if (!g) return;
+  let s = '';
+  if (theme === 'celestial') {
+    // Astronomical astrolabe & meridian rings
+    [220, 390, 560, 730].forEach(r => {
+      s += `<circle cx="0" cy="0" r="${r}" fill="none" stroke="#94B2DA" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="4 8"/>`;
+    });
+    for (let a = 0; a < 180; a += 30) {
+      const rad = a * Math.PI / 180, x = 760 * Math.cos(rad), y = 760 * Math.sin(rad);
+      s += `<line x1="${-x}" y1="${-y}" x2="${x}" y2="${y}" stroke="#E2A45B" stroke-opacity="0.08" stroke-width="1"/>`;
+    }
+  } else if (theme === 'manuscript') {
+    // Illuminated parchment double border + antique compass rose & balance beam
+    s += `<rect x="-780" y="-520" width="1560" height="1040" fill="none" stroke="#B07D2B" stroke-opacity="0.28" stroke-width="2"/>`;
+    s += `<rect x="-768" y="-508" width="1536" height="1016" fill="none" stroke="#9E3325" stroke-opacity="0.18" stroke-width="1"/>`;
+    s += `<circle cx="0" cy="0" r="340" fill="none" stroke="#B07D2B" stroke-opacity="0.18" stroke-width="1.5"/>`;
+    s += `<line x1="-680" y1="0" x2="680" y2="0" stroke="#9E3325" stroke-opacity="0.12" stroke-width="1.4"/>`;
+  } else if (theme === 'botanical') {
+    // Organic Fibonacci petal / botanical leaf-vein arcs
+    for (let i = 0; i < 12; i++) {
+      const ang = i * 30;
+      s += `<ellipse cx="0" cy="0" rx="540" ry="185" transform="rotate(${ang})" fill="none" stroke="#1E7A6E" stroke-opacity="0.09" stroke-width="1.2"/>`;
+    }
+  } else if (theme === 'swiss') {
+    // Crisp Bauhaus architectural grid & golden-ratio circles
+    for (let x = -720; x <= 720; x += 120) s += `<line x1="${x}" y1="-520" x2="${x}" y2="520" stroke="#0F172A" stroke-opacity="0.05" stroke-width="1"/>`;
+    for (let y = -480; y <= 480; y += 120) s += `<line x1="-760" y1="${y}" x2="760" y2="${y}" stroke="#0F172A" stroke-opacity="0.05" stroke-width="1"/>`;
+    s += `<circle cx="0" cy="0" r="460" fill="none" stroke="#1D4ED8" stroke-opacity="0.09" stroke-width="1.6"/>`;
+    s += `<circle cx="0" cy="0" r="284" fill="none" stroke="#DC2626" stroke-opacity="0.08" stroke-width="1.2"/>`;
+  } else if (theme === 'aurora') {
+    // Flowing luminous aurora wave ribbons
+    for (let k = -3; k <= 3; k++) {
+      const y0 = k * 95;
+      s += `<path d="M -820 ${y0} Q -410 ${y0 - 110} 0 ${y0} T 820 ${y0}" fill="none" stroke="${k % 2 === 0 ? '#C084FC' : '#38BDF8'}" stroke-opacity="0.13" stroke-width="2.2"/>`;
+    }
+  }
+  g.innerHTML = s;
+}
+
 function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
+  renderThemeArt(theme);
   playChime(523.25);
 }
 
@@ -967,6 +1010,7 @@ if ('speechSynthesis' in window) {
 }
 initStars();
 initLanguageDropdown();
+renderThemeArt('celestial');
 applyUIText();
 renderFilterBar();
 resetView();

@@ -408,7 +408,19 @@ for e in EL[:front_end]:
         continue
     if e.find(".//" + A + "blip") is not None:
         name, (w, h) = save_image(e)
-        front_html.append(f'<div class="fimg cover" data-src="{name}" style="aspect-ratio:{w}/{h}"></div>')
+        # Also bundle bespoke dark-theme cover illustration
+        dark_cov_src = os.path.join(os.path.dirname(os.path.abspath(DOCX)), "figures", "cover_dark.png")
+        if os.path.exists(dark_cov_src):
+            dim = Image.open(dark_cov_src).convert("RGB")
+            if dim.width > 1800:
+                dim = dim.resize((1800, round(dim.height * 1800 / dim.width)), Image.LANCZOS)
+            dim.save(os.path.join(OUT, "img/cover_dark.webp"), "WEBP", quality=88, method=6)
+            front_html.append(
+                f'<div class="fimg cover cov-l" data-src="{name}" style="aspect-ratio:{w}/{h}"></div>'
+                f'<div class="fimg cover cov-d" data-src="img/cover_dark.webp" style="aspect-ratio:{dim.width}/{dim.height}"></div>'
+            )
+        else:
+            front_html.append(f'<div class="fimg cover" data-src="{name}" style="aspect-ratio:{w}/{h}"></div>')
         continue
     if not t:
         continue

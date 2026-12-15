@@ -70,6 +70,14 @@ def build_interactive_html():
     engine_srcdoc = html.escape(engine_raw, quote=True)
     engine_js_literal = json.dumps(engine_raw).replace("</script>", "<\\/script>")
 
+    def _b64_png(path):
+        with open(path, "rb") as fp:
+            return "data:image/png;base64," + base64.b64encode(fp.read()).decode("ascii")
+
+    cover_light_b64 = _b64_png(os.path.join(BASE_DIR, "figures", "cover_perfected.png"))
+    cover_sepia_b64 = _b64_png(os.path.join(BASE_DIR, "figures", "cover_sepia.png"))
+    cover_dark_b64  = _b64_png(os.path.join(BASE_DIR, "figures", "cover_dark.png"))
+
     with zipfile.ZipFile(DOCX_PATH, "r") as z:
         doc = ET.fromstring(z.read("word/document.xml"))
         rels = ET.fromstring(z.read("word/_rels/document.xml.rels"))
@@ -115,8 +123,18 @@ def build_interactive_html():
             if blip is not None:
                 rid = blip.attrib.get(f"{R}embed")
                 if rid in rid_to_b64:
-                    cls = "cover-img" if idx < 10 else "fig-img"
-                    html_blocks.append(f'<div class="img-wrap"><img class="{cls}" src="{rid_to_b64[rid]}" alt="Figure" loading="lazy"></div>')
+                    if idx < 10:
+                        html_blocks.append(
+                            f'<div class="img-wrap cover-themed">'
+                            f'<img class="cover-img cov-light" src="{cover_light_b64}" alt="Cover illustration (Light theme)">'
+                            f'<img class="cover-img cov-sepia" src="{cover_sepia_b64}" alt="Cover illustration (Warm Sepia theme)">'
+                            f'<img class="cover-img cov-dark" src="{cover_dark_b64}" alt="Cover illustration (Dark theme)">'
+                            f'</div>'
+                        )
+                    elif rid in {f"rId{109 + n}" for n in range(1, 12)}:
+                        html_blocks.append(f'<div class="img-wrap ch-art-wrap"><img class="ch-art" src="{rid_to_b64[rid]}" alt="Chapter illustration" loading="lazy"></div>')
+                    else:
+                        html_blocks.append(f'<div class="img-wrap"><img class="fig-img" src="{rid_to_b64[rid]}" alt="Figure" loading="lazy"></div>')
                 continue
 
             if not txt:
@@ -409,6 +427,17 @@ def build_interactive_html():
     font-family: "Segoe UI", sans-serif;
   }}
   .modal-frame {{ flex: 1; width: 100%; border: none; }}
+  .cover-themed .cov-sepia, .cover-themed .cov-dark {{ display: none; }}
+  body.theme-sepia .cover-themed .cov-light {{ display: none; }}
+  body.theme-sepia .cover-themed .cov-sepia {{ display: block; border-radius: 6px; }}
+  body.theme-dark .cover-themed .cov-light {{ display: none; }}
+  body.theme-dark .cover-themed .cov-dark {{ display: block; border-radius: 8px; }}
+  .ch-art-wrap {{ margin: 14px 0 22px; }}
+  .ch-art {{ max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px; }}
+  body.theme-sepia .ch-art {{ mix-blend-mode: multiply; filter: sepia(0.35) hue-rotate(-12deg) saturate(1.12) contrast(1.06); border-top: 1px solid rgba(181,133,42,0.35); border-bottom: 1px solid rgba(181,133,42,0.35); padding: 8px 0; }}
+  body.theme-dark .ch-art {{ filter: invert(1) hue-rotate(180deg) saturate(1.32) brightness(1.08); mix-blend-mode: lighten; }}
+  body.theme-sepia .fig-img {{ mix-blend-mode: multiply; }}
+  body.theme-dark .fig-img {{ filter: brightness(0.94) contrast(1.04); border-radius: 6px; }}
   mark.hl {{ background: #FDE68A; color: #0F2437; padding: 0 2px; border-radius: 2px; }}
   .tts-s {{ border-radius: 4px; transition: background 0.16s ease, box-shadow 0.16s ease; }}
   .tts-s.speaking {{ background: rgba(226, 164, 91, 0.34); box-shadow: 0 0 0 3px rgba(226, 164, 91, 0.22); }}
