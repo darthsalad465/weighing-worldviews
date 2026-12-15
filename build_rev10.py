@@ -1583,7 +1583,7 @@ def build():
         ),
         make_heading3("9.23.2 The 2D Epistemic Pareto Frontier"),
         make_para(
-            "Because reasonable philosophers disagree about how much weight to place on upfront simplicity versus predictive fit, Figure 7 plots the ten mutually exclusive top-level metaphysical families directly on two axes—Upfront Complexity Cost (L_prior) versus Predictive Surprise (L_surp). Marker sizes in Panel A carry no information. A worldview lies on the Epistemic Pareto Frontier if no rival is simultaneously simpler upfront and less surprised by the evidence."
+            "Because reasonable philosophers disagree about how much weight to place on upfront simplicity versus predictive fit, Figure 7 plots the ten mutually exclusive top-level metaphysical families directly on two axes—Upfront Complexity Cost (L_prior) versus Predictive Surprise (L_surp). Every marker in Panel A has the same size. A worldview lies on the Epistemic Pareto Frontier if no rival is simultaneously simpler upfront and less surprised by the evidence."
         ),
         make_image_para("rId106", 106, "fig7_pareto_mdl.png", new_images[5][3]),
         make_caption_title("Figure 7   /   The epistemic Pareto frontier and total bit-cost gap"),
