@@ -50,7 +50,7 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 Requires **Python 3.9+** with `numpy`, `matplotlib`, `Pillow`, and `pymupdf` (for PDF verification):
 
 ```bash
-# 1. Verify Revision IX baseline (superseding legacy Rev. IX scripts model.py, biology.py, deity.py, joint.py) and compute Rev. X/XI 23-branch sensitivities
+# 1. Reproduce the Revision IX baseline figures (not the Rev. IX grids; see "Not included" below) and compute the Rev. X/XI 23-branch sensitivities
 python simulation_model.py
 
 # 2. Compute Shannon log-odds bit-ledger, 2D Epistemic Pareto Frontier, and Equal-Family Fairness Audit
@@ -76,7 +76,7 @@ python build_interactive_paper.py
 python audit_manuscript.py
 ```
 
-**Not included:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote, which produced the Revision IX sensitivity grids in §§9.8–9.21 and Appendix H.7–H.8. The book says so where it cites them. `simulation_model.py` reproduces the Revision IX headline values (naturalism 43.90%, perfect theism 18.62%, purposive 35.59%, Nicene 1.23%, any deity 42.39%, biological split 44.27%), but not the grids.
+**Not included:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote, which produced the Revision IX sensitivity grids in §§9.8–9.21 and Appendix H.7–H.8. The book says so where it cites them. `simulation_model.py` reproduces the Revision IX headline values (naturalism 43.90%, perfect theism 18.62%, purposive 35.59%, Nicene 1.23%, any deity 42.39%, biological split 44.27%), but not the deity, biology and joint grids, most rows of Table 45 or the §4.14 existence checks.
 
 ---
 
