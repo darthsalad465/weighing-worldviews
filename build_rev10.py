@@ -2095,6 +2095,7 @@ def build():
     apply_context_moral_revisions(body)
     apply_rev12_fixes(body)
     add_robustness_section(body)
+    body.insert(find_idx("1.3 "), make_para('This book is not an invitation to join or leave a religion, or to adopt a different worldview. Its aim is to help readers understand why others see the same evidence differently and to apply the same standards to their own beliefs that they apply to others. You do not have to change your mind for that exercise to be worthwhile.'))
 
     # Expand the Chapter 7 comparison without changing any model inputs.
     madhyamaka_at = find_idx("7.6.6 ")
