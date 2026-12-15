@@ -19,13 +19,13 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 
 ## Core Questions & Revision X Headline Results
 
-Rather than conflating local cosmic creation, ultimate metaphysics, and divine identity into a single percentage, **Revision X** evaluates a **23-branch mutually exclusive, exhaustive Bayesian partition** (including a 9% unconceived-alternatives catch-all), converts it into an additive **Minimum Description Length (MDL) bit-ledger** (§9.23), subjects its own framing to a **Structural Fairness Audit** (§10.14), and runs a **100,000-draw Monte Carlo sensitivity analysis** (Appendix I).
+Rather than conflating local cosmic creation, ultimate metaphysics, and divine identity into a single percentage, **Revision X** evaluates a **23-branch mutually exclusive, exhaustive Bayesian partition** (including a 9% unconceived-alternatives catch-all), converts it into an additive **Shannon log-odds bit-ledger** (§9.23), subjects its own framing to a **Structural Fairness Audit** (§10.15), and runs a **100,000-draw Monte Carlo sensitivity analysis** (Appendix I).
 
 ### Three Separated Ultimate Questions (§9.22, Proportional Residual Allocation)
 
 > **How to read these numbers:** These percentages do **not** claim to be accurate, objective probabilities of truth. They serve strictly as an explicit comparative scale recording what the adversarial AI adjudications and AI critiques argued over and decided under stated assumptions.
 
-| Question | Reference ($h=1.0$) | With Bio Split ($h=0.5$) | 100k MC Median | 10%–90% Band |
+| Question | Reference ($h=1.0$) | With Bio Split ($h=0.5$) | 100k MC Median (independent) | 10%–90% Band (independent) |
 |---|---:|---:|---:|---|
 | **Q1:** Our observable universe was intentionally created | **42.96%** | **44.85%** | 44.81% | `[30.36%, 60.98%]` |
 | **Q2:** Ultimate reality has an intelligent foundation | **39.76%** | **41.75%** | 41.48% | `[26.69%, 58.41%]` |
@@ -34,9 +34,9 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 
 ### Key Methodological Findings
 - **Simulation separates Q1 from Q2 (§4.27, §9.22):** Under higher Bostromian demographic priors (10%–20%), **Q1** crosses 50% (reaching **59.71%** at 20% prior) while **Q2** remains near **40–43%**, demonstrating numerically that our observable universe could be intentionally created even if ultimate reality is naturalistic.
-- **MDL Bit-Ledger & Epistemic Pareto Frontier (§9.23):** Only **3 of the 10** mutually exclusive metaphysical families sit on the baseline Epistemic Pareto Frontier (**Perfect theism**, **Unsimulated physicalism**, and **Russellian naturalism**). Naturalism and purposive ultimate reality are separated by only **0.25 bits** (a quarter of a coin flip), whereas Perfect theism and Nicene Christianity are separated by **3.93 bits** (~15:1).
-- **Structural Fairness Audit (§10.14):** Stripping away naturalism’s initial prior advantage via an **Equal-9-Families** test drops Naturalism from `43.13%` to **32.00%** right beside Purposive ultimate reality at **30.26%** (`Q3* = 51.68%`).
-- **100,000-Run Monte Carlo Bounds (Appendix I):** Across 100,000 defensible joint parameter draws, Q1, Q2, and Q3 cross 50% in **26%–43%** of scenarios and reach dogmatic `>95%` or `<5%` certainty in **0.000%** of runs.
+- **Shannon Log-Odds Bit-Ledger & Epistemic Pareto Frontier (§9.23):** Only **3 of the 10** mutually exclusive metaphysical families sit on the baseline Epistemic Pareto Frontier (**Perfect theism**, **Unsimulated physicalism**, and **Russellian naturalism**). Naturalism and purposive ultimate reality are separated by only **0.25 bits** (a quarter of a coin flip), whereas Perfect theism and Nicene Christianity are separated by **3.93 bits** (~15:1).
+- **Structural Fairness Audit (§10.15):** Stripping away naturalism’s initial prior advantage via an **Equal-9-Families** test drops Naturalism from `43.13%` to **32.00%** right beside Purposive ultimate reality at **30.26%** (`Q3* = 51.68%`).
+- **100,000-Run Monte Carlo Bounds (Appendix I):** Across 100,000 tight independent parameter draws, Q1, Q2, and Q3 cross 50% in **26%–43%** of scenarios and reach dogmatic `>95%` or `<5%` certainty in **0.000%** of runs. Under the wider correlated analysis added in the Eleventh Revision (ρ = 0.55, 100,000 draws), the Q1 10%–90% band widens to roughly **15%–87%** and **2.7%–3.1%** of runs exceed 95%.
 
 ---
 
@@ -48,14 +48,15 @@ Requires **Python 3.9+** with `numpy`, `matplotlib`, `Pillow`, and `pymupdf` (fo
 # 1. Verify Revision IX baseline and compute Revision X 23-branch simulation model & sensitivities
 python simulation_model.py
 
-# 2. Compute MDL bit-ledger, 2D Epistemic Pareto Frontier, and Equal-Family Fairness Audit
+# 2. Compute Shannon log-odds bit-ledger, 2D Epistemic Pareto Frontier, and Equal-Family Fairness Audit
 python mdl_model.py
 
-# 3. Extract all 68 Appendix A propositions, run 100,000-draw Monte Carlo, and build Figure 8
+# 3. Extract all 71 Appendix A propositions, run 100,000-draw Monte Carlo, and build Figure 8
 python engine_analysis.py
 
-# 4. Generate all 300-DPI Revision X figures (Figures 1b–1d, 5–7)
+# 4. Generate all 300-DPI Revision X figures (Figures 1b–1e, 5–7)
 python rev10_figures.py
+python fig1e_human_scale.py
 python fig7_pareto_mdl.py
 
 # 5. Build the standalone 8-tab interactive Worldview Probability Engine
@@ -73,10 +74,10 @@ As stated in the monograph’s *Authorship and use of this work* section (p. 3) 
 
 | Contributor / Model | Role & Contributions |
 |---|---|
-| **Jack Broda** | **Project Architect, Director & Editor** — Conceived the adversarial six-brief adjudication structure, directed all ten revisions, initiated the hostile peer reviews, identified the simulation & three-question framework, and made final editorial decisions. |
+| **Jack Broda** | **Project Architect, Director & Editor** — Conceived the adversarial six-brief adjudication structure, directed all eleven revisions, initiated the hostile peer reviews, identified the simulation & three-question framework, and made final editorial decisions. |
 | **ChatGPT 6.3 Astra (OpenAI Codex)** | **Core Adjudication & Revisions 6–9** — Produced the six-brief adjudication forming Chapters 3–6 and 8–10; added existence odds (§§4.14–4.15), biological design (§§4.16–4.26), joint sensitivity tests (§§9.13–9.21), conditional proof (§§11.10–11.11), the original Python replication suite, and book typesetting. |
 | **Claude Opus 5.5 (Anthropic)** | **Source Verification & Comparative Expansion** — Verified all 214 initial references against primary and publisher records (Appendix B), researched and wrote Chapter 7 (Judaism, Hinduism, and Buddhism), and expanded the adjudication into full monograph form. |
-| **Google Antigravity (Gemini 4 Neon)** | **Hostile Peer Reviews & Revision X** — Conducted the outside Bayesian peer reviews (Appendix H); authored Revision X (Simulation Theory §§4.27 & 9.22, Q1/Q2/Q3 separation, Figures 1b–1d & 5–8, Global Metaphysical Mapping §7.8, MDL Bit-Ledger & 2D Epistemic Pareto Frontier §9.23, Structural Fairness Audit §10.14, Pascal’s Wager §10.15, and Appendix I); built the 8-tab Interactive Worldview Probability Engine and Unified Interactive Monograph. |
+| **Google Antigravity (Gemini 4 Neon)** | **Hostile Peer Reviews & Revision X** — Conducted the outside Bayesian peer reviews (Appendix H); authored Revision X (Simulation Theory §§4.27 & 9.22, Q1/Q2/Q3 separation, Figures 1b–1e & 5–8, Global Metaphysical Mapping §7.9, Shannon Log-Odds Bit-Ledger & 2D Epistemic Pareto Frontier §9.23, Structural Fairness Audit §10.15, Pascal’s Wager §10.16, and Appendix I); built the 8-tab Interactive Worldview Probability Engine and Unified Interactive Monograph. |
 
 ---
 
