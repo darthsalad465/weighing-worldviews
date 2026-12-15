@@ -377,7 +377,7 @@ def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
 
-    # 1. Register 7 new images in word/media/ and word/_rels/document.xml.rels
+    # 1. Register 8 new images in word/media/ and word/_rels/document.xml.rels
     new_images = [
         ("rId101", 101, "image6.png",  os.path.join(FIG_DIR, "fig1b_existence_cascade.png")),
         ("rId102", 102, "image7.png",  os.path.join(FIG_DIR, "fig1c_pedigree_collapse.png")),
@@ -386,6 +386,7 @@ def build():
         ("rId105", 105, "image10.png", os.path.join(FIG_DIR, "fig6_simulation_sensitivity.png")),
         ("rId106", 106, "image11.png", os.path.join(FIG_DIR, "fig7_pareto_mdl.png")),
         ("rId107", 107, "image12.png", os.path.join(FIG_DIR, "fig8_monte_carlo_and_ladder.png")),
+        ("rId108", 108, "image13.png", os.path.join(FIG_DIR, "fig1e_human_scale_intuition.png")),
     ]
 
     rels_root = ET.fromstring(files["word/_rels/document.xml.rels"])
@@ -535,6 +536,18 @@ def build():
     ]
     for offset, el in enumerate(fig1c_elems):
         body.insert(idx_4148 + offset, el)
+
+    # Diagram 1e at the end of §4.14.8 right before §4.15
+    idx_415 = find_idx("4.15 Which small probabilities change the odds?")
+    fig1e_elems = [
+        make_image_para("rId108", 108, "fig1e_human_scale_intuition.png", new_images[7][3]),
+        make_caption_title("Figure 1e   /   What these chances actually look like at human scale"),
+        make_how_to_read(
+            "Top row: a literal dot-field zoom from 1 in 100 to 1 in 10,000, illustrating why human visual intuition breaks down long before reaching a single human birth (1 in 10¹¹) or the vacuum-energy window (1 in 10¹²⁰). Bottom row: verified physical-world equivalents for each key probability in §4.14, marking the 10⁸⁰ observable-universe atom ceiling."
+        ),
+    ]
+    for offset, el in enumerate(fig1e_elems):
+        body.insert(idx_415 + offset, el)
 
     # Diagram 1d in §4.15.5 right before "WHAT ENTERS THE FINAL COMPARISON"
     idx_what_enters = find_idx("WHAT ENTERS THE FINAL COMPARISON")
