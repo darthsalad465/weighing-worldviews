@@ -69,7 +69,7 @@ python audit_manuscript.py
 
 ## Authorship, Attribution & Epistemic Disclosure
 
-As stated in the monograph’s *Authorship and use of this work* section (p. 3) and Chapter 1 (§1.8), the author (**Jack Broda**) is a believing Catholic Christian—disclosed openly so readers can audit the work with full transparency while noting that personal faith is never used as an evidential premise and that the public-evidence model intentionally does not favor his own tradition. This independent comparative study has not been submitted for a university degree and is shared openly for public scrutiny, criticism, and independent replication. Every probability figure in Chapter 9 and Appendix I is an explicit illustration of structured philosophical judgment, not a laboratory measurement.
+As stated in the monograph’s *Authorship and use of this work* section (p. 3) and Chapter 1 (§1.8), the author (**Jack Broda**) is not a professional academic expert—just a curious individual exploring consciousness, existence, and ultimate reality—and is a believing Catholic Christian, disclosed openly so readers can audit the work with full transparency while noting that personal faith is never used as an evidential premise and that the public-evidence model intentionally does not favor his own tradition. This independent comparative study has not been submitted for a university degree and is shared openly for public scrutiny, criticism, and independent replication. Every probability figure in Chapter 9 and Appendix I is an explicit illustration of structured philosophical judgment, not a laboratory measurement.
 
 | Contributor / Model | Role & Contributions |
 |---|---|
