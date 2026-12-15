@@ -513,7 +513,7 @@ NODES = [
             "zh": "我们的宇宙是由更深层自然界中的有限物理生命运行的计算机模拟。基准值2.92%，但它将Q1（宇宙被造）与Q2（终极上帝）彻底分开。",
             "ar": "كوننا محاكاة حاسوبية يديرها كائنات فيزيائية في واقع أساسي طبيعي (2.92%)، وهو ما يفصل السؤال الأول عن الثاني."
         },
-        "Prior 0.04; Order 1.08, Mind 0.80, Pain 0.90, Hidden 1.00, Mech 0.85. Sweeping its prior from 1% to 20% pushes Q1 from 40.55% to 59.71% while Q2 stays near 40–43%.",
+        "Prior 0.04; Order 1.08, Mind 0.80, Pain 0.90, Hidden 1.00, Mech 0.85. Sweeping its prior from 1% to 20% pushes Q1 from 40.06% to 59.71% while Q2 stays near 40–43%.",
         ["q1", "nat_unsim", "bostrom", "quantum_wall"]
     ),
     node(
@@ -565,17 +565,17 @@ NODES = [
         ["q2", "suffering_ev", "global_map", "equal5"]
     ),
     node(
-        "idealism", "worldviews", -660, -145, 22, "8.84% (Idealism + Axiarch.)", "§7.9 · §9.12",
+        "idealism", "worldviews", -660, -145, 22, "8.66% (Idealism + Axiarch.)", "§7.9 · §9.12",
         {"en": "Idealism & Axiarchism", "es": "Idealismo y Axiarquismo", "fr": "Idéalisme & Axiarchisme", "de": "Idealismus & Axiarchismus", "pt": "Idealismo e Axiarquismo", "it": "Idealismo e Assiarchismo", "zh": "唯心论与价值创世论", "ar": "المثالية والمبدئية القيمية"},
         {
-            "en": "Impersonal non-naturalism: Idealism including Advaita Vedanta (7.08%, consciousness is ultimate) and Axiarchism (1.76%, reality exists because it is ethically good).",
-            "es": "No-naturalismo impersonal: Idealismo incluido Advaita Vedanta (7.08%) y Axiarquismo (1.76%, la realidad existe por su valor ético).",
-            "fr": "Non-naturalisme impersonnel : Idéalisme dont l'Advaita Vedanta (7,08 %) et Axiarchisme (1,76 %).",
-            "de": "Unpersönlicher Nicht-Naturalismus: Idealismus inkl. Advaita Vedanta (7,08 %) und Axiarchismus (1,76 %).",
-            "pt": "Não-naturalismo impessoal: Idealismo incluindo Advaita Vedanta (7,08%) e Axiarquismo (1,76%).",
-            "it": "Non-naturalismo impersonale: Idealismo incluso Advaita Vedanta (7,08%) e Assiarchismo (1,76%).",
-            "zh": "非人格非自然主义：包括不二论吠檀多在内的唯心论（7.08%，意识是终极实在）与价值创世论（1.76%）。",
-            "ar": "اللاطبيعانية غير الشخصية: المثالية بما فيها أدفايتا فيدانتا (7.08%) والمبدئية القيمية (1.76%)."
+            "en": "Impersonal non-naturalism: Idealism including Advaita Vedanta (7.08%, consciousness is ultimate) and Axiarchism (1.58%, reality exists because it is ethically good).",
+            "es": "No-naturalismo impersonal: Idealismo incluido Advaita Vedanta (7.08%) y Axiarquismo (1.58%, la realidad existe por su valor ético).",
+            "fr": "Non-naturalisme impersonnel : Idéalisme dont l'Advaita Vedanta (7,08 %) et Axiarchisme (1,58 %).",
+            "de": "Unpersönlicher Nicht-Naturalismus: Idealismus inkl. Advaita Vedanta (7,08 %) und Axiarchismus (1,58 %).",
+            "pt": "Não-naturalismo impessoal: Idealismo incluindo Advaita Vedanta (7,08%) e Axiarquismo (1,58%).",
+            "it": "Non-naturalismo impersonale: Idealismo incluso Advaita Vedanta (7,08%) e Assiarchismo (1,58%).",
+            "zh": "非人格非自然主义：包括不二论吠檀多在内的唯心论（7.08%，意识是终极实在）与价值创世论（1.58%）。",
+            "ar": "اللاطبيعانية غير الشخصية: المثالية بما فيها أدفايتا فيدانتا (7.08%) والمبدئية القيمية (1.58%)."
         },
         "Idealism earns 1.50× on Mind and avoids personal hiddenness, but pays 0.75× on Mechanisms for neural-correlate dependence. Axiarchism pays 0.40× on Suffering.",
         ["russellian", "mind_ev", "global_map"]
