@@ -633,7 +633,7 @@ if (localStorage.getItem('ww-book-focus') === '1') toggleFocusReading();
 // --- HUMAN NEURAL AUDIOBOOK + BROWSER FALLBACK WITH LIVE SENTENCE HIGHLIGHTING ---
 let audioBlocks = [], blkIdx = 0, curSents = [], sentIdx = 0, curWrappedBlk = null;
 let audioPlaying = false, audioPaused = false, audioVoices = [], audioGen = 0;
-let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, lastWordEl = null;
+let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, activeTimelineEls = null;
 let chapBlocks = [], chapSents = [], chapTotalChars = 1;
 const bookCueCache = {{}};
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
@@ -645,28 +645,29 @@ const fmtTime = sec => {{
 
 function mapHeadingToCid(text) {{
   const t = text.trim().toLowerCase();
-  if (t.includes('authorship')) return 'c00';
-  if (t === 'abstract') return 'c01';
-  if (t.includes('how to read')) return 'c02';
-  const chM = t.match(/^(?:chapter\s+)?(\d+)[\.\s]/);
-  if (chM) {{ const n = parseInt(chM[1], 10); if (n >= 1 && n <= 11) return 'c' + String(n + 2).padStart(2, '0'); }}
-  const apM = t.match(/^appendix\s+([a-i])\b/);
-  if (apM) return 'c' + String(14 + (apM[1].charCodeAt(0) - 97)).padStart(2, '0');
+  const titles = [
+    'authorship and use of this work', 'abstract', 'how to read this book',
+    'introduction', 'the debates this work draws on', 'method',
+    'existence, order, mind and value', 'christianity: jesus, the resurrection and the material evidence',
+    'islam: muhammad, the qur’an and the claim of revelation',
+    'judaism, hindu traditions and buddhism', 'naturalism tested, and the case against theism',
+    'synthesis: combining the evidence and testing the result',
+    'can worldviews be weighed? objections to the method', 'conclusions'
+  ];
+  const idx = titles.indexOf(t);
+  if (idx >= 0) return 'c' + String(idx).padStart(2, '0');
+  if (/^appendix i\.\s+the worldview probability engine$/.test(t)) return 'c22';
   return null;
 }}
 function getChapterRangeForBlock(bIdx) {{
-  let start = bIdx, cid = null;
-  for (let i = bIdx; i >= 0; i--) {{
-    if (audioBlocks[i].tagName === 'H1') {{
-      cid = mapHeadingToCid(audioBlocks[i].textContent);
-      if (cid) {{ start = i; break; }}
-    }}
-  }}
+  const boundary = el => el.tagName === 'H1' || el.id === 'app-i-engine';
+  let start = bIdx;
+  while (start >= 0 && !boundary(audioBlocks[start])) start--;
+  if (start < 0) return null;
+  const cid = mapHeadingToCid(audioBlocks[start].textContent);
   if (!cid) return null;
-  let end = audioBlocks.length;
-  for (let i = start + 1; i < audioBlocks.length; i++) {{
-    if (audioBlocks[i].tagName === 'H1' && mapHeadingToCid(audioBlocks[i].textContent)) {{ end = i; break; }}
-  }}
+  let end = start + 1;
+  while (end < audioBlocks.length && !boundary(audioBlocks[end])) end++;
   return {{ cid, start, end }};
 }}
 async function fetchBookCues(cid) {{
@@ -777,24 +778,12 @@ function syncBookNeuralHighlight() {{
 
   if (neuralTimeline && window.WWStudio) {{
     const hit = WWStudio.findTimelineAt(neuralTimeline, t);
-    if (!hit) return;
-    const dom = hit.dom;
-    if (dom.sentIdx !== sentIdx) {{
-      chapSents.forEach(s => s.classList.remove('speaking'));
+    const dom = hit?.dom;
+    if (dom && dom.sentIdx !== sentIdx) {{
       sentIdx = dom.sentIdx;
       dom.sentEl.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
     }}
-    if (focusOn) {{
-      dom.sentEl.classList.remove('speaking');
-      if (lastWordEl !== dom.el) {{
-        if (lastWordEl) lastWordEl.classList.remove('speaking');
-        dom.el.classList.add('speaking');
-        lastWordEl = dom.el;
-      }}
-    }} else {{
-      if (lastWordEl) {{ lastWordEl.classList.remove('speaking'); lastWordEl = null; }}
-      dom.sentEl.classList.add('speaking');
-    }}
+    activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, hit, focusOn);
     return;
   }}
   if (!chapBlocks.length) return;
@@ -889,7 +878,7 @@ async function toggleAudioBar() {{
   const isEn = !window.WWStudio || WWStudio.getLang().code === 'en';
   const cues = (isEn && rng) ? await fetchBookCues(rng.cid) : null;
   if (cues && cues.cues && cues.cues.length) {{
-    neuralMode = true; neuralCues = cues; lastWordEl = null;
+    neuralMode = true; neuralCues = cues; activeTimelineEls = null;
     chapBlocks = []; chapSents = []; let acc = 0;
     let startSentIdx = 0;
     for (let i = rng.start; i < rng.end; i++) {{
@@ -919,11 +908,11 @@ async function toggleAudioBar() {{
           }}
           tn.replaceWith(frag);
         }}
-        if (focusOn) applyFocusEl(el);
       }}
     }}
     chapTotalChars = Math.max(1, acc);
     neuralTimeline = (cues.words && cues.words.length && window.WWStudio) ? WWStudio.buildWordTimeline(chapSents, cues.words) : null;
+    if (focusOn) chapBlocks.forEach(b => applyFocusEl(b.el));
     const startBlk = chapBlocks.find(b => b.globalIdx === blkIdx) || chapBlocks[0];
     document.getElementById('ab-voice').style.display = 'none';
     const badge = document.getElementById('ab-badge');
@@ -934,12 +923,19 @@ async function toggleAudioBar() {{
     neuralAudio.playbackRate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
     neuralAudio.currentTime = (neuralTimeline && neuralTimeline.sentTimes[startSentIdx] != null) ? neuralTimeline.sentTimes[startSentIdx] : neuralCharToTime(startBlk.c0);
     neuralAudio.addEventListener('timeupdate', syncBookNeuralHighlight);
+    neuralAudio.addEventListener('seeked', syncBookNeuralHighlight);
     neuralAudio.addEventListener('ended', () => {{
+      if (window.WWStudio) activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, null, false);
       audioPlaying = false; audioPaused = false;
       document.getElementById('ab-play').textContent = '▶ Play';
       document.getElementById('ab-stat').textContent = 'Chapter done';
     }});
-    neuralTimer = setInterval(() => {{ if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }}, 45);
+    const onAudioFrame = () => {{
+      if (!neuralAudio) return;
+      if (audioPlaying && !audioPaused) syncBookNeuralHighlight();
+      neuralTimer = requestAnimationFrame(onAudioFrame);
+    }};
+    neuralTimer = requestAnimationFrame(onAudioFrame);
     audioPlaying = true; audioPaused = false;
     document.getElementById('ab-play').textContent = '⏸ Pause';
     neuralAudio.play().catch(() => {{}});
@@ -993,9 +989,9 @@ function onAudioVoiceChange() {{
 }}
 function closeAudioBar() {{
   audioGen++; audioPlaying = false; audioPaused = false;
-  if (neuralTimer) {{ clearInterval(neuralTimer); neuralTimer = null; }}
+  if (neuralTimer) {{ cancelAnimationFrame(neuralTimer); neuralTimer = null; }}
   if (neuralAudio) {{ try {{ neuralAudio.pause(); neuralAudio.src = ''; }} catch (e) {{}} neuralAudio = null; }}
-  neuralMode = false; neuralCues = null; neuralTimeline = null; lastWordEl = null;
+  neuralMode = false; neuralCues = null; neuralTimeline = null; activeTimelineEls = null;
   if (chapBlocks.length) {{
     for (const b of chapBlocks) {{
       b.el.querySelectorAll('.tts-w').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));

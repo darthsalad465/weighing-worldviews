@@ -1,0 +1,31 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync(require('node:path').join(__dirname, 'studio.js'), 'utf8');
+const ctx = {wrapWordsInSentence: el=>el.words};
+vm.runInNewContext(source.slice(source.indexOf('  /* Recorded boundaries'), source.indexOf('  /* ---------- 6.')),ctx);
+const element = textContent => ({ textContent, classList: new Set(), words: [] });
+function sentence(...words) {
+  const outer = element(words.join(' '));
+  outer.words=words.map(w=>{const el=element(w);el.classList.remove=el.classList.delete.bind(el.classList);return el;});
+  return outer;
+}
+const doc=[sentence('Repeated','line'),sentence('§9.','22','fixed'),sentence('last','word')];
+const tokens=['Repeated','line','Section','9.22','unprinted','fixed','last','word','missing'];
+const cues=tokens.map((w,i)=>[i,i+.4,w]);
+const out=ctx.buildWordTimeline(doc,cues);
+assert.equal(out.timeline.length,7);
+assert.equal(ctx.findTimelineAt(out,-0.01),null);
+assert.equal(ctx.findTimelineAt(out,0.40),null,'do not highlight through silence');
+assert.equal(ctx.findTimelineAt(out,4.10),null,'do not guess an audible token with no printed match');
+assert.equal(ctx.findTimelineAt(out,8.10),null,'do not stick to a previous word at the tail');
+assert.equal(ctx.findTimelineAt(out,2.10).dom.el.textContent,'§9.');
+assert.equal(ctx.findTimelineAt(out,5.10).dom.el.textContent,'fixed');
+assert.equal(ctx.findTimelineAt(out,7.10).dom.el.textContent,'word');
+const active=ctx.updateTimelineHighlight([],ctx.findTimelineAt(out,7.10),true);
+assert.equal(active[0].classList.has('speaking'),true);
+ctx.updateTimelineHighlight(active,null,true);
+assert.equal(active[0].classList.has('speaking'),false);
+assert.equal(ctx.normW('Śāntideva'),'santideva');
+assert.equal(ctx.normW('依存'),'依存');
+console.log('Passed joint tokens, missing tokens, no early/tail highlights, Unicode, and focus clearing.');

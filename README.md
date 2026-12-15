@@ -109,9 +109,12 @@ python -X utf8 reader/verify.py Weighing_Worldviews_X.docx docs/reader
 python build_essential_guide.py
 python atlas/build_atlas.py
 node reader/test_translation.cjs
+node reader/test_audio_sync.cjs
 ~~~
 
 Chapters 5–7 include 16 concise profiles of God or ultimate reality. Each describes a tradition on its own terms before evaluating its claims; the profiles do not change the model or its scores. The text is maintained in [divine_profiles.json](divine_profiles.json).
+
+In recorded passages, the reader uses the existing narration timestamps and matches spoken tokens to the printed text. Words without a reliable printed match are left unhighlighted rather than advancing the cursor by guesswork.
 
 Appendix F.6 reads from [source_context.json](source_context.json); [source_context.py](source_context.py) builds its Word section. See [third-party notices](THIRD_PARTY_NOTICES.md) for narration provenance and provider limits.
 

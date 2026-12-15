@@ -278,7 +278,7 @@ mark{background:#ffe27a;color:#1c2631;border-radius:2px}
 
 <button id="chip" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 4 12l6 6M4 12h16"/></svg><span id="chipT">Back</span></button>
 
-<script src="studio.js"></script>
+<script src="studio.js?v=word-sync-2"></script>
 <script>
 window.BOOK = __MANIFEST__;
 </script>
@@ -646,7 +646,7 @@ function clearFocus(root) {
 
 /* ---------- Human Neural Audiobook + Browser Fallback with live sentence highlight ---------- */
 let ttsSents = [], ttsIdx = 0, ttsPlaying = false, ttsPaused = false, ttsVoices = [], ttsGen = 0;
-let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, lastWordEl = null, domTotalChars = 1;
+let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, activeTimelineEls = null, domTotalChars = 1;
 const cueCache = {};
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
 const fmtTime = sec => {
@@ -774,24 +774,12 @@ function syncNeuralHighlight() {
 
   if (neuralTimeline && window.WWStudio) {
     const hit = WWStudio.findTimelineAt(neuralTimeline, t);
-    if (!hit) return;
-    const dom = hit.dom;
-    if (dom.sentIdx !== ttsIdx) {
-      ttsSents.forEach(s => s.classList.remove('speaking'));
+    const dom = hit?.dom;
+    if (dom && dom.sentIdx !== ttsIdx) {
       ttsIdx = dom.sentIdx;
       dom.sentEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    if (st.focus) {
-      dom.sentEl.classList.remove('speaking');
-      if (lastWordEl !== dom.el) {
-        if (lastWordEl) lastWordEl.classList.remove('speaking');
-        dom.el.classList.add('speaking');
-        lastWordEl = dom.el;
-      }
-    } else {
-      if (lastWordEl) { lastWordEl.classList.remove('speaking'); lastWordEl = null; }
-      dom.sentEl.classList.add('speaking');
-    }
+    activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, hit, st.focus);
     return;
   }
 
@@ -863,9 +851,9 @@ function speakAt(i) {
 }
 function stopTTS(hideBar) {
   ttsGen++; ttsPlaying = false; ttsPaused = false;
-  if (neuralTimer) { clearInterval(neuralTimer); neuralTimer = null; }
+  if (neuralTimer) { cancelAnimationFrame(neuralTimer); neuralTimer = null; }
   if (neuralAudio) { try { neuralAudio.pause(); neuralAudio.src = ''; } catch (e) {} neuralAudio = null; }
-  neuralMode = false; neuralCues = null; neuralTimeline = null; lastWordEl = null;
+  neuralMode = false; neuralCues = null; neuralTimeline = null; activeTimelineEls = window.WWStudio ? WWStudio.updateTimelineHighlight(activeTimelineEls, null, false) : null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   ttsSents.forEach(s => s.classList.remove('speaking'));
   $('#aplay').textContent = '▶ Play';
@@ -891,8 +879,10 @@ $('#blisten').addEventListener('click', async () => {
   if (cues && cues.cues && cues.cues.length) {
     neuralMode = true;
     neuralCues = cues;
-    lastWordEl = null;
+    activeTimelineEls = null;
+    if (st.focus) clearFocus(art);
     neuralTimeline = (cues.words && cues.words.length && window.WWStudio) ? WWStudio.buildWordTimeline(ttsSents, cues.words) : null;
+    if (st.focus) applyFocus(art);
     $('#avoice').hidden = true;
     $('#abadge').hidden = false;
     $('#abadge').textContent = '🎙 ' + (cues.voice || 'Neural Audio');
@@ -900,10 +890,17 @@ $('#blisten').addEventListener('click', async () => {
     neuralAudio.preload = 'auto';
     neuralAudio.playbackRate = parseFloat($('#arate').value) || 1.0;
     neuralAudio.addEventListener('timeupdate', syncNeuralHighlight);
+    neuralAudio.addEventListener('seeked', syncNeuralHighlight);
     neuralAudio.addEventListener('ended', () => {
+      if (window.WWStudio) activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, null, false);
       ttsPlaying = false; ttsPaused = false; $('#aplay').textContent = '▶ Play'; $('#astat').textContent = 'Done';
     });
-    neuralTimer = setInterval(() => { if (ttsPlaying && !ttsPaused) syncNeuralHighlight(); }, 45);
+    const onAudioFrame = () => {
+      if (!neuralAudio) return;
+      if (ttsPlaying && !ttsPaused) syncNeuralHighlight();
+      neuralTimer = requestAnimationFrame(onAudioFrame);
+    };
+    neuralTimer = requestAnimationFrame(onAudioFrame);
     speakAt(startIdx);
   } else {
     neuralMode = false; neuralCues = null; neuralTimeline = null;

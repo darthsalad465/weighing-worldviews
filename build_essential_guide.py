@@ -396,7 +396,7 @@ syncFocusBtn();
 
 /* ---------- Neural Audiobook + Multi-Language Fallback + Exact Word-Boundary Sync ---------- */
 let sents = [], sIdx = 0, playing = false, paused = false, voices = [], gen = 0;
-let nAudio = null, nCues = null, nTimeline = null, nMode = false, nTimer = null, lastWordEl = null, domChars = 1;
+let nAudio = null, nCues = null, nTimeline = null, nMode = false, nTimer = null, activeTimelineEls = null, domChars = 1;
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
 const fmtTime = sec => {{ if (!isFinite(sec) || sec < 0) return '0:00'; const m = Math.floor(sec / 60), s = Math.floor(sec % 60); return m + ':' + (s < 10 ? '0' : '') + s; }};
 
@@ -432,7 +432,7 @@ function wrapSents() {{
   let idx = 0;
   for (const el of blocks) {{
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {{
-      acceptNode(n) {{ if (!n.data.trim() || n.parentElement.closest('code,script,style,button,.tts-s')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}
+      acceptNode(n) {{ if (!n.data.trim() || n.parentElement.closest('script,style,button,.tts-s')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}
     }});
     const tnodes = [];
     while (w.nextNode()) tnodes.push(w.currentNode);
@@ -487,24 +487,12 @@ function syncNeural() {{
 
   if (nTimeline) {{
     const hit = WWStudio.findTimelineAt(nTimeline, t);
-    if (!hit) return;
-    const dom = hit.dom;
-    if (dom.sentIdx !== sIdx) {{
-      sents.forEach(s => s.classList.remove('speaking'));
+    const dom = hit?.dom;
+    if (dom && dom.sentIdx !== sIdx) {{
       sIdx = dom.sentIdx;
       dom.sentEl.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
     }}
-    if (focusOn) {{
-      dom.sentEl.classList.remove('speaking');
-      if (lastWordEl !== dom.el) {{
-        if (lastWordEl) lastWordEl.classList.remove('speaking');
-        dom.el.classList.add('speaking');
-        lastWordEl = dom.el;
-      }}
-    }} else {{
-      if (lastWordEl) {{ lastWordEl.classList.remove('speaking'); lastWordEl = null; }}
-      dom.sentEl.classList.add('speaking');
-    }}
+    activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, hit, focusOn);
     return;
   }}
 
@@ -582,19 +570,28 @@ async function toggleAudio() {{
     try {{ const r = await fetch('reader/audio/guide.json'); if (r.ok) cues = await r.json(); }} catch (e) {{}}
   }}
   if (cues && cues.cues && cues.cues.length) {{
-    nMode = true; nCues = cues; lastWordEl = null;
+    nMode = true; nCues = cues; activeTimelineEls = null;
+    if (focusOn) clearFocusAll();
     nTimeline = (cues.words && cues.words.length) ? WWStudio.buildWordTimeline(sents, cues.words) : null;
+    if (focusOn) applyFocusAll();
     document.getElementById('ab-voice').style.display = 'none';
     const b = document.getElementById('ab-badge');
     b.style.display = 'inline-flex'; b.textContent = '🎙 ' + (cues.voice || 'Andrew (Neural)');
     nAudio = new Audio('reader/audio/guide.mp3');
     nAudio.preload = 'auto';
     nAudio.addEventListener('timeupdate', syncNeural);
-    nAudio.addEventListener('ended', () => {{ playing = false; paused = false; document.getElementById('ab-play').textContent = '▶ Play'; }});
-    nTimer = setInterval(() => {{ if (playing && !paused) syncNeural(); }}, 45);
+    nAudio.addEventListener('seeked', syncNeural);
+    nAudio.addEventListener('ended', () => {{
+      if (window.WWStudio) activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, null, false); playing = false; paused = false; document.getElementById('ab-play').textContent = '▶ Play'; }});
+    const onAudioFrame = () => {{
+      if (!nAudio) return;
+      if (playing && !paused) syncNeural();
+      nTimer = requestAnimationFrame(onAudioFrame);
+    }};
+    nTimer = requestAnimationFrame(onAudioFrame);
     speakAt(start);
   }} else {{
-    nMode = false; nCues = null; nTimeline = null; lastWordEl = null; nTimeline = null;
+    nMode = false; nCues = null; nTimeline = null; activeTimelineEls = null;
     document.getElementById('ab-badge').style.display = 'none';
     document.getElementById('ab-voice').style.display = '';
     speakAt(start);
@@ -620,9 +617,9 @@ function onRateChange() {{
 function onVoiceChange() {{ if (playing && !nMode) speakAt(sIdx); }}
 function closeAudio() {{
   gen++; playing = false; paused = false;
-  if (nTimer) {{ clearInterval(nTimer); nTimer = null; }}
+  if (nTimer) {{ cancelAnimationFrame(nTimer); nTimer = null; }}
   if (nAudio) {{ try {{ nAudio.pause(); nAudio.src = ''; }} catch (e) {{}} nAudio = null; }}
-  nMode = false; nCues = null; nTimeline = null; lastWordEl = null;
+  nMode = false; nCues = null; nTimeline = null; activeTimelineEls = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   WWStudio.clearWordHighlights(root);
   unwrapSents();

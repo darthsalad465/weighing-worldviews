@@ -5133,7 +5133,7 @@ if (localStorage.getItem('ww-book-focus') === '1') toggleFocusReading();
 // --- HUMAN NEURAL AUDIOBOOK + BROWSER FALLBACK WITH LIVE SENTENCE HIGHLIGHTING ---
 let audioBlocks = [], blkIdx = 0, curSents = [], sentIdx = 0, curWrappedBlk = null;
 let audioPlaying = false, audioPaused = false, audioVoices = [], audioGen = 0;
-let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, lastWordEl = null;
+let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, activeTimelineEls = null;
 let chapBlocks = [], chapSents = [], chapTotalChars = 1;
 const bookCueCache = {};
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
@@ -5145,28 +5145,29 @@ const fmtTime = sec => {
 
 function mapHeadingToCid(text) {
   const t = text.trim().toLowerCase();
-  if (t.includes('authorship')) return 'c00';
-  if (t === 'abstract') return 'c01';
-  if (t.includes('how to read')) return 'c02';
-  const chM = t.match(/^(?:chapter\s+)?(\d+)[\.\s]/);
-  if (chM) { const n = parseInt(chM[1], 10); if (n >= 1 && n <= 11) return 'c' + String(n + 2).padStart(2, '0'); }
-  const apM = t.match(/^appendix\s+([a-i])/);
-  if (apM) return 'c' + String(14 + (apM[1].charCodeAt(0) - 97)).padStart(2, '0');
+  const titles = [
+    'authorship and use of this work', 'abstract', 'how to read this book',
+    'introduction', 'the debates this work draws on', 'method',
+    'existence, order, mind and value', 'christianity: jesus, the resurrection and the material evidence',
+    'islam: muhammad, the qur’an and the claim of revelation',
+    'judaism, hindu traditions and buddhism', 'naturalism tested, and the case against theism',
+    'synthesis: combining the evidence and testing the result',
+    'can worldviews be weighed? objections to the method', 'conclusions'
+  ];
+  const idx = titles.indexOf(t);
+  if (idx >= 0) return 'c' + String(idx).padStart(2, '0');
+  if (/^appendix i\.\s+the worldview probability engine$/.test(t)) return 'c22';
   return null;
 }
 function getChapterRangeForBlock(bIdx) {
-  let start = bIdx, cid = null;
-  for (let i = bIdx; i >= 0; i--) {
-    if (audioBlocks[i].tagName === 'H1') {
-      cid = mapHeadingToCid(audioBlocks[i].textContent);
-      if (cid) { start = i; break; }
-    }
-  }
+  const boundary = el => el.tagName === 'H1' || el.id === 'app-i-engine';
+  let start = bIdx;
+  while (start >= 0 && !boundary(audioBlocks[start])) start--;
+  if (start < 0) return null;
+  const cid = mapHeadingToCid(audioBlocks[start].textContent);
   if (!cid) return null;
-  let end = audioBlocks.length;
-  for (let i = start + 1; i < audioBlocks.length; i++) {
-    if (audioBlocks[i].tagName === 'H1' && mapHeadingToCid(audioBlocks[i].textContent)) { end = i; break; }
-  }
+  let end = start + 1;
+  while (end < audioBlocks.length && !boundary(audioBlocks[end])) end++;
   return { cid, start, end };
 }
 async function fetchBookCues(cid) {
@@ -5277,24 +5278,12 @@ function syncBookNeuralHighlight() {
 
   if (neuralTimeline && window.WWStudio) {
     const hit = WWStudio.findTimelineAt(neuralTimeline, t);
-    if (!hit) return;
-    const dom = hit.dom;
-    if (dom.sentIdx !== sentIdx) {
-      chapSents.forEach(s => s.classList.remove('speaking'));
+    const dom = hit?.dom;
+    if (dom && dom.sentIdx !== sentIdx) {
       sentIdx = dom.sentIdx;
       dom.sentEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-    if (focusOn) {
-      dom.sentEl.classList.remove('speaking');
-      if (lastWordEl !== dom.el) {
-        if (lastWordEl) lastWordEl.classList.remove('speaking');
-        dom.el.classList.add('speaking');
-        lastWordEl = dom.el;
-      }
-    } else {
-      if (lastWordEl) { lastWordEl.classList.remove('speaking'); lastWordEl = null; }
-      dom.sentEl.classList.add('speaking');
-    }
+    activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, hit, focusOn);
     return;
   }
   if (!chapBlocks.length) return;
@@ -5389,7 +5378,7 @@ async function toggleAudioBar() {
   const isEn = !window.WWStudio || WWStudio.getLang().code === 'en';
   const cues = (isEn && rng) ? await fetchBookCues(rng.cid) : null;
   if (cues && cues.cues && cues.cues.length) {
-    neuralMode = true; neuralCues = cues; lastWordEl = null;
+    neuralMode = true; neuralCues = cues; activeTimelineEls = null;
     chapBlocks = []; chapSents = []; let acc = 0;
     let startSentIdx = 0;
     for (let i = rng.start; i < rng.end; i++) {
@@ -5419,11 +5408,11 @@ async function toggleAudioBar() {
           }
           tn.replaceWith(frag);
         }
-        if (focusOn) applyFocusEl(el);
       }
     }
     chapTotalChars = Math.max(1, acc);
     neuralTimeline = (cues.words && cues.words.length && window.WWStudio) ? WWStudio.buildWordTimeline(chapSents, cues.words) : null;
+    if (focusOn) chapBlocks.forEach(b => applyFocusEl(b.el));
     const startBlk = chapBlocks.find(b => b.globalIdx === blkIdx) || chapBlocks[0];
     document.getElementById('ab-voice').style.display = 'none';
     const badge = document.getElementById('ab-badge');
@@ -5434,12 +5423,19 @@ async function toggleAudioBar() {
     neuralAudio.playbackRate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
     neuralAudio.currentTime = (neuralTimeline && neuralTimeline.sentTimes[startSentIdx] != null) ? neuralTimeline.sentTimes[startSentIdx] : neuralCharToTime(startBlk.c0);
     neuralAudio.addEventListener('timeupdate', syncBookNeuralHighlight);
+    neuralAudio.addEventListener('seeked', syncBookNeuralHighlight);
     neuralAudio.addEventListener('ended', () => {
+      if (window.WWStudio) activeTimelineEls = WWStudio.updateTimelineHighlight(activeTimelineEls, null, false);
       audioPlaying = false; audioPaused = false;
       document.getElementById('ab-play').textContent = '▶ Play';
       document.getElementById('ab-stat').textContent = 'Chapter done';
     });
-    neuralTimer = setInterval(() => { if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }, 45);
+    const onAudioFrame = () => {
+      if (!neuralAudio) return;
+      if (audioPlaying && !audioPaused) syncBookNeuralHighlight();
+      neuralTimer = requestAnimationFrame(onAudioFrame);
+    };
+    neuralTimer = requestAnimationFrame(onAudioFrame);
     audioPlaying = true; audioPaused = false;
     document.getElementById('ab-play').textContent = '⏸ Pause';
     neuralAudio.play().catch(() => {});
@@ -5493,9 +5489,9 @@ function onAudioVoiceChange() {
 }
 function closeAudioBar() {
   audioGen++; audioPlaying = false; audioPaused = false;
-  if (neuralTimer) { clearInterval(neuralTimer); neuralTimer = null; }
+  if (neuralTimer) { cancelAnimationFrame(neuralTimer); neuralTimer = null; }
   if (neuralAudio) { try { neuralAudio.pause(); neuralAudio.src = ''; } catch (e) {} neuralAudio = null; }
-  neuralMode = false; neuralCues = null; neuralTimeline = null; lastWordEl = null;
+  neuralMode = false; neuralCues = null; neuralTimeline = null; activeTimelineEls = null;
   if (chapBlocks.length) {
     for (const b of chapBlocks) {
       b.el.querySelectorAll('.tts-w').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));
@@ -6071,75 +6067,129 @@ function closeAudioBar() {
     words.forEach((w, i) => w.classList.toggle('speaking', i === pick));
   }
 
-  /* ---------- 5B. EXACT MILLISECOND WORD-BOUNDARY ALIGNER ---------- */
+  /* Recorded boundaries carry the time, not an assumed one-to-one DOM position. */
   function normW(s) {
-    return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    return String(s || '').normalize('NFKD').replace(/(\p{L})–(?=\p{Lu})/gu, '$1to').toLowerCase()
+      .replace(/\p{M}/gu, '')
+      .replace(/(\d%?)\s*[–—]\s*(?=(?:q)?\d)/g, '$1to')
+      .replace(/§/g, 'section')
+      .replace(/×/g, 'times').replace(/≈/g, 'approximately').replace(/√/g, 'squareroot')
+      .replace(/ρ/g, 'rho').replace(/σ/g, 'sigma')
+      .replace(/[^\p{L}\p{N}]/gu, '');
   }
+
+  function alignWordTokens(audio, printed) {
+    const n = audio.length, m = printed.length;
+    if (!n || !m) return [];
+    // A banded global edit alignment; skip unknown tokens rather than reusing the
+    // next word. Equal concatenations handle e.g. “Section” + “9.2” vs “§9.2”.
+    const band = Math.min(m, 96 + Math.ceil(Math.abs(n - m) / 8));
+    const offsets = new Int32Array(n + 1);
+    const rows = new Array(n + 1), path = new Array(n + 1);
+    const GROUPS = [[1,2],[2,1],[1,3],[3,1],[1,4],[4,1],[5,1],[6,1],[7,1],[2,2],[2,3],[3,2],[3,3]];
+    const joins = seq => seq.map((_, i) => {
+      const out = [''];
+      for (let c = 1, s = ''; c <= 7 && i + c <= seq.length; c++) {
+        s += seq[i+c-1]; out.push(s);
+      }
+      return out;
+    });
+    const aj = joins(audio), dj = joins(printed);
+    for (let i = 0; i <= n; i++) {
+      const center = Math.round(i * m / n), lo = Math.max(0, center - band), hi = Math.min(m, center + band);
+      offsets[i] = lo;
+      const row = rows[i] = new Float32Array(hi-lo+1).fill(Infinity);
+      const from = path[i] = new Uint8Array(row.length);
+      for (let j = lo; j <= hi; j++) {
+        if (!i && !j) { row[0] = 0; continue; }
+        let best = Infinity, via = 0;
+        if (j > lo && row[j-lo-1] + 1 < best) { best = row[j-lo-1] + 1; via = 1; }
+        if (i) {
+          const prev = rows[i-1], z = j - offsets[i-1];
+          if (z >= 0 && z < prev.length && prev[z] + 1 < best) { best = prev[z] + 1; via = 8; }
+          if (j && audio[i-1] === printed[j-1] && z > 0 && z-1 < prev.length && prev[z-1] <= best) {
+            best = prev[z-1]; via = 9;
+          } else {
+            for (const [a,d] of GROUPS) {
+              if (i < a || j < d || aj[i-a][a] !== dj[j-d][d]) continue;
+              const r = rows[i-a], k = j-d-offsets[i-a], cost = 0.22 * (a + d - 2);
+              if (k >= 0 && k < r.length && r[k] + cost < best) { best = r[k] + cost; via = a*8+d; }
+            }
+          }
+        }
+        row[j-lo] = best; from[j-lo] = via;
+      }
+      if (i >= 7) rows[i-7] = null;
+    }
+    const matches = [];
+    let i = n, j = m;
+    while (i || j) {
+      const via = path[i][j-offsets[i]];
+      if (!via) return [];
+      const a = via >> 3, d = via & 7;
+      i -= a; j -= d;
+      if (a && d) matches.push([i,a,j,d]);
+    }
+    return matches.reverse();
+  }
+
   function buildWordTimeline(sentEls, audioWords) {
-    if (!sentEls || !sentEls.length || !audioWords || !audioWords.length) return null;
+    if (!sentEls?.length || !audioWords?.length) return null;
     const domWords = [];
     for (let si = 0; si < sentEls.length; si++) {
       const ws = wrapWordsInSentence(sentEls[si]);
-      for (const wEl of ws) {
-        const nw = normW(wEl.textContent);
-        if (nw) domWords.push({ el: wEl, sentEl: sentEls[si], sentIdx: si, norm: nw });
+      for (const el of ws) {
+        const raw = el.textContent;
+        let norm = normW(raw);
+        if (/^\s*[–—](?:\d|q\d)/i.test(raw) && /\d$/.test(domWords.at(-1)?.norm || '')) norm = 'to' + norm;
+        if (norm) domWords.push({ el, sentEl: sentEls[si], sentIdx: si, norm });
       }
     }
-    if (!domWords.length) return null;
-
-    const timeline = [];
-    const sentTimes = new Array(sentEls.length).fill(null);
-    let di = 0;
-    const nDom = domWords.length;
-
-    for (let ai = 0; ai < audioWords.length; ai++) {
-      const [t0, t1, wtxt] = audioWords[ai];
-      const an = normW(wtxt);
-      if (!an) continue;
-      let matchIdx = -1;
-      const lim = Math.min(nDom - 1, di + 12);
-      // Pass 1: exact match in lookahead window
-      for (let j = di; j <= lim; j++) {
-        if (domWords[j].norm === an) { matchIdx = j; break; }
-      }
-      // Pass 2: prefix / substring match for hyphenated or punctuation-joined tokens
-      if (matchIdx < 0 && an.length >= 2) {
-        for (let j = di; j <= Math.min(nDom - 1, di + 8); j++) {
-          const dn = domWords[j].norm;
-          if (dn.includes(an) || an.includes(dn)) { matchIdx = j; break; }
+    const spoken = audioWords.map(([t0,t1,word]) => ({ t0,t1,word,norm:normW(word) }))
+      .filter(w => w.norm && Number.isFinite(w.t0) && Number.isFinite(w.t1) && w.t1 >= w.t0);
+    const matches = alignWordTokens(spoken.map(w=>w.norm), domWords.map(w=>w.norm));
+    const timeline = [], sentTimes = new Array(sentEls.length).fill(null);
+    for (const [ai, ac, di, dc] of matches) {
+      let offset = 0;
+      for (let a = 0; a < ac; a++) {
+        const cue = spoken[ai+a], end = offset + cue.norm.length, affected = [];
+        let p = 0;
+        for (let d = 0; d < dc; d++) {
+          const dom = domWords[di+d], stop = p + dom.norm.length;
+          if (p < end && stop > offset) {
+            affected.push(dom);
+            if (dom.el._t0 === undefined) dom.el._t0 = cue.t0;
+            if (sentTimes[dom.sentIdx] === null) sentTimes[dom.sentIdx] = cue.t0;
+          }
+          p = stop;
         }
+        if (affected.length) timeline.push({ t0:cue.t0, t1:cue.t1, word:cue.word, dom:affected[0], affected });
+        offset = end;
       }
-      let dom;
-      if (matchIdx >= 0) {
-        dom = domWords[matchIdx];
-        di = matchIdx + 1;
-      } else {
-        dom = domWords[Math.min(di, nDom - 1)];
-      }
-      if (dom.el._t0 === undefined) dom.el._t0 = t0;
-      if (sentTimes[dom.sentIdx] === null) sentTimes[dom.sentIdx] = t0;
-      timeline.push({ t0, t1, dom });
     }
-    // Fill any unmapped sentence start times from nearest neighbor
-    let lastT = 0;
-    for (let i = 0; i < sentTimes.length; i++) {
-      if (sentTimes[i] === null) sentTimes[i] = lastT;
-      else lastT = sentTimes[i];
-    }
-    return { timeline, sentTimes };
+    return { timeline, sentTimes, spokenCount: spoken.length };
   }
 
-  function findTimelineAt(tlObj, t) {
-    if (!tlObj || !tlObj.timeline.length) return null;
-    const arr = tlObj.timeline;
-    const target = t + 0.04; // slight 40ms lookahead matches perceptual audio onset
-    let lo = 0, hi = arr.length - 1, best = 0;
-    while (lo <= hi) {
+  function findTimelineAt(obj, t) {
+    if (!obj?.timeline.length) return null;
+    const xs = obj.timeline;
+    let lo = 0, hi = xs.length;
+    while (lo < hi) {
       const mid = (lo + hi) >> 1;
-      if (arr[mid].t0 <= target) { best = mid; lo = mid + 1; }
-      else hi = mid - 1;
+      if (xs[mid].t0 <= t) lo = mid + 1;
+      else hi = mid;
     }
-    return arr[best];
+    const hit = xs[lo-1];
+    return hit && t < hit.t1 ? hit : null;
+  }
+
+  // Clear only the previous active span(s); an unmatched cue is unhighlighted.
+  function updateTimelineHighlight(previous, hit, focus) {
+    const next = hit ? (focus ? hit.affected.map(x=>x.el) : [hit.dom.sentEl]) : [];
+    const old = previous || [];
+    for (const el of old) if (!next.includes(el)) el.classList.remove('speaking');
+    for (const el of next) el.classList.add('speaking');
+    return next;
   }
 
   /* ---------- 6. BUILD FLOATING UI OVERLAYS ---------- */
@@ -6331,7 +6381,8 @@ function closeAudioBar() {
     highlightWordAtFraction,
     highlightWordByCharIndex,
     buildWordTimeline,
-    findTimelineAt
+    findTimelineAt,
+    updateTimelineHighlight
   };
 })();
 
