@@ -699,6 +699,49 @@ def add_update_fields_setting(settings_xml):
     raise ValueError("No place for updateFields in settings.xml")
 
 
+# ---------------------------------------------------------------------------
+# §6.3.2: what the ʿUthmānic burning means for the evidence of early variation
+# ---------------------------------------------------------------------------
+UTHMAN_BURNING_PARA = (
+    "The Bukhārī report is more specific than “suppressed.” It states that ʿUthmān returned the sheets he had copied to Ḥafṣa, "
+    "sent a copy to each province and ordered every other written copy of the Qur’an, whole or fragmentary, to be burned "
+    "(Bukhārī 4987). "
+    "It gives the motive as ending disputes over how the text was recited. Other reports name the personal codices of "
+    "companions such as ʿAbdallāh ibn Masʿūd and Ubayy ibn Kaʿb, whose variant readings later scholars recorded (Jeffery 1937). "
+    "One has Ibn Masʿūd telling the people of Iraq to keep their copies and conceal them (Tirmidhī 3104). Several say that "
+    "Ḥafṣa’s sheets were themselves destroyed after her death, on Marwān ibn al-Ḥakam’s order in some versions and ʿUthmān’s "
+    "in others (Anthony and Bronson 2016). These are transmitted reports like the first. If they are broadly right, they bear "
+    "on the argument above. Destroying rival copies removed much of the record of early variation, so the uniformity of later "
+    "manuscripts is partly a product of the standardization and cannot by itself show that the text was uniform before it. "
+    "The Ṣanʿāʾ lower text (§6.3.1) and the reported readings of Ibn Masʿūd are the main surviving glimpses of what came before. "
+    "The shared spellings still point to a single written archetype. What they cannot show is how far that archetype differed "
+    "from the copies it replaced."
+)
+
+UTHMAN_BURNING_BIB = [
+    ("Anthony, Sean W. 2020.",
+     "Anthony, Sean W., and Catherine L. Bronson. 2016. “Did Ḥafṣah Edit the Qurʾān? A Response with Notes on the Codices "
+     "of the Prophet’s Wives.” Journal of the International Qur’anic Studies Association 1: 93–125."),
+    ("Jaynes, E. T. 2003.",
+     "Jeffery, Arthur, ed. 1937. Materials for the History of the Text of the Qurʾān: The Old Codices; The Kitāb al-Maṣāḥif "
+     "of Ibn Abī Dāwūd, Together with a Collection of the Variant Readings from the Codices of Ibn Maʿsūd, Ubai, ʿAlī, "
+     "Ibn ʿAbbās, Anas, Abū Mūsā and Other Early Qurʾānic Authorities. Leiden: Brill."),
+]
+
+
+def add_uthman_burning(body):
+    anchor = "Marijn van Putten studied how the word niʿmat"
+    hits = [i for i, el in enumerate(body) if elem_text(el).startswith(anchor)]
+    if len(hits) != 1:
+        raise ValueError(f"§6.3.2 anchor found {len(hits)} times")
+    body.insert(hits[0] + 1, make_para(UTHMAN_BURNING_PARA))
+    for after, entry in UTHMAN_BURNING_BIB:
+        prev = [i for i, el in enumerate(body) if elem_text(el).startswith(after)]
+        if len(prev) != 1:
+            raise ValueError(f"Bibliography anchor {after!r} found {len(prev)} times")
+        body.insert(prev[0] + 1, make_bib_para(entry))
+
+
 def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
@@ -1619,6 +1662,9 @@ def build():
 
     # --- REVISION XI REVIEW FIXES (FINAL PASS OVER ALL PARAGRAPHS) ---
     apply_rev11_text_fixes(body)
+
+    # --- §6.3.2: THE BURNING OF RIVAL COPIES AND THE RECORD OF VARIATION ---
+    add_uthman_burning(body)
 
     # --- AUTOMATIC CONTENTS (TOC FIELD BUILT FROM THE HEADINGS) ---
     make_contents_automatic(body)

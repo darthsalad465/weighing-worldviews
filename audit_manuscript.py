@@ -124,7 +124,7 @@ def main():
             "Campbell, Tom", "Chalmers, David J. 2022.", "Clauser, John F.", "Descartes, René.",
             "Good, I. J. 1950.", "Greenberger, Daniel M.", "Greene, Preston. 2020.", "Grünwald, Peter D.",
             "Hájek, Alan.", "Hartshorne, Charles.", "Idowu, E. Bolaji.",
-            "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kallosh, Renata, and Andrei Linde.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
+            "Jaynes, E. T. 2003.", "Jeffery, Arthur, ed. 1937.", "Anthony, Sean W., and Catherine L. Bronson. 2016.", "Jordan, Jeff.", "Kallosh, Renata, and Andrei Linde.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
             "Lakatos, Imre. 1978.", "Landauer, Rolf.", "Li, Ming, and Paul Vitányi.",
             "Margolus, Norman", "Mills, Daniel B.", "Putnam, Hilary. 1981.",
             "Rissanen, Jorma. 1978.", "Roko. 2010.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
