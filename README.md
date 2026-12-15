@@ -13,6 +13,7 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 ## Live Interactive Edition & Documents
 
 - **Read the Live Interactive Book (Full 139,000+ word monograph + all 13 numbered figures + embedded live 8-tab engine):** [**darthsalad465.github.io/weighing-worldviews/**](https://darthsalad465.github.io/weighing-worldviews/) *(source: `docs/index.html`, offline copy: `Weighing_Worldviews_X_Interactive.html`)*
+- **Explore the Interactive Visual Atlas (Artistic 5-theme mind-map, 8 languages + spoken audio tour, live add/edit/remove nodes):** [**darthsalad465.github.io/weighing-worldviews/atlas.html**](https://darthsalad465.github.io/weighing-worldviews/atlas.html) *(source: `atlas/nodes.json` + `atlas/build_atlas.py` → `docs/atlas.html`)*
 - **Launch the Standalone 8-Tab Worldview Probability Engine (71 graded propositions):** [**darthsalad465.github.io/weighing-worldviews/engine.html**](https://darthsalad465.github.io/weighing-worldviews/engine.html) *(source: `engine/index.html`)*
 - **Print / Typeset PDF Edition (distributed as a finished export; requires Windows/LibreOffice fonts to re-export):** `Weighing_Worldviews_X.pdf`
 - **Microsoft Word Manuscript (rebuildable from `archive/Weighing Worldviews IX.docx` via `python build_rev10.py`):** `Weighing_Worldviews_X.docx`
