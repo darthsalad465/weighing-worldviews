@@ -158,7 +158,7 @@ def section_b(H):
         H.make_para(
             "Three conclusions hold under every carving tested. Neither naturalism nor perfect theism reaches a majority: "
             f"naturalism ranges from {pct(min(nat))} to {pct(max(nat))} and perfect theism from {pct(min(pt))} to {pct(max(pt))}. "
-            f"Every particular religion stays below 10%. The probability that some deity exists stays between {pct(min(q3))} and "
+            f"Where reported separately, every particular religion stays below 10%. The probability that some deity exists stays between {pct(min(q3))} and "
             f"{pct(max(q3))}, so no carving settles that question either way.",
             lead_bold="What survives. "),
         H.make_para(
@@ -171,8 +171,7 @@ def section_b(H):
             "Finding.",
             "The way the worldviews are divided moves the family totals far more than dependence between the columns does. The book’s "
             "claim that naturalism leads the purposive family holds in the reference partition and in several others, but it "
-            "fails under some reasonable partitions. The claims that no complete worldview has a majority and that "
-            "every particular religion is small hold under all ten."),
+            "fails under some reasonable partitions. No complete worldview has a majority in these baseline partition tests. Where particular religions are reported separately, each is below 10%."),
     ]
     return els
 
@@ -524,7 +523,7 @@ def section_f(H):
             "prior and each likelihood ratio is one representative of a set of values that the evidence leaves open. Section 9.24 "
             "states the sets: Table 65i gives the rule and reason for every prior, Table 65k gives a low, central and high value for "
             "each likelihood ratio, and Tables 65h and 65m report the results across ten ways of dividing the worldviews and across "
-            "the ranges. A conclusion counts as firm only when it holds across the whole set."),
+            "the ranges. The label “firm” uses the thresholds in Table 65p for the tests reported; it does not imply that a result holds for every combination of inputs."),
         H.make_para(
             f"Judged that way, naturalism’s lead over perfect theism holds in {lead_pt:.0f}% of the joint draws and in {carv_pt} of the "
             f"{words[n_carv]} divisions. Naturalism’s lead over the purposive family holds in {lead_purp:.0f}% of draws and in {carv_purp} of the "
@@ -547,7 +546,7 @@ def section_f(H):
             lead_bold="What they do not claim. "),
         H.make_para(
             "Assessment. The objection is right that the central values are not measurements. It does not show that the comparison "
-            "is empty, because the conclusions this book calls firm hold across the ranges stated in §9.24, and the conclusions "
+            "is empty, because the conclusions this book calls firm meet the criteria in Table 65p for the tests reported, and the conclusions "
             "that fail across those ranges are reported as open."),
     ]
 
@@ -582,7 +581,7 @@ def summary_rows():
          lambda r: max(rel_keys, key=lambda k: r[k]) == "buddhism", c["Buddhism against Judaism"]["points"],
          d["share_largest_religion"]["buddhism"],
          sum(1 for r in computed if "Buddhism" in r[2])),
-        ("Every particular religion under 10%", None, None, 1.0 if d["max_religion"] < 10 else 0.0,
+        ("Each reported religion under 10%", None, None, 1.0 if d["max_religion"] < 10 else 0.0,
          sum(1 for r in computed if _largest_pct(r) < 10)),
     ]
     rows = []
@@ -626,7 +625,7 @@ def section_g(H):
             "religions are computed separately. Dependence settings include the reference. Computed by robustness_section.py from robustness_model.py."),
         H.make_callout(
             "Finding.",
-            "Two results are firm: naturalism ahead of perfect theism, and every particular religion far below one in ten. "
+            "Naturalism ahead of perfect theism meets the table’s criterion for a firm result. Every separately reported religion stays below 10% in the tests shown, but Nicene Christianity reaches 9.53% with equal priors per row. This is not an upper bound across combinations of partition choices and likelihood judgments. "
             "Naturalism’s lead over the purposive family, and the conclusion that neither naturalism nor some deity reaches "
             "one half, lean the same way under most tests but can be reversed by reasonable choices. Which particular religion "
             "comes first is open."),

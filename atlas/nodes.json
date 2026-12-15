@@ -1634,7 +1634,7 @@
         "zh": "第十二修订版检验了证据之间的相关性、十种世界观划分方式、足以逆转各结论的先验变化，以及每个似然比的取值范围。自然主义始终领先完美有神论；其对目的论家族的领先在约85%的抽样中成立；各宗教之间的排序仍无定论。",
         "ar": "تختبر المراجعة الثانية عشرة الاعتماد بين الأدلة، وعشر طرق لتقسيم الرؤى الكونية، وتغيّر الاحتمال المسبق الذي يقلب كل نتيجة، ونطاقًا لكل نسبة أرجحية. تبقى الطبيعانية متقدمة على الألوهية الكاملة؛ ويصمد تقدمها على العائلة الهادفة في نحو 85% من السحبات؛ ويبقى ترتيب الأديان مفتوحًا."
       },
-      "detail": "Table 65p: firm = naturalism ahead of perfect theism, and every particular religion far below 10%. Leaning = naturalism ahead of the purposive family (3.48 prior points reverse it), naturalism below one half, some deity below one half. Open = which religion comes first (0.17 prior points swap Buddhism and Judaism). All 483 printed Revision IX figures were recomputed by rev9_reproduce.py and match.",
+      "detail": "Table 65p: naturalism ahead of perfect theism is firm in the reported tests. Separately reported religions stay below 10%, with Nicene Christianity at 9.53% under one partition. This is not a bound across combined assumptions. Leaning = naturalism ahead of the purposive family (3.48 prior points reverse it), naturalism below one half, some deity below one half. Open = which religion comes first (0.17 prior points swap Buddhism and Judaism). All 483 printed Revision IX figures were recomputed by rev9_reproduce.py and match.",
       "connections": [
         "hub",
         "equal5",
