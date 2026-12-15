@@ -144,10 +144,13 @@ def build_interactive_html():
                 html_blocks.append(f'<h3 class="ch-h3">{html.escape(txt)}</h3>')
                 continue
 
-            # Styled special paragraphs (labels, captions, callouts, bibliography)
+            # Styled special paragraphs (labels, captions, callouts, yellow warning boxes, bibliography)
             shd = el.find(f"{W}pPr/{W}shd")
             if shd is not None and shd.attrib.get(f"{W}fill") == "EDF3F2":
                 html_blocks.append(f'<div class="callout">{html.escape(txt)}</div>')
+                continue
+            if shd is not None and shd.attrib.get(f"{W}fill") == "FFF8E6":
+                html_blocks.append(f'<div class="warning-callout">{html.escape(txt)}</div>')
                 continue
 
             if txt.startswith("TABLE  ") or txt.startswith("Figure "):
@@ -313,6 +316,14 @@ def build_interactive_html():
     background: var(--teal-bg); border-left: 4px solid var(--teal);
     padding: 14px 18px; margin: 18px 0 22px; border-radius: 0 6px 6px 0;
     color: var(--navy);
+  }}
+  .warning-callout {{
+    background: #FFF8E6; border: 1px solid #F0D599; border-left: 5px solid #C98A2B;
+    padding: 14px 18px; margin: 18px 0 22px; border-radius: 0 6px 6px 0;
+    color: #2A2215;
+  }}
+  body.theme-dark .warning-callout {{
+    background: #2C2414; border-color: #6B501D; border-left-color: #E0A646; color: #F2E6CE;
   }}
   .cap-title {{
     font-family: "Segoe UI", sans-serif; font-weight: 700; color: var(--copper);

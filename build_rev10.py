@@ -176,6 +176,35 @@ def make_callout(label, text):
     return p
 
 
+def make_warning_callout(label, text):
+    """Shaded soft-yellow amber-bordered Reader Note / Warning box."""
+    p = ET.Element(w("p"))
+    pPr = ET.SubElement(p, w("pPr"))
+    kn = ET.SubElement(pPr, w("keepNext"))
+    kn.set(w("val"), "0")
+    ET.SubElement(pPr, w("keepLines"))
+    ET.SubElement(pPr, w("widowControl"))
+    sp = ET.SubElement(pPr, w("spacing"))
+    sp.set(w("before"), "120")
+    sp.set(w("after"), "180")
+    sp.set(w("line"), "274")
+    sp.set(w("lineRule"), "auto")
+    shd = ET.SubElement(pPr, w("shd"))
+    shd.set(w("fill"), "FFF8E6")
+    pb = ET.SubElement(pPr, w("pBdr"))
+    left = ET.SubElement(pb, w("left"))
+    left.set(w("val"), "single")
+    left.set(w("sz"), "24")
+    left.set(w("space"), "6")
+    left.set(w("color"), "C98A2B")
+    ind = ET.SubElement(pPr, w("ind"))
+    ind.set(w("left"), "200")
+    ind.set(w("right"), "120")
+    p.append(make_run(label + " ", font="Constantia", sz="22", color="8A5A10", bold=True))
+    p.append(make_run(text, font="Constantia", sz="22", color="2A2215", bold=False))
+    return p
+
+
 def make_caption_title(text):
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
@@ -942,6 +971,10 @@ def build():
         ),
         make_para(
             "An identical structure arises in simulation ethics (Greene 2020): a “simulation wager” arguing that we should avoid testing the simulation hypothesis lest programmers terminate our universe depends entirely on unverified assumptions about simulator motives (curious programmers might equally reward discovery). Decision-theoretic wagers therefore cannot rescue a low-probability worldview from the public-evidence ledger, though they legitimately remind readers that existential stakes remain a separate, deeply personal dimension of human choice."
+        ),
+        make_warning_callout(
+            "Reader Warning — Sensitive Existential Thought Experiment (Roko’s Basilisk).",
+            "This boxed note discusses a speculative internet thought experiment that some readers prone to existential anxiety or intrusive thoughts find unsettling; it may be skipped without missing any core argument of this monograph. Originating on the LessWrong forum in 2010, Roko’s Basilisk imagines a hypothetical future superintelligent AI that retroactively simulates and punishes people who knew of its possibility yet failed to help create it. Philosophically, it is simply a secular, AI-era variant of Pascal’s Wager—and it collapses for two decisive reasons. First, the exact same Many-Gods symmetry applies: for every conceivable future AI that punishes non-contributors, an equally conceivable “anti-basilisk” punishes anyone who helps build a tyrannical AI, canceling the wager to zero. Second, under standard causal decision theory, simulating a copy in the future cannot causally alter the present, giving rational agents no reason to submit to acausal blackmail."
         ),
         make_callout(
             "Finding.",
