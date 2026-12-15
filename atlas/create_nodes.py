@@ -895,7 +895,7 @@ NODES = [
             "zh": "作者杰克·布罗达坦诚自己并非专业学者，只是一位探索意识的普通天主教徒，并透明署名ChatGPT 6.3 Astra、Claude Opus 5.5与Gemini 4 Neon的分工。",
             "ar": "يصرح جاك برودا بشفافية أنه ليس خبيراً أكاديمياً بل باحث فضولي كاثوليكي يستكشف الوعي، مع إسناد واضح لنماذج الذكاء الاصطناعي الثلاثة."
         },
-        "Personal faith is never used as an evidential premise—which is why the baseline public-evidence model places philosophical naturalism ahead of Nicene Christianity.",
+        "Personal faith is never used as an evidential premise; applied neutrally, the baseline public-evidence model places philosophical naturalism ahead of Nicene Christianity, illustrating that the author's faith did not dictate the outcome.",
         ["ai_panel", "permissiveness"]
     ),
     node(
