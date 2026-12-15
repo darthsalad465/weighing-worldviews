@@ -1,0 +1,3395 @@
+{
+ "checked": 483,
+ "reproduced": 483,
+ "not_reproduced": [],
+ "not_rerunnable": [
+  {
+   "where": "Table 52",
+   "item": "Fifth-revision column (seven values) and the unrounded fifth Nicene figure 1.3496%",
+   "reason": "The fifth-revision inputs were not kept. The sixth-revision column and the change column are checked."
+  }
+ ],
+ "checks": [
+  {
+   "where": "Table 45",
+   "item": "Baseline: naturalism",
+   "printed": 0.439,
+   "computed": 0.4390143,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Baseline: theism",
+   "printed": 0.1862,
+   "computed": 0.1861658,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Baseline: nicene",
+   "printed": 0.0123,
+   "computed": 0.0122544,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Baseline: islam",
+   "printed": 0.0119,
+   "computed": 0.0118846,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Baseline: purpose",
+   "printed": 0.3559,
+   "computed": 0.3559368,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the naturalist prior: naturalism",
+   "printed": 0.5923,
+   "computed": 0.5922888,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the naturalist prior: theism",
+   "printed": 0.1256,
+   "computed": 0.1255812,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the naturalist prior: nicene",
+   "printed": 0.0083,
+   "computed": 0.0082664,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the naturalist prior: islam",
+   "printed": 0.008,
+   "computed": 0.008017,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the naturalist prior: purpose",
+   "printed": 0.2401,
+   "computed": 0.2401031,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the theistic prior: naturalism",
+   "printed": 0.3645,
+   "computed": 0.3644549,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the theistic prior: theism",
+   "printed": 0.3091,
+   "computed": 0.3090972,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the theistic prior: nicene",
+   "printed": 0.0203,
+   "computed": 0.0203463,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the theistic prior: islam",
+   "printed": 0.0197,
+   "computed": 0.0197324,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Double the theistic prior: purpose",
+   "printed": 0.45,
+   "computed": 0.4500353,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 denies execution, 0.30: naturalism",
+   "printed": 0.4419,
+   "computed": 0.4418999,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 denies execution, 0.30: theism",
+   "printed": 0.1814,
+   "computed": 0.1814081,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 denies execution, 0.30: nicene",
+   "printed": 0.0123,
+   "computed": 0.0123349,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 denies execution, 0.30: islam",
+   "printed": 0.006,
+   "computed": 0.0059814,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 denies execution, 0.30: purpose",
+   "printed": 0.3523,
+   "computed": 0.352295,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 permits it, 1.20: naturalism",
+   "printed": 0.4334,
+   "computed": 0.4333547,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 permits it, 1.20: theism",
+   "printed": 0.1955,
+   "computed": 0.1954972,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 permits it, 1.20: nicene",
+   "printed": 0.0121,
+   "computed": 0.0120964,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 permits it, 1.20: islam",
+   "printed": 0.0235,
+   "computed": 0.0234628,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Q 4:157 permits it, 1.20: purpose",
+   "printed": 0.3631,
+   "computed": 0.3630796,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 5 instead of 2: naturalism",
+   "printed": 0.4157,
+   "computed": 0.4156596,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 5 instead of 2: theism",
+   "printed": 0.2247,
+   "computed": 0.2246723,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 5 instead of 2: nicene",
+   "printed": 0.029,
+   "computed": 0.0290061,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 5 instead of 2: islam",
+   "printed": 0.0113,
+   "computed": 0.0112524,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 5 instead of 2: purpose",
+   "printed": 0.3854,
+   "computed": 0.3854118,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 10 instead of 2: naturalism",
+   "printed": 0.3818,
+   "computed": 0.3818073,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 10 instead of 2: theism",
+   "printed": 0.2805,
+   "computed": 0.2804871,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 10 instead of 2: nicene",
+   "printed": 0.0533,
+   "computed": 0.0532876,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 10 instead of 2: islam",
+   "printed": 0.0103,
+   "computed": 0.010336,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Early testimony 10 instead of 2: purpose",
+   "printed": 0.4281,
+   "computed": 0.4281356,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Eschatology neutral, 1: naturalism",
+   "printed": 0.437,
+   "computed": 0.4370357,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Eschatology neutral, 1: theism",
+   "printed": 0.1894,
+   "computed": 0.1894282,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Eschatology neutral, 1: nicene",
+   "printed": 0.0152,
+   "computed": 0.0152489,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Eschatology neutral, 1: islam",
+   "printed": 0.0118,
+   "computed": 0.011831,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Eschatology neutral, 1: purpose",
+   "printed": 0.3584,
+   "computed": 0.358434,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Definite failed expectation, 0.5: naturalism",
+   "printed": 0.442,
+   "computed": 0.4420162,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Definite failed expectation, 0.5: theism",
+   "printed": 0.1812,
+   "computed": 0.1812165,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Definite failed expectation, 0.5: nicene",
+   "printed": 0.0077,
+   "computed": 0.0077113,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Definite failed expectation, 0.5: islam",
+   "printed": 0.012,
+   "computed": 0.0119659,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Definite failed expectation, 0.5: purpose",
+   "printed": 0.3521,
+   "computed": 0.3521483,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Survival ×0.9 for both movements: naturalism",
+   "printed": 0.4404,
+   "computed": 0.440387,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Survival ×0.9 for both movements: theism",
+   "printed": 0.1839,
+   "computed": 0.1839026,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Survival ×0.9 for both movements: nicene",
+   "printed": 0.0111,
+   "computed": 0.0110634,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Survival ×0.9 for both movements: islam",
+   "printed": 0.0107,
+   "computed": 0.0107296,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Survival ×0.9 for both movements: purpose",
+   "printed": 0.3542,
+   "computed": 0.3542044,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.50 for both: naturalism",
+   "printed": 0.4413,
+   "computed": 0.4413069,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.50 for both: theism",
+   "printed": 0.1824,
+   "computed": 0.1823858,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.50 for both: nicene",
+   "printed": 0.0103,
+   "computed": 0.0102653,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.50 for both: islam",
+   "printed": 0.01,
+   "computed": 0.0099556,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.50 for both: purpose",
+   "printed": 0.353,
+   "computed": 0.3530434,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.75 for both: naturalism",
+   "printed": 0.4356,
+   "computed": 0.4356198,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.75 for both: theism",
+   "printed": 0.1918,
+   "computed": 0.1917626,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.75 for both: nicene",
+   "printed": 0.0152,
+   "computed": 0.0151995,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.75 for both: islam",
+   "printed": 0.0147,
+   "computed": 0.0147409,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Access 0.75 for both: purpose",
+   "printed": 0.3602,
+   "computed": 0.3602209,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All incarnation mass Nicene: naturalism",
+   "printed": 0.4396,
+   "computed": 0.4395757,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All incarnation mass Nicene: theism",
+   "printed": 0.1852,
+   "computed": 0.1852403,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All incarnation mass Nicene: nicene",
+   "printed": 0.0153,
+   "computed": 0.0153375,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All incarnation mass Nicene: islam",
+   "printed": 0.0119,
+   "computed": 0.0118998,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All incarnation mass Nicene: purpose",
+   "printed": 0.3552,
+   "computed": 0.3552283,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×0.8: naturalism",
+   "printed": 0.4402,
+   "computed": 0.4401999,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×0.8: theism",
+   "printed": 0.1842,
+   "computed": 0.184211,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×0.8: nicene",
+   "printed": 0.0098,
+   "computed": 0.00983,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×0.8: islam",
+   "printed": 0.0119,
+   "computed": 0.0119167,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×0.8: purpose",
+   "printed": 0.3544,
+   "computed": 0.3544405,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×1.5: naturalism",
+   "printed": 0.4361,
+   "computed": 0.4360782,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×1.5: theism",
+   "printed": 0.191,
+   "computed": 0.1910069,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×1.5: nicene",
+   "printed": 0.0183,
+   "computed": 0.0182586,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×1.5: islam",
+   "printed": 0.0118,
+   "computed": 0.0118051,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Christian history ×1.5: purpose",
+   "printed": 0.3596,
+   "computed": 0.3596424,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 30%: naturalism",
+   "printed": 0.4431,
+   "computed": 0.4431438,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 30%: theism",
+   "printed": 0.1794,
+   "computed": 0.1793573,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 30%: nicene",
+   "printed": 0.0155,
+   "computed": 0.015462,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 30%: islam",
+   "printed": 0.015,
+   "computed": 0.0149955,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 30%: purpose",
+   "printed": 0.3507,
+   "computed": 0.3507251,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 60%: naturalism",
+   "printed": 0.4344,
+   "computed": 0.4343882,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 60%: theism",
+   "printed": 0.1938,
+   "computed": 0.1937932,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 60%: nicene",
+   "printed": 0.0087,
+   "computed": 0.0086609,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 60%: islam",
+   "printed": 0.0084,
+   "computed": 0.0083996,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Unspecified theism 60%: purpose",
+   "printed": 0.3618,
+   "computed": 0.3617752,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Deist order 1.38: naturalism",
+   "printed": 0.4334,
+   "computed": 0.433368,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Deist order 1.38: theism",
+   "printed": 0.1838,
+   "computed": 0.1837714,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Deist order 1.38: nicene",
+   "printed": 0.0121,
+   "computed": 0.0120967,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Deist order 1.38: islam",
+   "printed": 0.0117,
+   "computed": 0.0117318,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Deist order 1.38: purpose",
+   "printed": 0.3631,
+   "computed": 0.3630628,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Divine predictions to power 0.30: naturalism",
+   "printed": 0.434,
+   "computed": 0.4339867,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Divine predictions to power 0.30: theism",
+   "printed": 0.2203,
+   "computed": 0.2202981,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Divine predictions to power 0.30: nicene",
+   "printed": 0.0141,
+   "computed": 0.0141173,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Divine predictions to power 0.30: islam",
+   "printed": 0.0224,
+   "computed": 0.0224126,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Divine predictions to power 0.30: purpose",
+   "printed": 0.3623,
+   "computed": 0.362282,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic suffering 0.25: naturalism",
+   "printed": 0.489,
+   "computed": 0.4890374,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic suffering 0.25: theism",
+   "printed": 0.1037,
+   "computed": 0.1036891,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic suffering 0.25: nicene",
+   "printed": 0.0068,
+   "computed": 0.0068253,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic suffering 0.25: islam",
+   "printed": 0.0066,
+   "computed": 0.0066194,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic suffering 0.25: purpose",
+   "printed": 0.2928,
+   "computed": 0.2928045,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic mind 2: naturalism",
+   "printed": 0.4177,
+   "computed": 0.4176537,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic mind 2: theism",
+   "printed": 0.2214,
+   "computed": 0.2213846,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic mind 2: nicene",
+   "printed": 0.0146,
+   "computed": 0.0145726,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic mind 2: islam",
+   "printed": 0.0141,
+   "computed": 0.0141329,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Theistic mind 2: purpose",
+   "printed": 0.3829,
+   "computed": 0.3828953,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Remove rebirth costs: naturalism",
+   "printed": 0.4326,
+   "computed": 0.4326004,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Remove rebirth costs: theism",
+   "printed": 0.188,
+   "computed": 0.1880002,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Remove rebirth costs: nicene",
+   "printed": 0.0121,
+   "computed": 0.0120753,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Remove rebirth costs: islam",
+   "printed": 0.0117,
+   "computed": 0.011711,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Remove rebirth costs: purpose",
+   "printed": 0.3553,
+   "computed": 0.3552908,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.01: naturalism",
+   "printed": 0.4393,
+   "computed": 0.4393012,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.01: theism",
+   "printed": 0.1857,
+   "computed": 0.1856928,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.01: nicene",
+   "printed": 0.0123,
+   "computed": 0.0122624,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.01: islam",
+   "printed": 0.0119,
+   "computed": 0.0118924,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.01: purpose",
+   "printed": 0.3556,
+   "computed": 0.3555747,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.25: naturalism",
+   "printed": 0.4385,
+   "computed": 0.4385371,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.25: theism",
+   "printed": 0.187,
+   "computed": 0.1869527,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.25: nicene",
+   "printed": 0.0122,
+   "computed": 0.012241,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.25: islam",
+   "printed": 0.0119,
+   "computed": 0.0118717,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "LDS history 0.25: purpose",
+   "printed": 0.3565,
+   "computed": 0.3565391,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Bahá’í history 0.50: naturalism",
+   "printed": 0.4406,
+   "computed": 0.4406128,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Bahá’í history 0.50: theism",
+   "printed": 0.1835,
+   "computed": 0.1835303,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Bahá’í history 0.50: nicene",
+   "printed": 0.0123,
+   "computed": 0.012299,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Bahá’í history 0.50: islam",
+   "printed": 0.0119,
+   "computed": 0.0119279,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Bahá’í history 0.50: purpose",
+   "printed": 0.3539,
+   "computed": 0.3539194,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All theistic history ×1.19: naturalism",
+   "printed": 0.4226,
+   "computed": 0.4225884,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All theistic history ×1.19: theism",
+   "printed": 0.2132,
+   "computed": 0.2132484,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All theistic history ×1.19: nicene",
+   "printed": 0.014,
+   "computed": 0.0140371,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All theistic history ×1.19: islam",
+   "printed": 0.0136,
+   "computed": 0.0136135,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "All theistic history ×1.19: purpose",
+   "printed": 0.3767,
+   "computed": 0.3766673,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "General theistic case 10: naturalism",
+   "printed": 0.2285,
+   "computed": 0.2285348,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "General theistic case 10: theism",
+   "printed": 0.3718,
+   "computed": 0.3718203,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "General theistic case 10: nicene",
+   "printed": 0.0245,
+   "computed": 0.024475,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "General theistic case 10: islam",
+   "printed": 0.0237,
+   "computed": 0.0237366,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "General theistic case 10: purpose",
+   "printed": 0.565,
+   "computed": 0.5649528,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint upward: naturalism",
+   "printed": 0.4003,
+   "computed": 0.4002573,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint upward: theism",
+   "printed": 0.2501,
+   "computed": 0.2500673,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint upward: nicene",
+   "printed": 0.0546,
+   "computed": 0.0545533,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint upward: islam",
+   "printed": 0.0169,
+   "computed": 0.0169303,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint upward: purpose",
+   "printed": 0.4049,
+   "computed": 0.4048505,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint downward: naturalism",
+   "printed": 0.4423,
+   "computed": 0.4422793,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint downward: theism",
+   "printed": 0.1808,
+   "computed": 0.1807827,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint downward: nicene",
+   "printed": 0.0023,
+   "computed": 0.0022964,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint downward: islam",
+   "printed": 0.0071,
+   "computed": 0.0071268,
+   "ok": true
+  },
+  {
+   "where": "Table 45",
+   "item": "Joint downward: purpose",
+   "printed": 0.3518,
+   "computed": 0.3518163,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Physicalist naturalism, Naturalist start",
+   "printed": 0.45392,
+   "computed": 0.45391726,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Physicalist naturalism, Baseline",
+   "printed": 0.33645,
+   "computed": 0.33645104,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Physicalist naturalism, Theist start",
+   "printed": 0.27931,
+   "computed": 0.27931034,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Physicalist naturalism, Mean",
+   "printed": 0.35656,
+   "computed": 0.35655955,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Russellian naturalism, Naturalist start",
+   "printed": 0.13837,
+   "computed": 0.13837155,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Russellian naturalism, Baseline",
+   "printed": 0.10256,
+   "computed": 0.1025633,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Russellian naturalism, Theist start",
+   "printed": 0.08514,
+   "computed": 0.08514461,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Russellian naturalism, Mean",
+   "printed": 0.10869,
+   "computed": 0.10869315,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Vindication only, Naturalist start",
+   "printed": 0.01188,
+   "computed": 0.01187698,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Vindication only, Baseline",
+   "printed": 0.01761,
+   "computed": 0.01760683,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Vindication only, Theist start",
+   "printed": 0.02923,
+   "computed": 0.02923319,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Vindication only, Mean",
+   "printed": 0.01957,
+   "computed": 0.01957233,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Prophetic, non-Nicene, Naturalist start",
+   "printed": 0.00285,
+   "computed": 0.00285047,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Prophetic, non-Nicene, Baseline",
+   "printed": 0.00423,
+   "computed": 0.00422564,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Prophetic, non-Nicene, Theist start",
+   "printed": 0.00702,
+   "computed": 0.00701597,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Prophetic, non-Nicene, Mean",
+   "printed": 0.0047,
+   "computed": 0.00469736,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Nicene, no stronger text claim, Naturalist start",
+   "printed": 0.00428,
+   "computed": 0.00427571,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Nicene, no stronger text claim, Baseline",
+   "printed": 0.00634,
+   "computed": 0.00633846,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Nicene, no stronger text claim, Theist start",
+   "printed": 0.01052,
+   "computed": 0.01052395,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Nicene, no stronger text claim, Mean",
+   "printed": 0.00705,
+   "computed": 0.00704604,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Inspired, fallible Nicene, Naturalist start",
+   "printed": 0.00342,
+   "computed": 0.00342057,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Inspired, fallible Nicene, Baseline",
+   "printed": 0.00507,
+   "computed": 0.00507077,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Inspired, fallible Nicene, Theist start",
+   "printed": 0.00842,
+   "computed": 0.00841916,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Inspired, fallible Nicene, Mean",
+   "printed": 0.00564,
+   "computed": 0.00563683,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Strict inerrancy, Nicene, Naturalist start",
+   "printed": 0.00057,
+   "computed": 0.00057009,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Strict inerrancy, Nicene, Baseline",
+   "printed": 0.00085,
+   "computed": 0.00084513,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Strict inerrancy, Nicene, Theist start",
+   "printed": 0.0014,
+   "computed": 0.00140319,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Strict inerrancy, Nicene, Mean",
+   "printed": 0.00094,
+   "computed": 0.00093947,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Islam, Naturalist start",
+   "printed": 0.00802,
+   "computed": 0.00801696,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Islam, Baseline",
+   "printed": 0.01188,
+   "computed": 0.01188461,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Islam, Theist start",
+   "printed": 0.01973,
+   "computed": 0.01973241,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Islam, Mean",
+   "printed": 0.01321,
+   "computed": 0.01321132,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Classical Judaism, Naturalist start",
+   "printed": 0.0052,
+   "computed": 0.00519618,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Classical Judaism, Baseline",
+   "printed": 0.0077,
+   "computed": 0.00770299,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Classical Judaism, Theist start",
+   "printed": 0.01279,
+   "computed": 0.01278952,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Classical Judaism, Mean",
+   "printed": 0.00856,
+   "computed": 0.0085629,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Moderate Judaism, Naturalist start",
+   "printed": 0.00668,
+   "computed": 0.0066808,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Moderate Judaism, Baseline",
+   "printed": 0.0099,
+   "computed": 0.00990384,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Moderate Judaism, Theist start",
+   "printed": 0.01644,
+   "computed": 0.01644367,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Moderate Judaism, Mean",
+   "printed": 0.01101,
+   "computed": 0.01100944,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Theistic Vedānta, Naturalist start",
+   "printed": 0.00802,
+   "computed": 0.00801696,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Theistic Vedānta, Baseline",
+   "printed": 0.01188,
+   "computed": 0.01188461,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Theistic Vedānta, Theist start",
+   "printed": 0.01973,
+   "computed": 0.01973241,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Theistic Vedānta, Mean",
+   "printed": 0.01321,
+   "computed": 0.01321132,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Sikhism, Naturalist start",
+   "printed": 0.00445,
+   "computed": 0.00445387,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Sikhism, Baseline",
+   "printed": 0.0066,
+   "computed": 0.00660256,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Sikhism, Theist start",
+   "printed": 0.01096,
+   "computed": 0.01096245,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Sikhism, Mean",
+   "printed": 0.00734,
+   "computed": 0.00733962,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Bahá’í Faith, Naturalist start",
+   "printed": 0.00445,
+   "computed": 0.00445387,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Bahá’í Faith, Baseline",
+   "printed": 0.0066,
+   "computed": 0.00660256,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Bahá’í Faith, Theist start",
+   "printed": 0.01096,
+   "computed": 0.01096245,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Bahá’í Faith, Mean",
+   "printed": 0.00734,
+   "computed": 0.00733962,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Latter-day Saints, Naturalist start",
+   "printed": 0.00045,
+   "computed": 0.00044539,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Latter-day Saints, Baseline",
+   "printed": 0.00066,
+   "computed": 0.00066026,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Latter-day Saints, Theist start",
+   "printed": 0.0011,
+   "computed": 0.00109624,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Latter-day Saints, Mean",
+   "printed": 0.00073,
+   "computed": 0.00073396,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "No specified revelation, Naturalist start",
+   "printed": 0.06532,
+   "computed": 0.06532338,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "No specified revelation, Baseline",
+   "printed": 0.09684,
+   "computed": 0.09683755,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "No specified revelation, Theist start",
+   "printed": 0.16078,
+   "computed": 0.16078256,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "No specified revelation, Mean",
+   "printed": 0.10765,
+   "computed": 0.10764783,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Deism, Naturalist start",
+   "printed": 0.05693,
+   "computed": 0.05692606,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Deism, Baseline",
+   "printed": 0.08439,
+   "computed": 0.08438908,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Deism, Theist start",
+   "printed": 0.07006,
+   "computed": 0.07005698,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Deism, Mean",
+   "printed": 0.07046,
+   "computed": 0.07045737,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Limited cosmic mind, Naturalist start",
+   "printed": 0.0576,
+   "computed": 0.05759577,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Limited cosmic mind, Baseline",
+   "printed": 0.08538,
+   "computed": 0.0853819,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Limited cosmic mind, Theist start",
+   "printed": 0.07088,
+   "computed": 0.07088118,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Limited cosmic mind, Mean",
+   "printed": 0.07129,
+   "computed": 0.07128628,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Idealism incl. Advaita, Naturalist start",
+   "printed": 0.04697,
+   "computed": 0.04696726,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Idealism incl. Advaita, Baseline",
+   "printed": 0.06963,
+   "computed": 0.06962583,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Idealism incl. Advaita, Theist start",
+   "printed": 0.0578,
+   "computed": 0.05780102,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Idealism incl. Advaita, Mean",
+   "printed": 0.05813,
+   "computed": 0.05813137,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Axiarchism, Naturalist start",
+   "printed": 0.01051,
+   "computed": 0.01050745,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Axiarchism, Baseline",
+   "printed": 0.01558,
+   "computed": 0.0155766,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Axiarchism, Theist start",
+   "printed": 0.01293,
+   "computed": 0.01293117,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Axiarchism, Mean",
+   "printed": 0.01301,
+   "computed": 0.01300507,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Traditional Buddhism, Naturalist start",
+   "printed": 0.01369,
+   "computed": 0.01369073,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Traditional Buddhism, Baseline",
+   "printed": 0.0203,
+   "computed": 0.02029559,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Traditional Buddhism, Theist start",
+   "printed": 0.01685,
+   "computed": 0.01684872,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Traditional Buddhism, Mean",
+   "printed": 0.01695,
+   "computed": 0.01694502,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Jainism, Naturalist start",
+   "printed": 0.00644,
+   "computed": 0.0064427,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Jainism, Baseline",
+   "printed": 0.00955,
+   "computed": 0.00955087,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Jainism, Theist start",
+   "printed": 0.00793,
+   "computed": 0.00792881,
+   "ok": true
+  },
+  {
+   "where": "Table 48",
+   "item": "Jainism, Mean",
+   "printed": 0.00797,
+   "computed": 0.00797412,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Naturalism, Naturalist start",
+   "printed": 0.59229,
+   "computed": 0.59228881,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Naturalism, Baseline",
+   "printed": 0.43901,
+   "computed": 0.43901434,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Naturalism, Theist start",
+   "printed": 0.36445,
+   "computed": 0.36445495,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Naturalism, Mean",
+   "printed": 0.46525,
+   "computed": 0.4652527,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Perfect theism, Naturalist start",
+   "printed": 0.12558,
+   "computed": 0.12558122,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Perfect theism, Baseline",
+   "printed": 0.18617,
+   "computed": 0.18616579,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Perfect theism, Theist start",
+   "printed": 0.3091,
+   "computed": 0.30909717,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Perfect theism, Mean",
+   "printed": 0.20695,
+   "computed": 0.20694806,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Any purposive mind, Naturalist start",
+   "printed": 0.2401,
+   "computed": 0.24010305,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Any purposive mind, Baseline",
+   "printed": 0.35594,
+   "computed": 0.35593677,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Any purposive mind, Theist start",
+   "printed": 0.45004,
+   "computed": 0.45003533,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Any purposive mind, Mean",
+   "printed": 0.34869,
+   "computed": 0.34869172,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Deism, limited mind, idealism, Naturalist start",
+   "printed": 0.16149,
+   "computed": 0.16148909,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Deism, limited mind, idealism, Baseline",
+   "printed": 0.2394,
+   "computed": 0.23939681,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Deism, limited mind, idealism, Theist start",
+   "printed": 0.19874,
+   "computed": 0.19873919,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Deism, limited mind, idealism, Mean",
+   "printed": 0.19988,
+   "computed": 0.19987503,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Nicene Christianity, Naturalist start",
+   "printed": 0.00827,
+   "computed": 0.00826638,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Nicene Christianity, Baseline",
+   "printed": 0.01225,
+   "computed": 0.01225435,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Nicene Christianity, Theist start",
+   "printed": 0.02035,
+   "computed": 0.0203463,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Nicene Christianity, Mean",
+   "printed": 0.01362,
+   "computed": 0.01362234,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Judaism together, Naturalist start",
+   "printed": 0.01188,
+   "computed": 0.01187698,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Judaism together, Baseline",
+   "printed": 0.01761,
+   "computed": 0.01760683,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Judaism together, Theist start",
+   "printed": 0.02923,
+   "computed": 0.02923319,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Judaism together, Mean",
+   "printed": 0.01957,
+   "computed": 0.01957233,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Sikh, Bahá’í and LDS, Naturalist start",
+   "printed": 0.00935,
+   "computed": 0.00935312,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Sikh, Bahá’í and LDS, Baseline",
+   "printed": 0.01387,
+   "computed": 0.01386538,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Sikh, Bahá’í and LDS, Theist start",
+   "printed": 0.02302,
+   "computed": 0.02302114,
+   "ok": true
+  },
+  {
+   "where": "Table 49",
+   "item": "Sikh, Bahá’í and LDS, Mean",
+   "printed": 0.01541,
+   "computed": 0.01541321,
+   "ok": true
+  },
+  {
+   "where": "Table 53",
+   "item": "Perfect personal God",
+   "printed": 18.62,
+   "computed": 18.61658,
+   "ok": true
+  },
+  {
+   "where": "Table 53",
+   "item": "Assigned purposive source",
+   "printed": 35.59,
+   "computed": 35.59368,
+   "ok": true
+  },
+  {
+   "where": "Table 53",
+   "item": "At least one deity",
+   "printed": 42.39,
+   "computed": 42.39376,
+   "ok": true
+  },
+  {
+   "where": "Table 53",
+   "item": "No deity",
+   "printed": 57.61,
+   "computed": 57.60624,
+   "ok": true
+  },
+  {
+   "where": "Table 54",
+   "item": "All without deities",
+   "printed": 38.58,
+   "computed": 38.57832,
+   "ok": true
+  },
+  {
+   "where": "Table 54",
+   "item": "One quarter",
+   "printed": 40.83,
+   "computed": 40.82832,
+   "ok": true
+  },
+  {
+   "where": "Table 54",
+   "item": "One half",
+   "printed": 43.08,
+   "computed": 43.07832,
+   "ok": true
+  },
+  {
+   "where": "Table 54",
+   "item": "Three quarters",
+   "printed": 45.33,
+   "computed": 45.32832,
+   "ok": true
+  },
+  {
+   "where": "Table 54",
+   "item": "All with deities",
+   "printed": 47.58,
+   "computed": 47.57832,
+   "ok": true
+  },
+  {
+   "where": "§9.13.2",
+   "item": "Finite gods left out",
+   "printed": 39.11,
+   "computed": 39.11393,
+   "ok": true
+  },
+  {
+   "where": "§9.13.2",
+   "item": "Idealism counted as divine",
+   "printed": 50.04,
+   "computed": 50.04495,
+   "ok": true
+  },
+  {
+   "where": "§9.13.2",
+   "item": "Ceiling one minus naturalism",
+   "printed": 56.1,
+   "computed": 56.09857,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Prior",
+   "printed": 49.451,
+   "computed": 49.450549,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Order",
+   "printed": 55.295,
+   "computed": 55.29545,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Mind",
+   "printed": 61.997,
+   "computed": 61.997027,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Suffering",
+   "printed": 51.069,
+   "computed": 51.069351,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Access",
+   "printed": 46.359,
+   "computed": 46.359298,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after Mechanisms",
+   "printed": 43.668,
+   "computed": 43.667941,
+   "ok": true
+  },
+  {
+   "where": "Table 55",
+   "item": "Deity probability after History",
+   "printed": 42.394,
+   "computed": 42.393762,
+   "ok": true
+  },
+  {
+   "where": "§9.13.4",
+   "item": "Group factor to reach 50%",
+   "printed": 1.359,
+   "computed": 1.358838,
+   "ok": true
+  },
+  {
+   "where": "§9.13.3",
+   "item": "Evidence factor for no deity",
+   "printed": 1.33,
+   "computed": 1.3293,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Purposive branches: share of deity group",
+   "printed": 92.26,
+   "computed": 92.26341,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Purposive branches: factor to reach 50%",
+   "printed": 1.389,
+   "computed": 1.388927,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Perfect theism: share of deity group",
+   "printed": 48.26,
+   "computed": 48.25658,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Perfect theism: factor to reach 50%",
+   "printed": 1.744,
+   "computed": 1.743603,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Nicene Christianity: share of deity group",
+   "printed": 3.18,
+   "computed": 3.17649,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Nicene Christianity: factor to reach 50%",
+   "printed": 12.297,
+   "computed": 12.296683,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Islam: share of deity group",
+   "printed": 3.08,
+   "computed": 3.08064,
+   "ok": true
+  },
+  {
+   "where": "Table 56",
+   "item": "Islam: factor to reach 50%",
+   "printed": 12.648,
+   "computed": 12.648136,
+   "ok": true
+  },
+  {
+   "where": "§9.13.4",
+   "item": "Factor two for no deity",
+   "printed": 26.9,
+   "computed": 26.89853,
+   "ok": true
+  },
+  {
+   "where": "§9.13.4",
+   "item": "Factor two for at least one",
+   "printed": 59.54,
+   "computed": 59.54441,
+   "ok": true
+  },
+  {
+   "where": "§9.13.6",
+   "item": "Residual share if unknown views fit twice as well",
+   "printed": 16.51,
+   "computed": 16.51376,
+   "ok": true
+  },
+  {
+   "where": "§9.13.6",
+   "item": "All unknown views deity-bearing",
+   "printed": 51.91,
+   "computed": 51.90672,
+   "ok": true
+  },
+  {
+   "where": "§9.13.6",
+   "item": "No unknown views deity-bearing",
+   "printed": 35.39,
+   "computed": 35.39296,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Naturalist prior: any deity",
+   "printed": 28.6,
+   "computed": 28.59742,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Theist prior: any deity",
+   "printed": 52.18,
+   "computed": 52.17724,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Skeptical symmetry: any deity",
+   "printed": 43.05,
+   "computed": 43.05348,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Pain stronger: any deity",
+   "printed": 35.83,
+   "computed": 35.82987,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Mind stronger: any deity",
+   "printed": 45.2,
+   "computed": 45.19665,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Early testimony x10: any deity",
+   "printed": 49.9,
+   "computed": 49.90031,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Joint upward: any deity",
+   "printed": 47.48,
+   "computed": 47.47935,
+   "ok": true
+  },
+  {
+   "where": "Table 58",
+   "item": "Joint downward: any deity",
+   "printed": 41.97,
+   "computed": 41.96535,
+   "ok": true
+  },
+  {
+   "where": "Table 57",
+   "item": "Prior odds multiplier crossing",
+   "printed": 1.359,
+   "computed": 1.358838,
+   "ok": true
+  },
+  {
+   "where": "Table 57",
+   "item": "Purposive order anchor crossing",
+   "printed": 2.066,
+   "computed": 2.066477,
+   "ok": true
+  },
+  {
+   "where": "Table 57",
+   "item": "Theistic mind ratio crossing",
+   "printed": 2.79,
+   "computed": 2.789766,
+   "ok": true
+  },
+  {
+   "where": "Table 57",
+   "item": "Theistic suffering ratio crossing",
+   "printed": 0.872,
+   "computed": 0.871802,
+   "ok": true
+  },
+  {
+   "where": "Table 57",
+   "item": "Access exponent crossing",
+   "printed": "None in range",
+   "computed": "None in range",
+   "ok": true
+  },
+  {
+   "where": "§9.13.5",
+   "item": "Order factor 2",
+   "printed": 49.37,
+   "computed": 49.36736,
+   "ok": true
+  },
+  {
+   "where": "§9.13.5",
+   "item": "Order factor 4",
+   "printed": 62.88,
+   "computed": 62.88432,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Prior odds: low end",
+   "printed": 26.9,
+   "computed": 26.8985,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Prior odds: high end",
+   "printed": 59.5,
+   "computed": 59.5444,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Order: low end",
+   "printed": 36.8,
+   "computed": 36.786,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Order: high end",
+   "printed": 62.9,
+   "computed": 62.8843,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Mind and value: low end",
+   "printed": 37.6,
+   "computed": 37.6072,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Mind and value: high end",
+   "printed": 51.1,
+   "computed": 51.14,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Suffering: low end",
+   "printed": 34.3,
+   "computed": 34.3334,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Suffering: high end",
+   "printed": 52.2,
+   "computed": 52.1772,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Access power: low end",
+   "printed": 39.4,
+   "computed": 39.3771,
+   "ok": true
+  },
+  {
+   "where": "Figure 4",
+   "item": "Access power: high end",
+   "printed": 46.1,
+   "computed": 46.1196,
+   "ok": true
+  },
+  {
+   "where": "§9.13.5",
+   "item": "Grid of 3,125: lowest",
+   "printed": 15.73,
+   "computed": 15.72815,
+   "ok": true
+  },
+  {
+   "where": "§9.13.5",
+   "item": "Grid of 3,125: highest",
+   "printed": 92.1,
+   "computed": 92.10087,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Continuity: naturalism",
+   "printed": 47.97,
+   "computed": 47.96793,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Continuity: theism",
+   "printed": 14.24,
+   "computed": 14.2387,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Continuity: nicene",
+   "printed": 0.94,
+   "computed": 0.93726,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Continuity: any_deity",
+   "printed": 37.06,
+   "computed": 37.05782,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Life intended: naturalism",
+   "printed": 36.45,
+   "computed": 36.44549,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Life intended: theism",
+   "printed": 30.91,
+   "computed": 30.90972,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Life intended: nicene",
+   "printed": 2.03,
+   "computed": 2.03463,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Life intended: any_deity",
+   "printed": 52.18,
+   "computed": 52.17724,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Shared aim: naturalism",
+   "printed": 35.56,
+   "computed": 35.55683,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Shared aim: theism",
+   "printed": 24.12,
+   "computed": 24.12483,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Shared aim: nicene",
+   "printed": 1.59,
+   "computed": 1.58802,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Shared aim: any_deity",
+   "printed": 53.34,
+   "computed": 53.34332,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Mixed aims: naturalism",
+   "printed": 37.99,
+   "computed": 37.99422,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Mixed aims: theism",
+   "printed": 25.78,
+   "computed": 25.77856,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Mixed aims: nicene",
+   "printed": 1.7,
+   "computed": 1.69687,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Mixed aims: any_deity",
+   "printed": 50.15,
+   "computed": 50.14505,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Strong aim: naturalism",
+   "printed": 24.39,
+   "computed": 24.38569,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Strong aim: theism",
+   "printed": 41.36,
+   "computed": 41.3634,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Strong aim: nicene",
+   "printed": 2.72,
+   "computed": 2.72274,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Strong aim: any_deity",
+   "printed": 68.0,
+   "computed": 68.00178,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Omit mechanisms: naturalism",
+   "printed": 40.06,
+   "computed": 40.05645,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Omit mechanisms: theism",
+   "printed": 20.71,
+   "computed": 20.71475,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Omit mechanisms: nicene",
+   "printed": 1.36,
+   "computed": 1.36355,
+   "ok": true
+  },
+  {
+   "where": "Table 60",
+   "item": "Omit mechanisms: any_deity",
+   "printed": 45.11,
+   "computed": 45.11202,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "All named deity-bearing views: S",
+   "printed": 0.38578,
+   "computed": 0.38578323,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "All named deity-bearing views: multiplier",
+   "printed": 1.3588,
+   "computed": 1.3588376,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "All named purposive views: S",
+   "printed": 0.35594,
+   "computed": 0.35593677,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "All named purposive views: multiplier",
+   "printed": 1.3889,
+   "computed": 1.3889273,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "Perfect theism alone: S",
+   "printed": 0.18617,
+   "computed": 0.18616579,
+   "ok": true
+  },
+  {
+   "where": "Table 61",
+   "item": "Perfect theism alone: multiplier",
+   "printed": 1.7436,
+   "computed": 1.7436035,
+   "ok": true
+  },
+  {
+   "where": "§9.14.4",
+   "item": "Fraction with a fourfold prediction (a little under 13%)",
+   "printed": 13,
+   "computed": 12.964,
+   "ok": true
+  },
+  {
+   "where": "§9.14.4",
+   "item": "Fraction with a twofold prediction (about 39%)",
+   "printed": 39,
+   "computed": 38.893,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "0 positives, 1% false positives",
+   "printed": 0.0363,
+   "computed": 0.0362537,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "0 positives, 5% false positives",
+   "printed": 0.0377,
+   "computed": 0.0376854,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "1 positives, 1% false positives",
+   "printed": 0.402,
+   "computed": 0.401644,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "1 positives, 5% false positives",
+   "printed": 0.154,
+   "computed": 0.154428,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "2 positives, 1% false positives",
+   "printed": 4.45,
+   "computed": 4.44969,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "2 positives, 5% false positives",
+   "printed": 0.633,
+   "computed": 0.632819,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "3 positives, 1% false positives",
+   "printed": 49.3,
+   "computed": 49.29674,
+   "ok": true
+  },
+  {
+   "where": "Table 62",
+   "item": "3 positives, 5% false positives",
+   "printed": 2.59,
+   "computed": 2.59318,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Inherited: naturalism",
+   "printed": 43.9,
+   "computed": 43.90143,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Inherited: theism",
+   "printed": 18.62,
+   "computed": 18.61658,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Inherited: nicene",
+   "printed": 1.23,
+   "computed": 1.22544,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Inherited: purpose",
+   "printed": 35.59,
+   "computed": 35.59368,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Inherited: any_deity",
+   "printed": 42.39,
+   "computed": 42.39376,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Central split: naturalism",
+   "printed": 42.47,
+   "computed": 42.46994,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Central split: theism",
+   "printed": 19.89,
+   "computed": 19.88822,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Central split: nicene",
+   "printed": 1.31,
+   "computed": 1.30914,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Central split: purpose",
+   "printed": 37.4,
+   "computed": 37.40031,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Central split: any_deity",
+   "printed": 44.27,
+   "computed": 44.27213,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Reuse expected: naturalism",
+   "printed": 36.47,
+   "computed": 36.47376,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Reuse expected: theism",
+   "printed": 23.91,
+   "computed": 23.91238,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Reuse expected: nicene",
+   "printed": 1.57,
+   "computed": 1.57403,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Reuse expected: purpose",
+   "printed": 44.97,
+   "computed": 44.96786,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Reuse expected: any_deity",
+   "printed": 52.14,
+   "computed": 52.14014,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Constraints unexpected: naturalism",
+   "printed": 53.45,
+   "computed": 53.45467,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Constraints unexpected: theism",
+   "printed": 12.52,
+   "computed": 12.51613,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Constraints unexpected: nicene",
+   "printed": 0.82,
+   "computed": 0.82387,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Constraints unexpected: purpose",
+   "printed": 23.54,
+   "computed": 23.5369,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Constraints unexpected: any_deity",
+   "printed": 29.86,
+   "computed": 29.85827,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Both changes: naturalism",
+   "printed": 48.44,
+   "computed": 48.44283,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Both changes: theism",
+   "printed": 15.88,
+   "computed": 15.87968,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Both changes: nicene",
+   "printed": 1.05,
+   "computed": 1.04528,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Both changes: purpose",
+   "printed": 29.86,
+   "computed": 29.86215,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Both changes: any_deity",
+   "printed": 36.43,
+   "computed": 36.43467,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Strong joint fit: naturalism",
+   "printed": 32.46,
+   "computed": 32.46331,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Strong joint fit: theism",
+   "printed": 26.6,
+   "computed": 26.60389,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Strong joint fit: nicene",
+   "printed": 1.75,
+   "computed": 1.7512,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Strong joint fit: purpose",
+   "printed": 50.03,
+   "computed": 50.0293,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Strong joint fit: any_deity",
+   "printed": 57.4,
+   "computed": 57.40255,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Weak joint fit: naturalism",
+   "printed": 59.62,
+   "computed": 59.62323,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Weak joint fit: theism",
+   "printed": 8.38,
+   "computed": 8.37628,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Weak joint fit: nicene",
+   "printed": 0.55,
+   "computed": 0.55137,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Weak joint fit: purpose",
+   "printed": 15.75,
+   "computed": 15.7518,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Weak joint fit: any_deity",
+   "printed": 21.76,
+   "computed": 21.76407,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Replace fully: naturalism",
+   "printed": 41.01,
+   "computed": 41.01078,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Replace fully: theism",
+   "printed": 21.21,
+   "computed": 21.20827,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Replace fully: nicene",
+   "printed": 1.4,
+   "computed": 1.39603,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Replace fully: purpose",
+   "printed": 39.24,
+   "computed": 39.24186,
+   "ok": true
+  },
+  {
+   "where": "Table 65",
+   "item": "Replace fully: any_deity",
+   "printed": 46.19,
+   "computed": 46.1868,
+   "ok": true
+  },
+  {
+   "where": "§9.20.1",
+   "item": "Threshold after the central split",
+   "printed": 1.279,
+   "computed": 1.278734,
+   "ok": true
+  },
+  {
+   "where": "§9.20.1",
+   "item": "Joint probability ab needed",
+   "printed": 0.5115,
+   "computed": 0.5114934,
+   "ok": true
+  },
+  {
+   "where": "§9.20.1",
+   "item": "b needed when a = 0.7",
+   "printed": 0.731,
+   "computed": 0.730705,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 1.5: naturalism",
+   "printed": 0.457,
+   "computed": 0.457203,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 1.5: theism",
+   "printed": 0.192,
+   "computed": 0.191764,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 1.5: purpose",
+   "printed": 0.346,
+   "computed": 0.345657,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 4.0: naturalism",
+   "printed": 0.593,
+   "computed": 0.593118,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 4.0: theism",
+   "printed": 0.063,
+   "computed": 0.062663,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 1.4, B = 4.0: purpose",
+   "printed": 0.205,
+   "computed": 0.205083,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 1.5: naturalism",
+   "printed": 0.341,
+   "computed": 0.34052,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 1.5: theism",
+   "printed": 0.286,
+   "computed": 0.286473,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 1.5: purpose",
+   "printed": 0.458,
+   "computed": 0.458025,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 4.0: naturalism",
+   "printed": 0.5,
+   "computed": 0.499699,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 4.0: theism",
+   "printed": 0.106,
+   "computed": 0.105892,
+   "ok": true
+  },
+  {
+   "where": "Figure 2",
+   "item": "A = 3.0, B = 4.0: purpose",
+   "printed": 0.283,
+   "computed": 0.283239,
+   "ok": true
+  },
+  {
+   "where": "§9.8.3",
+   "item": "A = 3, B = 1.5: purpose leads naturalism",
+   "printed": "purpose leads",
+   "computed": "purpose 45.80%, naturalism 34.05%",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Log-uniform share below the observed vacuum scale (eq. 8)",
+   "printed": 0.2,
+   "computed": 0.2,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Width of the alpha window (eq. 10)",
+   "printed": 0.017927,
+   "computed": 0.017927,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "At least one success with n = 10^120, p = 10^-120 (eq. 17)",
+   "printed": "6.32 × 10^-1",
+   "computed": "6.3212 × 10^-1",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Rocky-zone candidate, low (eq. 18)",
+   "printed": "3.09 × 10^-1",
+   "computed": "3.0927 × 10^-1",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Rocky-zone candidate, high (eq. 19)",
+   "printed": "4.51 × 10^-1",
+   "computed": "4.5119 × 10^-1",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Habitable Earth with f = 10^-6 (eq. 20)",
+   "printed": "3.7 × 10^-7",
+   "computed": "3.7000 × 10^-7",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Habitable Earth with f = 10^-1 (eq. 21)",
+   "printed": "5.82 × 10^-2",
+   "computed": "5.8235 × 10^-2",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Life in a billion years, fast rate (eq. 24)",
+   "printed": "9.99955 × 10^-1",
+   "computed": "9.9995460 × 10^-1",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Sentience with q = 0.5 (eq. 27)",
+   "printed": "5.0 × 10^-1",
+   "computed": "4.9998 × 10^-1",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Specified sperm (eq. 29)",
+   "printed": "3.92 × 10^-9",
+   "computed": "3.9216 × 10^-9",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Specified ovulation (eq. 30)",
+   "printed": "2.5 × 10^-3",
+   "computed": "2.5000 × 10^-3",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Exact gamete pair (eq. 31; Table 04)",
+   "printed": "9.8 × 10^-12",
+   "computed": "9.8039 × 10^-12",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Meeting probability, 1,000 contacts (eq. 33)",
+   "printed": "2.78 × 10^-4",
+   "computed": "2.7809 × 10^-4",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Meeting probability, 100 contacts",
+   "printed": "2.78 × 10^-5",
+   "computed": "2.7809 × 10^-5",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Meeting probability, 10,000 contacts",
+   "printed": "2.78 × 10^-3",
+   "computed": "2.7809 × 10^-3",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Meeting and pair (eq. 34)",
+   "printed": "2.72633 × 10^-15",
+   "computed": "2.7263279 × 10^-15",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Meeting and pair (Table 04)",
+   "printed": "2.73 × 10^-15",
+   "computed": "2.7263 × 10^-15",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Conceptions in a ten-generation tree (eq. 36)",
+   "printed": 1023,
+   "computed": 1023,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "log10 P(tree) (eq. 37)",
+   "printed": -14899.404,
+   "computed": -14899.403612,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "P(tree) (eq. 38)",
+   "printed": "3.95 × 10^-14900",
+   "computed": "3.9481 × 10^-14900",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Gametes alone, pairings fixed",
+   "printed": "1.59 × 10^-11262",
+   "computed": "1.5923 × 10^-11262",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Links in a 250,000-year line",
+   "printed": 9294,
+   "computed": 9294,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "log10 P(one line) (eq. 39)",
+   "printed": -102313.93,
+   "computed": -102313.929996,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "P(one line) (eq. 40)",
+   "printed": "1.17 × 10^-102314",
+   "computed": "1.1749 × 10^-102314",
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Years in ten generations",
+   "printed": 269,
+   "computed": 269.0,
+   "ok": true
+  },
+  {
+   "where": "§4.14",
+   "item": "Ancestral slots at forty generations, trillions",
+   "printed": 1.1,
+   "computed": 1.09951,
+   "ok": true
+  },
+  {
+   "where": "§4.15",
+   "item": "Pass probability, uniform q (eq. 44)",
+   "printed": 2.65625,
+   "computed": 2.65625,
+   "ok": true
+  },
+  {
+   "where": "§4.15",
+   "item": "Pass probability, log-uniform q (eq. 45)",
+   "printed": 1.89354,
+   "computed": 1.89353724,
+   "ok": true
+  },
+  {
+   "where": "Table 51",
+   "item": "Divine vindication C0-C4",
+   "printed": 0.034087,
+   "computed": 0.034086818,
+   "ok": true
+  },
+  {
+   "where": "Table 51",
+   "item": "Prophetic Christianity C1-C4",
+   "printed": 0.01648,
+   "computed": 0.016479991,
+   "ok": true
+  },
+  {
+   "where": "Table 51",
+   "item": "Nicene Christianity C2-C4",
+   "printed": 0.012254,
+   "computed": 0.012254352,
+   "ok": true
+  },
+  {
+   "where": "Table 51",
+   "item": "Nicene with inspiration C3-C4",
+   "printed": 0.005916,
+   "computed": 0.005915894,
+   "ok": true
+  },
+  {
+   "where": "Table 51",
+   "item": "Nicene with inerrancy C4",
+   "printed": 0.000845,
+   "computed": 0.000845128,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Gap between Nicene Christianity and Islam, points",
+   "printed": 0.037,
+   "computed": 0.036974,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Buddhism",
+   "printed": 2.03,
+   "computed": 2.02956,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Judaism together",
+   "printed": 1.76,
+   "computed": 1.76068,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Nicene plus non-Nicene prophetic",
+   "printed": 1.65,
+   "computed": 1.648,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Equal Buddhist-Jain split: Buddhism",
+   "printed": 1.52,
+   "computed": 1.52267,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Equal Buddhist-Jain split: Jainism",
+   "printed": 1.43,
+   "computed": 1.4331,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Relative change that reverses Nicene and Islam, percent",
+   "printed": 3,
+   "computed": 3.111,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Shared Nicene history multiplier R at the crossing (eq. 69)",
+   "printed": 35.83,
+   "computed": 35.82518,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Mean Nicene historical ratio at the crossing",
+   "printed": 41.56,
+   "computed": 41.55721,
+   "ok": true
+  },
+  {
+   "where": "§9.12",
+   "item": "Early-testimony factor at the crossing",
+   "printed": 71.65,
+   "computed": 71.65036,
+   "ok": true
+  },
+  {
+   "where": "§9.17",
+   "item": "Square root of the theistic mechanisms score",
+   "printed": 0.906,
+   "computed": 0.905539,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "90.0% per position, 45 positions",
+   "printed": 0.873,
+   "computed": 0.872796,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "90.0% per position, 100 positions",
+   "printed": 0.00266,
+   "computed": 0.00265614,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.0% per position, 45 positions",
+   "printed": 63.619,
+   "computed": 63.618549,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.0% per position, 100 positions",
+   "printed": 36.603,
+   "computed": 36.603234,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.0% per position, 1000 positions",
+   "printed": 0.00432,
+   "computed": 0.00431712,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.9% per position, 45 positions",
+   "printed": 95.598,
+   "computed": 95.597596,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.9% per position, 100 positions",
+   "printed": 90.479,
+   "computed": 90.479215,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "99.9% per position, 1000 positions",
+   "printed": 36.77,
+   "computed": 36.769542,
+   "ok": true
+  },
+  {
+   "where": "Table 11",
+   "item": "90.0% per position, 1,000 positions: below 0.000001",
+   "printed": 1.0,
+   "computed": 1.0,
+   "ok": true
+  },
+  {
+   "where": "§4.17.6",
+   "item": "Exact descendants from three attempts",
+   "printed": 1.1,
+   "computed": 1.0981,
+   "ok": true
+  },
+  {
+   "where": "§4.17.6",
+   "item": "With half lost",
+   "printed": 0.55,
+   "computed": 0.54905,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Naturalism",
+   "printed": 0.43901,
+   "computed": 0.43901434,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Naturalism",
+   "printed": -1.0,
+   "computed": -0.999,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Perfect theism",
+   "printed": 0.18617,
+   "computed": 0.18616579,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Perfect theism",
+   "printed": 1.52,
+   "computed": 1.517,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Nicene Christianity",
+   "printed": 0.01225,
+   "computed": 0.01225435,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Nicene Christianity",
+   "printed": -0.07,
+   "computed": -0.075,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Islam",
+   "printed": 0.01188,
+   "computed": 0.01188461,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Islam",
+   "printed": 0.19,
+   "computed": 0.188,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Deism",
+   "printed": 0.08439,
+   "computed": 0.08438908,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Deism",
+   "printed": -1.36,
+   "computed": -1.361,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Purpose",
+   "printed": 0.35594,
+   "computed": 0.35593677,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Purpose",
+   "printed": -0.01,
+   "computed": -0.006,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Sixth revision: Unknown",
+   "printed": 0.09,
+   "computed": 0.09,
+   "ok": true
+  },
+  {
+   "where": "Table 52",
+   "item": "Change in points: Unknown",
+   "printed": -0.4,
+   "computed": -0.4,
+   "ok": true
+  }
+ ]
+}

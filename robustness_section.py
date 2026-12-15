@@ -375,6 +375,95 @@ def section_d(H):
     return els
 
 
+E_GROUPS = [
+    ("§§4.14–4.15", "Existence arithmetic: equations, tail probabilities, waiting times", ["§4.14", "§4.15"]),
+    ("§4.17.6", "Table 11 and the copying example", ["Table 11", "§4.17.6"]),
+    ("§9.8", "Table 45 sensitivity rows, Figure 2 and the general theistic case", ["Table 45", "Figure 2", "§9.8.3"]),
+    ("§9.12", "Tables 48, 49 and 51, Table 52 (sixth revision) and the crossings", ["Table 48", "Table 49", "Table 51", "Table 52", "§9.12"]),
+    ("§9.13", "Tables 53–58, Figure 4 and the 3,125-row deity grid", ["Table 53", "Table 54", "Table 55", "Table 56", "Table 57",
+                                                                    "Table 58", "Figure 4", "§9.13.2", "§9.13.3", "§9.13.4",
+                                                                    "§9.13.5", "§9.13.6"]),
+    ("§9.14", "Tables 60–62 and the biology grid fractions", ["Table 60", "Table 61", "Table 62", "§9.14.4"]),
+    ("§9.17", "The mechanisms square root", ["§9.17"]),
+    ("§9.20", "Table 65 and the thresholds of §9.20.1", ["Table 65", "§9.20.1"]),
+]
+
+E_RULES = [
+    ("Christian history ×0.8 and ×1.5 (Table 45)", "Multiply the history ratio of the three Nicene rows only."),
+    ("Early testimony 5 or 10 (Table 45)", "Replaces the factor 2 in the history ratio of all five Jesus-line rows, including "
+     "vindication only and non-Nicene prophetic Christianity."),
+    ("Eschatology (Table 45)", "Applies to prophetic Christianity: the non-Nicene prophetic row and the three Nicene rows."),
+    ("Survival and access (Table 45)", "Apply to prophetic Christianity and to Islam."),
+    ("Divine predictions to power 0.30 (Table 45)", "Raises the order, mind, suffering, hiddenness and history ratios of perfect "
+     "theism, deism and the limited cosmic mind to the power 0.3."),
+    ("Doubling a prior (Table 45)", "The other named rows are scaled down so that the named rows still total 0.91."),
+    ("General theistic case (§9.8.3)", "Every row’s order and mind ratios are raised to one common power, chosen so that perfect "
+     "theism’s combined order and mind factor reaches the stated value."),
+]
+
+# Paragraphs inherited from the source text that §9.24.5 makes out of date.
+E_TEXT_EDITS = [
+    ("Use full inputs for close comparisons.",
+     "Use full inputs for close comparisons. The fifth-revision figures are carried over from that revision and cannot be "
+     "recomputed, because its inputs were not kept (§9.24.5)."),
+]
+
+
+def section_e(H):
+    import contextlib
+    import io
+    import rev9_reproduce as r9
+    with contextlib.redirect_stdout(io.StringIO()):
+        out = r9.main()
+    checks = out["checks"]
+    rows, total, ok = [], 0, 0
+    used = set()
+    for where, what, keys in E_GROUPS:
+        cs = [c for c in checks if c["where"] in keys]
+        used.update(keys)
+        n, k = len(cs), sum(c["ok"] for c in cs)
+        total, ok = total + n, ok + k
+        rows.append([where, what, str(n), str(k)])
+    missing = {c["where"] for c in checks} - used
+    if missing or total != out["checked"]:
+        raise ValueError(f"Stage E groups do not cover every check: {missing}")
+    if ok != total:
+        raise ValueError(f"Stage E: {total - ok} Revision IX figures did not reproduce")
+    rows.append(["Total", "", str(total), str(ok)])
+    els = [
+        H.make_heading3("9.24.5 Rebuilding the Revision IX figures"),
+        H.make_para(
+            "The four Revision IX scripts (model.py, deity.py, biology.py and joint.py) were never published, so earlier editions said "
+            "that most sensitivity rows, the deity and biology grids and the §4.14 existence checks could not be rerun. Revision XII "
+            "rebuilds them. The script rev9_reproduce.py starts from the Table 50 inputs and the rules stated in the text, recomputes "
+            "each printed figure, and compares it with the printed value at the precision printed."),
+        H.make_caption_title("TABLE  65n     /     Revision IX figures recomputed from published inputs"),
+        H.make_table(["Where", "What was rebuilt", "Figures checked", "Reproduced"], rows, [1300, 5003, 1500, 1500]),
+        H.make_how_to_read(
+            "A figure counts as reproduced when the recomputed value rounds to the printed one. Every check, with the printed and "
+            "recomputed value, is written to outputs/rev9_reproduction.json."),
+        H.make_para(
+            f"All {total} printed figures reproduce, so none had to be marked as unreproduced or removed. One set cannot be "
+            "recomputed by any script: the fifth-revision column of Table 52, with its unrounded Nicene figure of 1.3496%, because "
+            "the fifth-revision inputs were not kept. Table 52 now says so. Its sixth-revision column and its change column are "
+            "checked. The 243-row joint grid of §9.21.2 printed no figures beyond the cases in Table 65, which are reproduced.",
+            lead_bold="Result. "),
+        H.make_para(
+            "Several sensitivity rows change a particular set of branches that the earlier text did not name. Table 65o states "
+            "the rule under which each such row matches its printed figures."),
+        H.make_caption_title("TABLE  65o     /     Rules the printed sensitivity rows follow"),
+        H.make_table(["Row", "Rule that reproduces the printed figures"], [list(r) for r in E_RULES], [3300, 6003]),
+        H.make_how_to_read(
+            "Each rule was found by recomputing the row under the readings the text allows and keeping the one that matches every "
+            "printed column of that row."),
+        H.make_callout(
+            "Finding.",
+            "Every Revision IX figure that the text prints can now be rerun from published code, and each one matches. The only "
+            "figures without a rerun are the fifth-revision entries of Table 52, which record an earlier edition."),
+    ]
+    return els
+
+
 def build(H):
     els = [
         H.make_heading2("9.24 Robustness tests added in Revision XII", page_break=True),
@@ -382,11 +471,12 @@ def build(H):
             "Outside reviewers raised five internal objections to the model of this chapter: that the evidence columns may not be "
             "independent, that the way the worldviews are divided changes the answer, that the priors are unexplained judgment "
             "calls, that each likelihood ratio needs its own defense and range, and that some Revision IX figures cannot be rerun. "
-            "This section answers each with a test that anyone can repeat by running python robustness_model.py. Every test "
+            "This section answers each with a test that anyone can repeat by running python robustness_model.py and python rev9_reproduce.py. Every test "
             "starts from the unchanged Revision X reference inputs and varies one choice at a time."),
     ]
     els += section_a(H)
     els += section_b(H)
     els += section_c(H)
     els += section_d(H)
+    els += section_e(H)
     return els
