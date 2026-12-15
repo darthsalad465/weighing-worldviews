@@ -102,13 +102,88 @@ def stage_a():
     return out
 
 
+# ---------------------------------------------------------------- B. partitions
+RELIGIONS = {"Nicene Christianity": list(NICENE_NAMES), "Islam": ["Islam"], "Judaism": JUDAISM,
+             "Traditional Buddhism": ["Traditional Buddhism"], "Theistic Vedānta": ["Theistic Vedānta"],
+             "Jainism": ["Jainism"], "Sikhism": ["Sikhism"], "Bahá’í Faith": ["Bahá’í Faith"],
+             "Latter-day Saints": ["Latter-day Saints"]}
+
+
+def summarize_partition(res, known_mass=KNOWN_MASS):
+    post = res["_post"]
+    rel = {k: sum(post.get(n, 0.0) for n in v) for k, v in RELIGIONS.items()}
+    top = max(rel, key=rel.get)
+    return {
+        "naturalism": round(res["naturalism"] * 100, 2),
+        "purposive": round(res["purposive"] * 100, 2),
+        "perfect_theism": round(res["perfect_theism"] * 100, 2),
+        "any_deity_q3": round(res["any_deity_q3"] * 100, 2),
+        "largest_religion": top,
+        "largest_religion_pct": round(rel[top] * 100, 2),
+        "religion_order": [k for k, _ in sorted(rel.items(), key=lambda kv: -kv[1])[:4]],
+    }
+
+
+def collapse_theism(rows):
+    """Replace the 13 perfect-theism rows by one row with their total prior and prior-weighted mean product."""
+    pt = [r for r in rows if r["name"] in PERFECT_THEISM_NAMES]
+    prior = sum(r["prior"] for r in pt)
+    mean_prod = sum(r["prior"] * product(r) for r in pt) / prior
+    one = dict(name="Perfect theism (one row)", prior=prior, order=1, mind=1, pain=1, hidden=1, mech=1, hist=1, extra=mean_prod)
+    return [r for r in rows if r["name"] not in PERFECT_THEISM_NAMES] + [one]
+
+
+def rescale_known(rows, known_mass):
+    k = sum(r["prior"] for r in rows)
+    return [dict(r, prior=r["prior"] * known_mass / k) for r in rows]
+
+
+def equal_rows(rows, known_mass=KNOWN_MASS):
+    return [dict(r, prior=known_mass / len(rows)) for r in rows]
+
+
+def stage_b():
+    from mdl_model import compute_equal_family_fairness_test
+    ref = reference_rows()
+    out = {}
+    out["reference"] = summarize_partition(evaluate(ref))
+    one_rows = collapse_theism(ref)
+    w = {r["name"]: r["prior"] * product(r) for r in one_rows}
+    z = sum(w.values()) / KNOWN_MASS
+    p1 = {n: v / z for n, v in w.items()}
+    pt1 = p1["Perfect theism (one row)"]
+    out["theism_one_row"] = {"naturalism": round(sum(p1[n] for n in NATURALISM) * 100, 2),
+                             "purposive": round((pt1 + p1["Deism"] + p1["Limited cosmic mind"]) * 100, 2),
+                             "perfect_theism": round(pt1 * 100, 2)}
+    for m in (0.05, 0.15):
+        km = 1.0 - m
+        out[f"unknown_{int(m * 100)}"] = summarize_partition(evaluate(rescale_known(ref, km), km), km)
+    out["equal_per_row"] = summarize_partition(evaluate(equal_rows(ref)))
+    res = evaluate(ref)
+    out["idealism_counted_purposive"] = {"naturalism": round(res["naturalism"] * 100, 2),
+                                         "purposive": round((res["purposive"] + res["idealism"]) * 100, 2)}
+    out["russellian_outside_naturalism"] = {"naturalism": round((res["naturalism"] - res["russellian"]) * 100, 2),
+                                            "purposive": round(res["purposive"] * 100, 2)}
+    out["n_named_rows"] = len(ref)
+    fair = compute_equal_family_fairness_test()
+    for key in ("equal_9_families", "equal_5_macro", "equal_3_macro"):
+        f = fair[key]
+        out[key] = {"naturalism": round(f["naturalism_all"] * 100, 2),
+                    "purposive": round(f["purposive_ultimate"] * 100, 2),
+                    "perfect_theism": round(f["perfect_theism"] * 100, 2),
+                    "any_deity_q3": round(f["q3_excl_prop"] * 100, 2)}
+    return out
+
+
 def main():
     os.makedirs("outputs", exist_ok=True)
-    result = {"A_dependence": stage_a()}
+    result = {"A_dependence": stage_a(), "B_partition": stage_b()}
     with open(os.path.join("outputs", "robustness.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
-    for k, v in result["A_dependence"].items():
-        print(f"{k:16s}", v)
+    for stage, block in result.items():
+        print("==", stage)
+        for k, v in block.items():
+            print(f"{k:28s}", v)
 
 
 if __name__ == "__main__":

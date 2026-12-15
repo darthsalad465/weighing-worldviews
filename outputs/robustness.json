@@ -90,5 +90,95 @@
       "idealism": 6.89,
       "russellian": 10.05
     }
+  },
+  "B_partition": {
+    "reference": {
+      "naturalism": 43.13,
+      "purposive": 36.18,
+      "perfect_theism": 18.92,
+      "any_deity_q3": 43.09,
+      "largest_religion": "Traditional Buddhism",
+      "largest_religion_pct": 2.06,
+      "religion_order": [
+        "Traditional Buddhism",
+        "Judaism",
+        "Nicene Christianity",
+        "Islam"
+      ]
+    },
+    "theism_one_row": {
+      "naturalism": 43.13,
+      "purposive": 36.18,
+      "perfect_theism": 18.92
+    },
+    "unknown_5": {
+      "naturalism": 45.02,
+      "purposive": 37.77,
+      "perfect_theism": 19.75,
+      "any_deity_q3": 43.09,
+      "largest_religion": "Traditional Buddhism",
+      "largest_religion_pct": 2.15,
+      "religion_order": [
+        "Traditional Buddhism",
+        "Judaism",
+        "Nicene Christianity",
+        "Islam"
+      ]
+    },
+    "unknown_15": {
+      "naturalism": 40.28,
+      "purposive": 33.79,
+      "perfect_theism": 17.67,
+      "any_deity_q3": 43.09,
+      "largest_religion": "Traditional Buddhism",
+      "largest_religion_pct": 1.93,
+      "religion_order": [
+        "Traditional Buddhism",
+        "Judaism",
+        "Nicene Christianity",
+        "Islam"
+      ]
+    },
+    "equal_per_row": {
+      "naturalism": 16.51,
+      "purposive": 54.74,
+      "perfect_theism": 42.49,
+      "any_deity_q3": 71.09,
+      "largest_religion": "Nicene Christianity",
+      "largest_religion_pct": 9.53,
+      "religion_order": [
+        "Nicene Christianity",
+        "Judaism",
+        "Traditional Buddhism",
+        "Jainism"
+      ]
+    },
+    "idealism_counted_purposive": {
+      "naturalism": 43.13,
+      "purposive": 43.26
+    },
+    "russellian_outside_naturalism": {
+      "naturalism": 32.7,
+      "purposive": 36.18
+    },
+    "n_named_rows": 22,
+    "equal_9_families": {
+      "naturalism": 32.0,
+      "purposive": 30.26,
+      "perfect_theism": 6.51,
+      "any_deity_q3": 43.96
+    },
+    "equal_5_macro": {
+      "naturalism": 20.1,
+      "purposive": 33.81,
+      "perfect_theism": 11.97,
+      "any_deity_q3": 56.83
+    },
+    "equal_3_macro": {
+      "naturalism": 33.76,
+      "purposive": 25.62,
+      "perfect_theism": 13.4,
+      "any_deity_q3": 37.17
+    }
   }
 }

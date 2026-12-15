@@ -62,7 +62,7 @@ def section_a(H):
         H.make_how_to_read(
             "Each column applies the stated discount to the Revision X reference inputs and recomputes every branch. Shares are "
             "of the full probability, including the unknown 9%; Any deity uses the proportional convention of Table 65c. "
-            "Full output for all 23 branches is written by robustness_model.py to outputs/robustness.json."),
+            "Full output for all 22 named branches is written by robustness_model.py to outputs/robustness.json."),
         H.make_para(
             f"The overlaps run in both directions. Discounting Order and Mind helps naturalism, which rises from {pct(ref['naturalism'])} "
             f"to {pct(om['naturalism'])}. Discounting either suffering pair helps theism and lowers naturalism to about "
@@ -82,6 +82,93 @@ def section_a(H):
     return els
 
 
+def section_b(H):
+    b = rm.stage_b()
+    ref = b["reference"]
+    dash = "not separate"
+    ref_lr = f"Buddhism {pct(ref['largest_religion_pct'])}"
+    rows = [
+        ("Reference: 13 perfect-theism rows, unknown 9%", ref, ref["largest_religion"]),
+        ("Perfect theism as one row", dict(b["theism_one_row"], any_deity_q3=ref["any_deity_q3"]), dash),
+        ("Unknown residual 5%", b["unknown_5"], b["unknown_5"]["largest_religion"]),
+        ("Unknown residual 15%", b["unknown_15"], b["unknown_15"]["largest_religion"]),
+        ("Idealism counted as purposive", dict(b["idealism_counted_purposive"], perfect_theism=ref["perfect_theism"],
+                                               any_deity_q3=ref["any_deity_q3"]), ref_lr),
+        ("Russellian monism counted outside naturalism", dict(b["russellian_outside_naturalism"], perfect_theism=ref["perfect_theism"],
+                                                              any_deity_q3=ref["any_deity_q3"]), ref_lr),
+        (f"Equal prior for each of the {b['n_named_rows']} named rows", b["equal_per_row"], b["equal_per_row"]["largest_religion"]),
+        ("Equal 9 families (Table 65f)", b["equal_9_families"], "not computed"),
+        ("Equal 5 macro families (Table 65f)", b["equal_5_macro"], "not computed"),
+        ("Equal 3 macro families (Table 65f)", b["equal_3_macro"], "not computed"),
+    ]
+    nat = [r[1]["naturalism"] for r in rows]
+    pt = [r[1]["perfect_theism"] for r in rows]
+    q3 = [r[1]["any_deity_q3"] for r in rows]
+    lead = sum(1 for r in rows if r[1]["naturalism"] > r[1]["purposive"])
+    epr = b["equal_per_row"]
+    short = {"Traditional Buddhism": "Buddhism", "Nicene Christianity": "Nicene"}
+    els = [
+        H.make_heading3("9.24.2 Other ways of dividing the worldviews"),
+        H.make_para(
+            "A posterior depends on which hypotheses are listed and how the prior is shared among them. Perfect theism has 13 rows "
+            "while each other view has one, the unknown residual was set at 9% by judgment, and some views could sit in more than "
+            "one family. Table 65h recomputes the headline shares under each alternative that the text itself raises. The likelihood "
+            "ratios are unchanged throughout; only the list of rows or the sharing of the prior changes."),
+        H.make_para(
+            "Merging the 13 perfect-theism rows into one row, with their total prior and their prior-weighted average likelihood, "
+            "leaves every family total exactly as it was. This is a property of the arithmetic, not a coincidence of these numbers. "
+            "The 13-way split decides only how perfect theism’s share is divided among particular religions.",
+            lead_bold="Theism as one row. "),
+        H.make_para(
+            "The unknown residual predicts at the average of the named views, so changing its size rescales every named share by "
+            "the same factor and leaves the proportional Q1 to Q3 unchanged. At 5% naturalism rises to "
+            f"{pct(b['unknown_5']['naturalism'])}; at 15% it falls to {pct(b['unknown_15']['naturalism'])}. No ranking changes.",
+            lead_bold="The unknown residual. "),
+        H.make_para(
+            "Chapter 4 says idealism receives the arguments from consciousness and harmony about as fully as theism, and Table 85 "
+            "groups Russellian monism with the views on which mind is fundamental. Counting idealism as purposive, or Russellian "
+            "monism as outside naturalism, changes no posterior but changes which family is larger.",
+            lead_bold="Borderline views. "),
+        H.make_para(
+            "Giving each named row the same prior is the bluntest form of indifference. It rewards any tradition that the "
+            "partition divides into several rows: Christianity has five, and Nicene Christianity becomes the largest particular "
+            f"religion at {pct(epr['largest_religion_pct'])}. This carving shows the size of the carving effect rather than a "
+            "better prior.",
+            lead_bold="Equal prior per row. "),
+        H.make_caption_title("TABLE  65h     /     Headline shares under ten ways of dividing the worldviews"),
+        H.make_table(
+            ["Carving", "Naturalism", "Purposive family", "Perfect theism", "Any deity (Q3)", "Largest religion"],
+            [[label, pct(v["naturalism"]), pct(v["purposive"]), pct(v["perfect_theism"]), pct(v["any_deity_q3"]),
+              (f"{short.get(lr, lr)} {pct(v['largest_religion_pct'])}" if "largest_religion_pct" in v else lr)]
+             for label, v, lr in rows],
+            [2900, 1250, 1300, 1250, 1250, 1353],
+        ),
+        H.make_how_to_read(
+            "Shares are of the full probability, including the unknown residual; Any deity uses the proportional convention of "
+            "Table 65c. The last three rows repeat Table 65f, which was computed by mdl_model.py and does not report particular "
+            "religions. The other rows are computed by robustness_model.py."),
+        H.make_para(
+            "Three conclusions hold under every carving tested. Neither naturalism nor perfect theism reaches a majority: "
+            f"naturalism ranges from {pct(min(nat))} to {pct(max(nat))} and perfect theism from {pct(min(pt))} to {pct(max(pt))}. "
+            f"Every particular religion stays below 10%. The probability that some deity exists stays between {pct(min(q3))} and "
+            f"{pct(max(q3))}, so no carving settles that question either way.",
+            lead_bold="What survives. "),
+        H.make_para(
+            f"Naturalism’s lead over the purposive family holds in {lead} of the 10 carvings. It disappears when each row or each "
+            "of five macro families gets an equal prior, when Russellian monism is counted outside naturalism, and it becomes a "
+            "tie when idealism is counted as purposive. Naturalism’s lead over perfect theism fails only under an equal prior per "
+            "row. The order of particular religions changes under that carving too.",
+            lead_bold="What does not survive. "),
+        H.make_callout(
+            "Finding.",
+            "The way the worldviews are divided moves the family totals far more than dependence between the columns does. The book’s "
+            "claim that naturalism leads the purposive family holds in the reference partition and in several others, but it "
+            "fails under some reasonable partitions. The claims that no complete worldview has a majority and that "
+            "every particular religion is small hold under all ten."),
+    ]
+    return els
+
+
 def build(H):
     els = [
         H.make_heading2("9.24 Robustness tests added in Revision XII", page_break=True),
@@ -93,4 +180,5 @@ def build(H):
             "starts from the unchanged Revision X reference inputs and varies one choice at a time."),
     ]
     els += section_a(H)
+    els += section_b(H)
     return els
