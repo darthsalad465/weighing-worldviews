@@ -1102,6 +1102,17 @@ def apply_rev12_fixes(body):
         body.remove(hits[0])
 
 
+def add_robustness_section(body):
+    import sys as _sys
+    _sys.path.insert(0, BASE_DIR)
+    import robustness_section
+    hits = [i for i, el in enumerate(body) if el.tag == w("p") and elem_text(el).strip() == "CHAPTER  10"]
+    if len(hits) != 1:
+        raise ValueError(f"CHAPTER  10 found {len(hits)} times")
+    for offset, el in enumerate(robustness_section.build(_sys.modules[__name__])):
+        body.insert(hits[0] + offset, el)
+
+
 def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
@@ -2036,6 +2047,7 @@ def build():
     add_uthman_burning(body)
     apply_context_moral_revisions(body)
     apply_rev12_fixes(body)
+    add_robustness_section(body)
 
     # --- AUTOMATIC CONTENTS (TOC FIELD BUILT FROM THE HEADINGS) ---
     make_contents_automatic(body)
