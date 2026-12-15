@@ -414,7 +414,7 @@ def build():
     # --- FRONT MATTER EDITS ---
     import copy
     idx_rev = find_idx("NINTH REVISION")
-    replace_para_text(body[idx_rev], "NINTH REVISION", "TENTH REVISION")
+    replace_para_text(body[idx_rev], "NINTH REVISION", "ELEVENTH REVISION")
 
     # Sync static TOC page numbers to exact 340-page Revision X PDF & add Appendix I
     toc_updates = {
@@ -469,7 +469,7 @@ def build():
         "9.13–9.23    Joint evidence, simulation, three questions and MDL bit-scale",
     )
     idx_rp3 = find_idx("H.4–H.8")
-    replace_para_text(body[idx_rp3], "H.4–H.8", "H.4–H.9 & Appendix I (Worldview Probability Engine)")
+    replace_para_text(body[idx_rp3], "H.4–H.8", "H.4–H.10 & Appendix I (Worldview Probability Engine)")
 
     idx_auth0 = find_idx("This dissertation was prepared by Jack Broda with substantial help")
     replace_para_text(
@@ -487,8 +487,15 @@ def build():
     body.insert(
         idx_auth + 1,
         make_para(
-            "Jack Broda directed the Tenth Revision (and its Round 3 peer-review corrections in Appendix H.10) in December 2026 with Google Antigravity (Gemini 4 Neon), which had earlier conducted the outside hostile Bayesian peer reviews recorded in Appendix H. This edition adds the comprehensive simulation hypothesis investigation (§4.27), four new cosmic-to-personal existence-scale diagrams (§§4.14–4.15, Figures 1b–1e), global metaphysical mapping for panentheism, pantheism, classical Chinese and African traditions (§7.9), the revised Bayesian synthesis separating Q1, Q2 and Q3 (§9.22, Figures 5–6), the Shannon log-odds bit-ledger and 2D trade-off frontier (§9.23, Figure 7), the Structural Fairness Audit (§10.15), Pascal’s Wager and the Many-Gods Objection (§10.16), and Appendix I with 100,000-run independent and correlated Monte Carlo analyses (Figure 8) and the interactive 8-tab Worldview Probability Engine (engine/index.html and Weighing_Worldviews_X_Interactive.html).",
-            lead_bold="Tenth revision (with peer-review audit fixes). ",
+            "Jack Broda directed the Tenth Revision in December 2026 with Google Antigravity (Gemini 4 Neon), which had earlier conducted the outside hostile Bayesian peer reviews recorded in Appendix H. Revision X added the comprehensive simulation hypothesis investigation (§4.27), four new cosmic-to-personal existence-scale diagrams (§§4.14–4.15, Figures 1b–1e), global metaphysical mapping for panentheism, pantheism, classical Chinese and African traditions (§7.9), the revised Bayesian synthesis separating Q1, Q2 and Q3 (§9.22, Figures 5–6), the Shannon log-odds bit-ledger (§9.23, Figure 7), the Structural Fairness Audit (§10.15), Pascal’s Wager and the Many-Gods Objection (§10.16), and Appendix I with the interactive 8-tab Worldview Probability Engine.",
+            lead_bold="Tenth revision. ",
+        ),
+    )
+    body.insert(
+        idx_auth + 2,
+        make_para(
+            "Following a Round 3 three-reviewer hostile peer-review audit of Revision X, the Eleventh Revision (December 2026) applied all nine objective mathematical, physical, structural and bibliographic corrections, added the Equal-5-Macro-Families fairness test (§10.15) and correlated 100,000-run Monte Carlo uncertainty analysis (Appendix I), synchronized Chapter 11 and the Table of Contents, and recorded the full Round 3 panel critique, independent recalculation and point-by-point response in Appendix H.10.",
+            lead_bold="Eleventh revision. ",
         ),
     )
 
@@ -1028,13 +1035,20 @@ def build():
             sp.set(w("lineRule"), "auto")
             p.append(make_run(val, font="Calibri", sz="18", color="202C38", bold=False))
 
-    # --- APPENDIX E: ADD REVISION X SUMMARY ---
+    # --- APPENDIX E: ADD REVISION X & XI SUMMARIES ---
     idx_app_f = find_idx("APPENDIX F")
     body.insert(
         idx_app_f,
         make_para(
-            "The tenth revision adds a comprehensive analysis of the simulation hypothesis (§4.27), three multi-panel diagrams illustrating the cosmic-to-personal scale of human existence (§§4.14–4.15, Figures 1b–1d), a revised Bayesian extension splitting physicalist naturalism into unsimulated physicalism and naturalistic simulation (§9.22, Tables 65b–65d, Figures 5–6), an explicit separation of three ultimate probability questions (Q1, Q2 and Q3), an information-theoretic Minimum Description Length bit-ledger and 2D Epistemic Pareto Frontier (§9.23, Table 65e, Figure 7), and a quantitative Structural Fairness Audit (§10.14, Table 65f). Appendix A adds propositions 63–68, Appendix H.9 documents the Revision X replication scripts, and the Bibliography adds twenty verified scholarly references.",
+            "The tenth revision adds a comprehensive analysis of the simulation hypothesis (§4.27), four multi-panel diagrams illustrating the cosmic-to-personal scale of human existence (§§4.14–4.15, Figures 1b–1e), global metaphysical mapping (§7.9), a revised Bayesian extension splitting physicalist naturalism into unsimulated physicalism and naturalistic simulation (§9.22, Tables 65b–65d, Figures 5–6), an explicit separation of three ultimate probability questions (Q1, Q2 and Q3), a Shannon log-odds bit-ledger and 2D trade-off frontier (§9.23, Table 65e, Figure 7), a Structural Fairness Audit (§10.15, Table 65f), Pascal’s Wager (§10.16), and Appendix I (Worldview Probability Engine). Appendix A adds propositions 63–71, Appendix H.9 documents the replication scripts, and the Bibliography adds thirty-three verified scholarly references.",
             lead_bold="Tenth revision. ",
+        ),
+    )
+    body.insert(
+        idx_app_f + 1,
+        make_para(
+            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 three-reviewer hostile peer-review panel (recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting Figure 1e’s 10,000-dot grid and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 79’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents.",
+            lead_bold="Eleventh revision. ",
         ),
     )
 
@@ -1048,9 +1062,45 @@ def build():
         make_para(
             "Running python rev10_figures.py, python fig7_pareto_mdl.py and python engine_analysis.py generates all seven 300-DPI figures added in Revision X: fig1b_existence_cascade.png (Figure 1b), fig1c_pedigree_collapse.png (Figure 1c), fig1d_many_sites_and_targets.png (Figure 1d), fig5_three_questions.png (Figure 5), fig6_simulation_sensitivity.png (Figure 6), fig7_pareto_mdl.png (Figure 7) and fig8_monte_carlo_and_ladder.png (Figure 8). All twenty-one bibliographic entries added in Revision X were verified against primary publication records."
         ),
-        make_heading2("H.10 Round 3 hostile peer review and audit corrections"),
+        make_heading2("H.10 Round 3 hostile peer review: full panel critique, recalculation and Revision XI response"),
         make_para(
-            "A third hostile peer-review panel (philosopher of religion/Bayesian epistemologist, physicist/biologist, and comparative historian) audited the compiled Revision X PDF and replication code. Nine objective errors and framing weaknesses were accepted and corrected immediately: (1) duplicate section numbers (§7.8 and §10.14) were renumbered to §7.9, §10.15 and §10.16; (2) nine unrendered Markdown asterisks and double-numbered labels in §9.22.2 were removed; (3) Figure 1e Panel A2 was corrected from 50×50 to a true 100×100 (10,000-dot) grid and Panel A3’s vacuum-energy poster width was corrected from 10³⁵× to ~10³⁰× the observable universe; (4) §4.27.8–4.27.10 were corrected on Kipping (2020b)’s nulliparous-stack mechanism, the solar-mass Margolus–Levitin Dyson ceiling (~10⁸¹ ops/sec vs. Bostrom’s planetary ~10³³–10⁴²), reversible/quantum computing and CMB coarse-graining; (5) §9.23 was reframed transparently as a Shannon log-odds representation rather than independent Kolmogorov complexity, explicitly noting Perfect theism’s 0.05-bit frontier sensitivity; (6) Table 79 was corrected to remove contingent Russellian naturalism, Buddhism and Jainism from Level 1 and include Russellian naturalism in Mind-fundamental; (7) §10.15 added an Equal-5-Macro-Families fairness test eliminating the 3-slots-for-naturalism bias of Equal-9; (8) Appendix I added a realistic correlated wide-uncertainty 100,000-run Monte Carlo (ρ = 0.55) alongside the tight independent run; and (9) Chapter 11 (§11.1), the Bibliography (Mills et al. 2025) and the Table of Contents were synchronized."
+            "After Revision X was compiled, it was subjected to a three-reviewer hostile-but-fair peer-review panel (Reviewer 1: analytic philosopher of religion and Bayesian epistemologist; Reviewer 2: theoretical physicist and evolutionary biologist; Reviewer 3: historian of ancient Christianity, early Islam and comparative global religions) auditing both the compiled PDF and the Python replication code. Table 78b records every major critique and the Revision XI disposition; Table 78c preserves the panel’s independent recalculation alongside the baseline."
+        ),
+        make_caption_title("TABLE  78b     /     Point-by-point response to the Round 3 hostile peer-review panel"),
+        make_table(
+            ["Panel critique", "Disposition in Revision XI", "Where"],
+            [
+                ["Duplicate §§7.8 and 10.14; 9 raw Markdown asterisks; double-numbered Q1/Q2 labels; missing Figure 1e on p. 3", "Accepted in full. Renumbered to §§7.9, 10.15 and 10.16; stripped all raw asterisks; cleaned labels; automated audit now blocks regressions.", "p. 3, §§4.27, 7.9, 9.22, 10.15–16"],
+                ["Figure 1e Panel A2 plotted 50×50 (2,500) dots for 1 in 10,000; Panel A3 off by 10⁵ (10³⁵× vs ~10³⁰×)", "Accepted in full. Upgraded Panel A2 to a true 100×100 (10,000-dot) grid and corrected Panel A3 to ~10³⁰× the observable universe.", "§4.14.8, Fig. 1e"],
+                ["§4.27.8–4.27.10 misstated Kipping (2020b), solar-mass Margolus–Levitin (~10⁸¹ ops/sec vs planetary 10³³–10⁴²), reversible compute and CMB coarse-graining", "Accepted in full. Rewrote §§4.27.8–4.27.10 with exact Kipping nulliparous-stack framing, ~10⁸¹ vs 10³³–10⁴² distinction, unitary/reversible compute and CMB caveat.", "§§4.27.8–4.27.10"],
+                ["§9.23 presented −log₂(π) as independent Kolmogorov/MDL complexity and hid Perfect theism’s 0.05-bit frontier sensitivity", "Accepted in full. Reframed §9.23 honestly as a Shannon log-odds representation of Table 65b, noted Patch Debt is qualitative, and disclosed the 0.05-bit frontier margin.", "§9.23"],
+                ["Table 79 misclassified Russellian naturalism, Buddhism and Jainism inside Level 1 and omitted Russellian naturalism from Mind-fundamental", "Accepted in full. Removed contingent/non-ground views from non-brute ground, added Russellian naturalism to Proposition 1, and reframed Table 79 as overlapping propositions.", "App. I, Table 79"],
+                ["Equal-9-Families gave Naturalism 3 full slots (30.33%) vs 1 slot for Perfect theism; prose misstated 0.38 vs 0.42 prior direction", "Accepted in full. Added Equal-5-Macro-Families (1/5 each) as the clean symmetry test (Naturalism 20.10%, Purposive 33.81%) and corrected the prior-direction prose.", "§10.15, Table 65f"],
+                ["Tight independent Monte Carlo manufactured 0.000% tail probability above 95% or below 5%", "Accepted in full. Added realistic correlated wide-uncertainty 100,000-run Monte Carlo (ρ = 0.55, σ = 0.30–0.60) yielding ~2.7%–3.1% >95% tails alongside the tight baseline.", "App. I, Table 80, Fig. 8"],
+                ["Stale Revision IX numbers in Chapter 11 (§11.1), missing Mills et al. (2025) in Bibliography, and shifted TOC page numbers", "Accepted in full. Synchronized §11.1, added Mills et al. (2025) to the Bibliography (33 new verified entries), and resynced the Table of Contents.", "p. 2, §11.1, Bib."],
+                ["Panel preferred harsher Pain LR (0.25–0.35), 85/15 Q 4:157 weighting, Buddhism Mech = 0.75, and Russellian combination penalty", "Recorded as contested philosophical judgments. Baseline retained for continuity with Revisions VI–X; panel’s full independent recalculation preserved in Table 78c.", "App. H.10, Table 78c"],
+            ],
+            [3300, 4400, 1603],
+        ),
+        make_how_to_read(
+            "Nine objective mathematical, physical, structural and bibliographic issues were fixed immediately; contested philosophical likelihood judgments are preserved transparently alongside the baseline in Table 78c."
+        ),
+        make_caption_title("TABLE  78c     /     Revision XI baseline versus Round 3 hostile panel independent recalculation"),
+        make_table(
+            ["Metric / Proposition", "Revision XI Baseline", "Round 3 Panel Consensus", "Main drivers of divergence"],
+            [
+                ["Q1: Observable universe created", "42.96%", "38% – 46% (~42%)", "Higher simulation (~5–7%) offsets lower perfect theism"],
+                ["Q2: Ultimate intelligent foundation", "39.76%", "31% – 39% (~35%)", "Harsher evidential suffering (Pain 0.25–0.35)"],
+                ["Q3: At least one deity (excl. sim)", "43.09%", "33% – 41% (~37%)", "Lower perfect theism + Buddhism rebirth Mech penalty"],
+                ["Q3*: At least one deity (incl. sim)", "46.30%", "40% – 48% (~44%)", "Higher simulation share partially offsets lower theism"],
+                ["Naturalism (all three branches)", "43.13%", "47% – 54% (~50%)", "Stronger historical induction + harsher suffering cost"],
+                ["Perfect theism (all 13 branches)", "18.92%", "12% – 17% (~14.5%)", "Evidential suffering penalty (0.25–0.35 vs 0.50)"],
+                ["Specific religions (top four)", "Bud. 2.06% / Jud. 1.79% / Nic. 1.25% / Isl. 1.21%", "Nic. 1.1–1.5% / Jud. 1.1–1.4% / Bud. 0.9–1.2% / Isl. 0.5–0.7%", "Buddhism Mech = 0.75; Q 4:157 weighted 85/15 denial"],
+            ],
+            [2300, 1850, 2150, 3003],
+        ),
+        make_how_to_read(
+            "Preserving the panel’s independent recalculation illustrates that reasonable, disciplined evaluators working from the same public evidence still diverge by 5–10 percentage points on ultimate metaphysics and reverse the ranking among specific religions."
         ),
         make_heading2("Appendix I. The Worldview Probability Engine", page_break=True),
         make_para(

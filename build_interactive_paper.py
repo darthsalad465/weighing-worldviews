@@ -191,7 +191,7 @@ def build_interactive_html():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weighing Worldviews (Revision X) — Unified Interactive Edition</title>
+<title>Weighing Worldviews (Eleventh Revision) — Unified Interactive Edition</title>
 <style>
   :root {{
     --bg: #FCFDFE;
@@ -382,7 +382,7 @@ def build_interactive_html():
 <div class="topbar">
   <div class="topbar-left">
     <button class="tb-btn" onclick="toggleSidebar()">☰ Contents</button>
-    <span class="topbar-title">Weighing Worldviews — Revision X</span>
+    <span class="topbar-title">Weighing Worldviews — Revision XI</span>
   </div>
   <div class="topbar-right">
     <input type="text" id="search-box" placeholder="Search 135k words (Enter)..." onkeydown="if(event.key==='Enter') runSearch()">

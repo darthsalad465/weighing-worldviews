@@ -1,8 +1,8 @@
-# Weighing Worldviews (Revision X)
+# Weighing Worldviews (Eleventh Revision)
 
-**An Independent Comparative Monograph on Naturalism, Theism, Simulation, and the World’s Religions — with an Algorithmic MDL Bit-Scale, Structural Fairness Audit, and Interactive Worldview Probability Engine**
+**An Independent Comparative Monograph on Naturalism, Theism, Simulation, and the World’s Religions — with a Shannon Log-Odds Bit-Scale, Structural Fairness Audit, Round 3 Hostile Peer-Review Audit (Appendix H.10), and Interactive Worldview Probability Engine**
 
-By **Jack Broda** (Tenth Revision, December 2026)
+By **Jack Broda** (Eleventh Revision, December 2026)
 
 > **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Every calculation, source, sensitivity grid, and interactive model is published openly for public scrutiny, criticism, and independent replication.
 
