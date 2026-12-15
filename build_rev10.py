@@ -176,6 +176,35 @@ def make_callout(label, text):
     return p
 
 
+def make_warning_callout(label, text):
+    """Shaded soft-yellow amber-bordered Reader Note / Warning box."""
+    p = ET.Element(w("p"))
+    pPr = ET.SubElement(p, w("pPr"))
+    kn = ET.SubElement(pPr, w("keepNext"))
+    kn.set(w("val"), "0")
+    ET.SubElement(pPr, w("keepLines"))
+    ET.SubElement(pPr, w("widowControl"))
+    sp = ET.SubElement(pPr, w("spacing"))
+    sp.set(w("before"), "120")
+    sp.set(w("after"), "180")
+    sp.set(w("line"), "274")
+    sp.set(w("lineRule"), "auto")
+    shd = ET.SubElement(pPr, w("shd"))
+    shd.set(w("fill"), "FFF8E6")
+    pb = ET.SubElement(pPr, w("pBdr"))
+    left = ET.SubElement(pb, w("left"))
+    left.set(w("val"), "single")
+    left.set(w("sz"), "24")
+    left.set(w("space"), "6")
+    left.set(w("color"), "C98A2B")
+    ind = ET.SubElement(pPr, w("ind"))
+    ind.set(w("left"), "200")
+    ind.set(w("right"), "120")
+    p.append(make_run(label + " ", font="Constantia", sz="22", color="8A5A10", bold=True))
+    p.append(make_run(text, font="Constantia", sz="22", color="2A2215", bold=False))
+    return p
+
+
 def make_caption_title(text):
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
