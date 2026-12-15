@@ -70,7 +70,7 @@ def main():
             "9.22", "9.22.1", "9.22.2", "9.22.3",
             "9.23", "9.23.1", "9.23.2",
             "10.15", "10.16", "10.16.1", "10.16.2",
-            "11.12", "H.9", "H.10",
+            "11.12", "11.13", "H.9", "H.10",
         ]
         for h in required_headings:
             assert h in headings, f"Missing heading: {h}"
@@ -211,6 +211,25 @@ def main():
         two_dec = re.findall(r"\d+\.\d\d?\s?%", abstract + "\n" + ch11)
         assert not two_dec, f"Decimal percentages left in Abstract or Chapter 11: {two_dec}"
         print(f"[PASS] All {len(rounded_checks)} rounded headlines in the Abstract and Chapter 11 match the exact model outputs; no decimal percentages there.")
+
+        # 5b2. §11.13 (reasonable disagreement) rests on the model's own figures
+        import csv
+        i13 = next(i for i, p in enumerate(paras) if p.startswith("11.13 Reasonable disagreement"))
+        s1113 = " ".join(paras[i13:i13 + 4])
+        gap = (ref["naturalism_all"] - ref["purposive_ultimate"]) * 100
+        assert f"about {int(gap + 0.5)} points apart" in s1113, "§11.13 points gap does not match model"
+        with open(os.path.join(BASE_DIR, "outputs", "mdl_ledger.csv"), encoding="utf-8") as f:
+            ledger = {r["Family"]: r for r in csv.DictReader(f)}
+        revealed = ["Nicene Christianity", "Islam", "Judaism (together)", "Theistic Vedānta"]
+        deltas = [float(ledger[k]["Delta_bits"]) for k in revealed]
+        posts = [float(ledger[k]["Posterior"]) * 100 for k in revealed]
+        assert 4 <= min(deltas) and max(deltas) < 5, f"§11.13 '4 to 5 bits' not supported: {deltas}"
+        assert all(0.5 <= x < 2.5 for x in posts), f"§11.13 '1% to 2%' not supported: {posts}"
+        import math
+        bits = math.log2(ref["naturalism_all"] / ref["purposive_ultimate"])
+        assert 0.2 <= bits < 0.3, f"§11.13 'quarter of a bit' not supported: {bits:.3f}"
+        assert "about 4 to 5 bits" in s1113 and "about 1% to 2%" in s1113 and "quarter of a bit" in s1113
+        print("[PASS] §11.13 figures (7-point gap, 1%–2% revealed traditions, 4–5 bit gap) match the model outputs.")
 
         # 5c. The Contents page is a real table of contents field, not typed numbers
         body_list = list(body)

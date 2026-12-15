@@ -154,7 +154,7 @@ def build_interactive_html():
                 sec_counter += 1
                 hid = "app-i-engine" if txt.startswith("Appendix I.") else f"sec-{sec_counter}"
                 # Add major Revision X & Chapter headings to TOC
-                if any(txt.startswith(p) for p in ("4.14 ", "4.15 ", "4.27 ", "9.12 ", "9.13 ", "9.22 ", "9.23 ", "10.14 ", "11.1 ", "11.10 ", "11.12 ", "H.9 ", "Appendix I.")):
+                if any(txt.startswith(p) for p in ("4.14 ", "4.15 ", "4.27 ", "9.12 ", "9.13 ", "9.22 ", "9.23 ", "10.14 ", "11.1 ", "11.10 ", "11.12 ", "11.13 ", "H.9 ", "Appendix I.")):
                     toc_items.append((2, hid, txt))
                 html_blocks.append(f'<h2 id="{hid}" class="ch-h2">{html.escape(txt)}</h2>')
                 # Embed the live interactive engine right under Appendix I's opening!
