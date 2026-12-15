@@ -8,7 +8,8 @@ Additions in Revision X:
   2. Three new publication-grade existence-scale diagrams in §§4.14–4.15:
        - Figure 1b: The cosmic-to-personal rarity cascade (linear + double-exponential chasm)
        - Figure 1c: Ancestral explosion vs. pedigree collapse & contact-pool sensitivity
-       - Figure 1d: Many-sites saturation & retrospective specificity cancellation
+       - Figure 1d: What these chances look like at human scale (end of §4.14)
+       - Figure 1e: Many-sites saturation & retrospective specificity cancellation (§4.15.5)
   3. Comprehensive new §4.27: The Simulation Hypothesis: Created Reality Without Ultimate Theism
        - Covers Bostrom's trilemma, Descartes' skepticism, computational consciousness,
          quantum scaling & lazy rendering, observer demographics & ethical filter,
@@ -442,6 +443,105 @@ def replace_para_text(p, old, new):
     return False
 
 
+def replace_across_runs(p, old, new):
+    """Replace every occurrence of old in paragraph p, even when it spans runs.
+
+    The replacement text goes into the run where the match starts, so it keeps
+    that run's formatting; the rest of the matched text is removed from the
+    following runs. Returns the number of replacements made.
+    """
+    ts = [t for t in p.iter(w("t"))]
+    full = "".join(t.text or "" for t in ts)
+    starts = []
+    pos = full.find(old)
+    while pos != -1:
+        starts.append(pos)
+        pos = full.find(old, pos + len(old))
+    for start in reversed(starts):
+        end = start + len(old)
+        offset = 0
+        first = True
+        for t in ts:
+            text = t.text or ""
+            t_start, t_end = offset, offset + len(text)
+            offset = t_end
+            if t_end <= start or t_start >= end:
+                continue
+            a = max(start, t_start) - t_start
+            b = min(end, t_end) - t_start
+            if first:
+                t.text = text[:a] + new + text[b:]
+                first = False
+            else:
+                t.text = text[:a] + text[b:]
+            t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        # re-read node texts for any earlier occurrence
+    return len(starts)
+
+
+# Revision XI review fixes, applied as a final pass over every paragraph in the
+# body (table cells included). Each entry is (old, new, expected number of
+# paragraphs changed); the build stops if a count does not match, so a change
+# in the source text cannot silently skip a fix.
+REV11_TEXT_FIXES = [
+    # 1. Naturalism's lead: call it slight, as §3.2.6 defines the term.
+    ("There are two comparisons here. Naturalism has the largest named family share.",
+     "There are two comparisons here. Naturalism has the largest named family share, but by the standard in §3.2.6 its lead over the purposive family is slight, because reasonable changes to central assumptions reverse it.", 1),
+    ("The difference is substantial within this model. It remains sensitive to what a good creator would be expected to prevent.",
+     "Against perfect theism alone the gap is wider, 24.2 points. It narrows most when less weight is given to what a good creator would be expected to prevent: with no penalty for suffering in the engine, naturalism receives 34.45% and perfect theism 30.23%.", 1),
+    ("Which account leads? Naturalism as a family. The ranking of religions changes with the boundaries of each hypothesis. A clear family lead is compatible with substantial uncertainty about the truth of any complete view.",
+     "Which account leads? Naturalism as a family, by a slight margin in the sense of §3.2.6: the reasonable changes named in §11.1 put the purposive family ahead. The ranking of religions changes with the boundaries of each hypothesis. A slight family lead is compatible with substantial uncertainty about the truth of any complete view.", 1),
+    ("Naturalism has a clear numerical lead over perfect theism here, but the evidence does not settle a complete worldview.",
+     "Naturalism leads perfect theism numerically here, its lead over the purposive family is slight (§11.1), and the evidence does not settle a complete worldview.", 1),
+    ("First as a family, clear lead held with low confidence",
+     "First as a family, slight lead held with low confidence", 1),
+    ("For the naturalist reader. Naturalism leads perfect theism by 25.3 percentage points and the purposive family by 8.3.",
+     "For the naturalist reader. Naturalism leads perfect theism by 24.2 percentage points and the purposive family by 7.0, a slight lead that reasonable changes reverse (§11.1).", 1),
+    # 2. Revision IX figures that were still presented as current.
+    ("With readings mixed, Islam receives 1.19%. Removing the conflict over execution raises it to 2.35%.",
+     "With readings mixed, Islam receives 1.21%. Removing the conflict over execution raises it to 2.38% (1.19% and 2.35% in Revision IX).", 1),
+    ("The classical and moderate branches together receive 1.76%, above either Islam or Nicene Christianity separately.",
+     "The classical and moderate branches together receive 1.79% (1.76% in Revision IX), above either Islam or Nicene Christianity separately.", 1),
+    ("A broader divine vindication of Jesus, including prophetic and Nicene branches, receives 3.41%.",
+     "A broader divine vindication of Jesus, including prophetic and Nicene branches, receives 3.46% (3.41% in Revision IX).", 1),
+    ("The revised analysis retains 42.39% as a reproducible reference for any deity. Separating half the old log penalty and assigning equal biological predictions gives 44.27%.",
+     "The revised analysis retains 42.39% as a reproducible reference for any deity (43.09% in the Revision X ledger of §9.22). Separating half the old log penalty and assigning equal biological predictions gives 44.27% (44.98% in Revision X).", 1),
+    ("The baseline gives perfect theism 18.6% against 43.9% for naturalism.",
+     "The baseline gives perfect theism 18.9% against 43.1% for naturalism (18.6% against 43.9% in Revision IX).", 1),
+    ("Strongly disfavored overall at 1.23%.", "Strongly disfavored overall at 1.25%.", 1),
+    ("Strongly disfavored overall at 1.19%.", "Strongly disfavored overall at 1.21%.", 1),
+    ("The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change.",
+     "The ranking depends on judgments about which reasonable people disagree. The following tables show what happens when those judgments change. These tables, and those in §§9.12–9.21, were computed with the Revision IX model. Section 9.22 adds naturalistic simulation, which moves naturalism from 43.90% to 43.13% and any deity from 42.39% to 43.09%; every other family share moves by less than one point at the reference inputs. Current figures are in §9.22 and Chapter 11.", 1),
+    # 3. Scripts cited by earlier editions that are not in the repository.
+    ("Replication. The odds function in model.py prints the unrounded numerical checks for the main examples.",
+     "Replication. The earlier script that printed unrounded checks for these examples (model.py) is not included in this repository, so each example is checked from the arithmetic shown in the text.", 1),
+    ("Full arithmetic appears in model.py and inputs.csv.",
+     "Running python simulation_model.py rebuilds these inputs and the baseline posteriors.", 1),
+    ("Replication. Run python model.py with Python 3.9 or later. The script writes inputs.csv, scenarios.csv and checks.csv. Results agree to displayed precision. See Appendix B.9.",
+     "Replication. Run python simulation_model.py with Python 3.9 or later. It rebuilds this baseline from the Table 50 inputs and prints U = 0.9213822, naturalism 43.90%, perfect theism 18.62%, the purposive family 35.59%, Nicene Christianity 1.23% and any deity 42.39%, which agree with this section to displayed precision. The earlier script that wrote the scenario and check tables (model.py, with inputs.csv, scenarios.csv and checks.csv) is not included in this repository, so the sensitivity rows of §9.8 cannot yet be rerun from published code. See Appendix H.9.", 1),
+    ("Run python joint.py after the commands in §§H.7–H.8. The file joint-leaves.csv gives every named branch. The 243 rows of joint-grid.csv cross three values each",
+     "The script for these joint tests (joint.py, which wrote joint-leaves.csv and the 243-row joint-grid.csv) is not included in this repository, so the grid cannot yet be rerun from published code. The grid crossed three values each", 1),
+    ("Calculated outcomes can be checked independently in the three CSV files.",
+     "Calculated outcomes were checked in the three CSV files written by the sixth-edition script, which is not included in this repository.", 1),
+    ("The script reconstructs the previous baseline and its disputed biblical sensitivity row, verifies that the exclusive alternatives sum to one, and tests that the five nested Christian probabilities decrease with added commitments. It checks the perfect-theism and purposive totals separately. The rows in checks.csv distinguish a log probability from a probability.",
+     "The sixth-edition script (model.py) reconstructed the previous baseline and its disputed biblical sensitivity row, verified that the exclusive alternatives sum to one, and tested that the five nested Christian probabilities decrease with added commitments. It checked the perfect-theism and purposive totals separately. That script and its checks.csv are not included in this repository; simulation_model.py now reproduces the baseline totals (Appendix H.9).", 1),
+    ("Keep both Python files together. Run python model.py and then python deity.py. The second script uses the first as a module. No download or external package is needed. See deity-stages.csv for the successive evidence updates, deity-cases.csv for earlier sensitivity cases, deity-grid.csv for joint tests, crossings.csv for equality thresholds, residual.csv for unknown alternatives and existence.csv for the numerical experiments.",
+     "The seventh-edition scripts (model.py and deity.py) and the files they wrote (deity-stages.csv, deity-cases.csv, deity-grid.csv, crossings.csv, residual.csv and existence.csv) are not included in this repository. Their reference value for the deity question, 42.39% for any deity, is reproduced by simulation_model.py (§H.9). The grids and crossing thresholds cannot yet be rerun from published code.", 1),
+    ("Run python biology.py after the two commands in §H.7. The file biology-cases.csv reproduces the comparisons in §9.14.2. The 729 rows of biology-grid.csv vary three likelihoods independently. The fraction of rows above any threshold has no interpretation as a probability.",
+     "The eighth-edition script biology.py and its outputs (biology-cases.csv for the comparisons in §9.14.2, and the 729-row biology-grid.csv, which varied three likelihoods independently) are not included in this repository. Of its results, only the central biological split (44.27% for any deity) is reproduced by simulation_model.py. The fraction of grid rows above any threshold has no interpretation as a probability.", 1),
+    ("The file biology-tests.csv covers copying fidelity and the number of sites. The file biosurvey.csv gives 21 possible counts at each of three error rates. The script checks normalization and both restricted thresholds.",
+     "Its tests (biology-tests.csv and biosurvey.csv, also not included) covered copying fidelity and the number of sites, and gave 21 possible counts at each of three error rates. The script checked normalization and both restricted thresholds.", 1),
+]
+
+
+def apply_rev11_text_fixes(body):
+    paras = list(body.iter(w("p")))
+    for old, new, expected in REV11_TEXT_FIXES:
+        changed = sum(1 for p in paras if replace_across_runs(p, old, new))
+        if changed != expected:
+            raise ValueError(f"Revision XI fix matched {changed} paragraphs, expected {expected}: {old[:70]}")
+
+
 def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
@@ -450,12 +550,12 @@ def build():
     new_images = [
         ("rId101", 101, "image6.png",  os.path.join(FIG_DIR, "fig1b_existence_cascade.png")),
         ("rId102", 102, "image7.png",  os.path.join(FIG_DIR, "fig1c_pedigree_collapse.png")),
-        ("rId103", 103, "image8.png",  os.path.join(FIG_DIR, "fig1d_many_sites_and_targets.png")),
+        ("rId103", 103, "image8.png",  os.path.join(FIG_DIR, "fig1e_many_sites_and_targets.png")),
         ("rId104", 104, "image9.png",  os.path.join(FIG_DIR, "fig5_three_questions.png")),
         ("rId105", 105, "image10.png", os.path.join(FIG_DIR, "fig6_simulation_sensitivity.png")),
         ("rId106", 106, "image11.png", os.path.join(FIG_DIR, "fig7_pareto_mdl.png")),
         ("rId107", 107, "image12.png", os.path.join(FIG_DIR, "fig8_monte_carlo_and_ladder.png")),
-        ("rId108", 108, "image13.png", os.path.join(FIG_DIR, "fig1e_human_scale_intuition.png")),
+        ("rId108", 108, "image13.png", os.path.join(FIG_DIR, "fig1d_human_scale_intuition.png")),
         ("rId109", 109, "image14.png", os.path.join(FIG_DIR, "fig9_quantum_wall.png")),
     ]
 
@@ -580,7 +680,7 @@ def build():
     replace_para_text(
         body[idx_abs],
         elem_text(body[idx_abs]),
-        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. The ranking is sensitive to how the starting priors are grouped (§10.15): with five equal macro-families, naturalism falls from 43.13% to 20.10% and purposive ultimate reality leads at 33.81% (Q1 = 38.64%, Q2 = 37.15%), while with three equal macro-families naturalism keeps the lead at 33.76% to 25.62% (Q1 = 30.66%, Q2 = 28.16%). Changing how starting probabilities are grouped can therefore decide which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
+        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Naturalism’s lead of 7.0 points over the purposive family is slight in the sense defined in §3.2.6, because reasonable changes to central assumptions reverse it (§11.1). The ranking is sensitive to how the starting priors are grouped (§10.15): with five equal macro-families, naturalism falls from 43.13% to 20.10% and purposive ultimate reality leads at 33.81% (Q1 = 38.64%, Q2 = 37.15%), while with three equal macro-families naturalism keeps the lead at 33.76% to 25.62% (Q1 = 30.66%, Q2 = 28.16%). Changing how starting probabilities are grouped can therefore decide which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
     )
 
     # --- CHAPTER 1 (§1.8): AUTHOR'S PERSONAL STANDPOINT DISCLOSURE ---
@@ -621,28 +721,29 @@ def build():
     for offset, el in enumerate(fig1c_elems):
         body.insert(idx_4148 + offset, el)
 
-    # Diagram 1e at the end of §4.14.8 right before §4.15
+    # Diagram 1d at the end of §4.14.8 right before §4.15
+    # (numbered 1d because it comes before the many-sites figure in §4.15.5)
     idx_415 = find_idx("4.15 Which small probabilities change the odds?")
-    fig1e_elems = [
-        make_image_para("rId108", 108, "fig1e_human_scale_intuition.png", new_images[7][3]),
-        make_caption_title("Figure 1e   /   What these chances actually look like at human scale"),
+    fig1d_elems = [
+        make_image_para("rId108", 108, "fig1d_human_scale_intuition.png", new_images[7][3]),
+        make_caption_title("Figure 1d   /   What these chances actually look like at human scale"),
         make_how_to_read(
             "Top row: a literal dot-field zoom from 1 in 100 to 1 in 10,000, illustrating why human visual intuition breaks down long before reaching a single human birth (1 in 10¹¹) or the vacuum-energy window (1 in 10¹²⁰). Bottom row: verified physical-world equivalents for each key probability in §4.14, marking the 10⁸⁰ observable-universe atom ceiling."
         ),
     ]
-    for offset, el in enumerate(fig1e_elems):
+    for offset, el in enumerate(fig1d_elems):
         body.insert(idx_415 + offset, el)
 
-    # Diagram 1d in §4.15.5 right before "WHAT ENTERS THE FINAL COMPARISON"
+    # Diagram 1e in §4.15.5 right before "WHAT ENTERS THE FINAL COMPARISON"
     idx_what_enters = find_idx("WHAT ENTERS THE FINAL COMPARISON")
-    fig1d_elems = [
-        make_image_para("rId103", 103, "fig1d_many_sites_and_targets.png", new_images[2][3]),
-        make_caption_title("Figure 1d   /   Many-sites saturation and why retrospective specificity cancels"),
+    fig1e_elems = [
+        make_image_para("rId103", 103, "fig1e_many_sites_and_targets.png", new_images[2][3]),
+        make_caption_title("Figure 1e   /   Many-sites saturation and why retrospective specificity cancels"),
         make_how_to_read(
             "Panel A plots the Poisson probability of at least one observer-bearing world across 3.7 billion habitable-zone candidates (10¹⁰ stars × 0.37, §4.15.3) as a function of the joint per-planet success chance f, marking Table 6’s values and the exact 50% threshold (f = 1.87 × 10⁻¹⁰). Panel B illustrates Equation 52: a purely retrospective biography (wᵢ = 1/K) produces a likelihood ratio of exactly 1.0 regardless of how tiny 1/K is, whereas an independently specified target class (wᵢ ≫ 1/K) can generate genuine evidential force."
         ),
     ]
-    for offset, el in enumerate(fig1d_elems):
+    for offset, el in enumerate(fig1e_elems):
         body.insert(idx_what_enters + offset, el)
 
     # --- CHAPTER 4: NEW §4.27 SIMULATION HYPOTHESIS ---
@@ -900,7 +1001,7 @@ def build():
             "Incorporating naturalistic simulation does not overturn the Revision IX ranking of ultimate worldviews—naturalism still leads at 43.13% and an ultimate intelligent foundation (Q2) stands at 39.76% (41.75% with the biological split). What it overturns is the assumption that intentional creation of our observable universe and an ultimate divine ground are the same question. Under strong Bostromian demographic priors or generous simulation likelihoods, Q1 crosses 50% even while Q2 remains a minority hypothesis."
         ),
         make_para(
-            "Run python simulation_model.py and python rev10_figures.py in the Revision X replication directory to reproduce Tables 65b–65d, Figures 1b–1d and 5–6, outputs/rev10_branches.csv and outputs/rev10_summary.json.",
+            "Run python simulation_model.py and python rev10_figures.py in the Revision X replication directory to reproduce Tables 65b–65d, Figures 1b, 1c, 1e, 5 and 6, outputs/rev10_branches.csv and outputs/rev10_summary.json.",
             lead_bold="Replication. ",
         ),
         make_heading2("9.23 Shannon log-odds bit-ledger, patch debt and the 2D trade-off frontier", page_break=True),
@@ -1035,8 +1136,8 @@ def build():
     idx_11_purp = find_idx("Theism, deism and a limited creator together receive 35.6%.")
     replace_para_text(
         body[idx_11_purp],
-        "Theism, deism and a limited creator together receive 35.6%.",
-        "Theism, deism and a limited creator together receive 36.18% (35.59% in Revision IX).",
+        "Theism, deism and a limited creator together receive 35.6%. This purposive family overtakes naturalism in one cell of §9.8.3.",
+        "Theism, deism and a limited creator together receive 36.18% (35.59% in Revision IX), 7.0 points behind naturalism. By the standard in §3.2.6 this is a slight lead, because reasonable changes to central assumptions reverse it: doubling the theistic prior (Table 45), the cell A = 3, B = 1.5 of §9.8.3, five equal macro-families as starting priors (§10.15, 33.81% against 20.10%) and, in the engine, a suffering factor of 0.70 instead of 0.50 for perfect theism (41.31% against 39.09%). Other reasonable changes widen it, such as doubling the naturalist prior (Table 45) or a suffering factor of 0.25 (50.12% against 27.29%).",
     )
     idx_11_nic = find_idx("Nicene Christianity receives 1.23%.")
     replace_para_text(body[idx_11_nic], "Nicene Christianity receives 1.23%.", "Nicene Christianity receives 1.25% (1.23% in Revision IX).")
@@ -1050,8 +1151,13 @@ def build():
     idx_11_4_god = find_idx("Does any god exist? The reference answer is about 42%")
     replace_para_text(
         body[idx_11_4_god],
+        "The reference answer is about 42% for at least one and 58% for none. Keeping the named classifications fixed and varying just the unresolved 9% puts the first figure between 38.6% and 47.6%.",
+        "The reference answer is about 43% for at least one and 57% for none (43.09% in §9.22; 42.39% in Revision IX). Keeping the named classifications fixed and varying just the unresolved 9% puts the first figure between 39.2% and 48.2%.",
+    )
+    replace_para_text(
+        body[idx_11_4_god],
         "Perfect theism is a narrower claim at 18.6%.",
-        "Perfect theism is a narrower claim at 18.6% (18.9% in Revision X). Once naturalistic simulation is separated in §9.22, the question splits into three: observable universe intentionally created (Q1: 43.0%, or 44.9% with the biological split), ultimate reality grounded in intelligence (Q2: 39.8% / 41.8%), and at least one deity (Q3: 43.1% excluding simulators, or 46.3% if simulators count as creator-deities).",
+        "Perfect theism is a narrower claim at 18.9% (18.6% in Revision IX). Once naturalistic simulation is separated in §9.22, the question splits into three: observable universe intentionally created (Q1: 43.0%, or 44.9% with the biological split), ultimate reality grounded in intelligence (Q2: 39.8% / 41.8%), and at least one deity (Q3: 43.1% excluding simulators, or 46.3% if simulators count as creator-deities).",
     )
 
     idx_app_a = find_idx("APPENDIX A")
@@ -1121,7 +1227,7 @@ def build():
     body.insert(
         idx_app_f + 1,
         make_para(
-            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 adversarial AI peer-review panel (three AI reviewer personas playing specialist roles, recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting Figure 1e’s 10,000-dot grid and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 85’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents.",
+            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 adversarial AI peer-review panel (three AI reviewer personas playing specialist roles, recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting the 10,000-dot grid of the human-scale figure (now Figure 1d) and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 85’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents.",
             lead_bold="Eleventh revision. ",
         ),
     )
@@ -1131,10 +1237,10 @@ def build():
     h9_elems = [
         make_heading2("H.9 Simulation hypothesis, MDL bit-scale, fairness audit and Revision X replication"),
         make_para(
-            "Revision X introduces seven self-contained Python scripts in the Revision X replication directory: simulation_model.py, mdl_model.py, engine_analysis.py, rev10_figures.py, fig1e_human_scale.py, fig7_pareto_mdl.py and quantum_benchmark.py, plus the interactive 8-tab browser application engine/index.html (built by engine/build_engine.py). Running python simulation_model.py verifies exact reproduction of Revision IX’s baseline (U = 0.9213822, Naturalism = 43.90%, Perfect theism = 18.62%, Any deity = 42.39%, biological central split = 44.27%), evaluates the 23-branch Revision X partition and all eight sensitivity scenarios, and writes outputs/rev10_branches.csv and outputs/rev10_summary.json. Running python mdl_model.py computes the exact Shannon–Bayes bit-ledger, the 2D Epistemic Pareto Frontier and the Equal-9-Families, Equal-5-Macro-Families and Equal-3-Macro-Families fairness tests (§§9.23, 10.15). Running python engine_analysis.py extracts all 71 Appendix A propositions to engine/propositions.json, evaluates the Nine-Level Proposition Ladder, runs the 100,000-draw Monte Carlo simulation and generates Figure 8. Running python fig1e_human_scale.py generates Figure 1e, and running python quantum_benchmark.py reproduces the optional bonus demonstration in Appendix I.4 (Table 88 and Figure 9)."
+            "Revision X introduces seven self-contained Python scripts in the Revision X replication directory: simulation_model.py, mdl_model.py, engine_analysis.py, rev10_figures.py, fig1d_human_scale.py, fig7_pareto_mdl.py and quantum_benchmark.py, plus the interactive 8-tab browser application engine/index.html (built by engine/build_engine.py). Running python simulation_model.py verifies exact reproduction of Revision IX’s baseline (U = 0.9213822, Naturalism = 43.90%, Perfect theism = 18.62%, Any deity = 42.39%, biological central split = 44.27%), evaluates the 23-branch Revision X partition and all eight sensitivity scenarios, and writes outputs/rev10_branches.csv and outputs/rev10_summary.json. Running python mdl_model.py computes the exact Shannon–Bayes bit-ledger, the 2D Epistemic Pareto Frontier and the Equal-9-Families, Equal-5-Macro-Families and Equal-3-Macro-Families fairness tests (§§9.23, 10.15). Running python engine_analysis.py extracts all 71 Appendix A propositions to engine/propositions.json, evaluates the Nine-Level Proposition Ladder, runs the 100,000-draw Monte Carlo simulation and generates Figure 8. Running python fig1d_human_scale.py generates Figure 1d, and running python quantum_benchmark.py reproduces the optional bonus demonstration in Appendix I.4 (Table 88 and Figure 9)."
         ),
         make_para(
-            "Running python rev10_figures.py, python fig7_pareto_mdl.py and python engine_analysis.py generates all seven 300-DPI figures added in Revision X: fig1b_existence_cascade.png (Figure 1b), fig1c_pedigree_collapse.png (Figure 1c), fig1d_many_sites_and_targets.png (Figure 1d), fig5_three_questions.png (Figure 5), fig6_simulation_sensitivity.png (Figure 6), fig7_pareto_mdl.png (Figure 7) and fig8_monte_carlo_and_ladder.png (Figure 8). All twenty-one bibliographic entries added in Revision X were verified against primary publication records."
+            "Running python rev10_figures.py, python fig7_pareto_mdl.py and python engine_analysis.py generates all seven 300-DPI figures added in Revision X: fig1b_existence_cascade.png (Figure 1b), fig1c_pedigree_collapse.png (Figure 1c), fig1e_many_sites_and_targets.png (Figure 1e), fig5_three_questions.png (Figure 5), fig6_simulation_sensitivity.png (Figure 6), fig7_pareto_mdl.png (Figure 7) and fig8_monte_carlo_and_ladder.png (Figure 8). All twenty-one bibliographic entries added in Revision X were verified against primary publication records."
         ),
         make_heading2("H.10 Round 3 hostile peer review: full panel critique, recalculation and Revision XI response"),
         make_para(
@@ -1144,8 +1250,8 @@ def build():
         make_table(
             ["Panel critique", "Disposition in Revision XI", "Where"],
             [
-                ["Duplicate §§7.8 and 10.14; 9 raw Markdown asterisks; double-numbered Q1/Q2 labels; missing Figure 1e on p. 3", "Accepted in full. Renumbered to §§7.9, 10.15 and 10.16; stripped all raw asterisks; cleaned labels; automated audit now blocks regressions.", "p. 3, §§4.27, 7.9, 9.22, 10.15–16"],
-                ["Figure 1e Panel A2 plotted 50×50 (2,500) dots for 1 in 10,000; Panel A3 off by 10⁵ (10³⁵× vs ~10³⁰×)", "Accepted in full. Upgraded Panel A2 to a true 100×100 (10,000-dot) grid and corrected Panel A3 to ~10³⁰× the observable universe.", "§4.14.8, Fig. 1e"],
+                ["Duplicate §§7.8 and 10.14; 9 raw Markdown asterisks; double-numbered Q1/Q2 labels; missing Figure 1d (then numbered 1e) on p. 3", "Accepted in full. Renumbered to §§7.9, 10.15 and 10.16; stripped all raw asterisks; cleaned labels; automated audit now blocks regressions.", "p. 3, §§4.27, 7.9, 9.22, 10.15–16"],
+                ["Figure 1d (then numbered 1e) Panel A2 plotted 50×50 (2,500) dots for 1 in 10,000; Panel A3 off by 10⁵ (10³⁵× vs ~10³⁰×)", "Accepted in full. Upgraded Panel A2 to a true 100×100 (10,000-dot) grid and corrected Panel A3 to ~10³⁰× the observable universe.", "§4.14.8, Fig. 1d"],
                 ["§4.27.8–4.27.10 misstated Kipping (2020b), solar-mass Margolus–Levitin (~10⁸¹ ops/sec vs planetary 10³³–10⁴²), reversible compute and CMB coarse-graining", "Accepted in full. Rewrote §§4.27.8–4.27.10 with exact Kipping nulliparous-stack framing, ~10⁸¹ vs 10³³–10⁴² distinction, unitary/reversible compute and CMB caveat.", "§§4.27.8–4.27.10"],
                 ["§9.23 presented −log₂(π) as independent Kolmogorov/MDL complexity and hid Perfect theism’s 0.05-bit frontier sensitivity", "Accepted in full. Reframed §9.23 honestly as a Shannon log-odds representation of Table 65b, noted Patch Debt is qualitative, and disclosed the 0.05-bit frontier margin.", "§9.23"],
                 ["Table 85 misclassified Russellian naturalism, Buddhism and Jainism inside Level 1 and omitted Russellian naturalism from Mind-fundamental", "Accepted in full. Removed contingent/non-ground views from non-brute ground, added Russellian naturalism to Proposition 1, and reframed Table 85 as overlapping propositions.", "App. I, Table 85"],
@@ -1303,7 +1409,7 @@ def build():
     for offset, el in enumerate(h9_elems):
         body.insert(idx_refs + offset, el)
 
-    # --- BIBLIOGRAPHY: INSERT 38 VERIFIED ENTRIES IN ALPHABETICAL ORDER ---
+    # --- BIBLIOGRAPHY: INSERT 40 VERIFIED ENTRIES IN ALPHABETICAL ORDER ---
     new_bib_entries = [
         "Beane, Silas R., Zohreh Davoudi, and Martin J. Savage. 2014. “Constraints on the Universe as a Numerical Simulation.” European Physical Journal A 50 (9): 148.",
         "Bekenstein, Jacob D. 1981. “Universal Upper Bound on the Entropy-to-Energy Ratio for Bounded Systems.” Physical Review D 23 (2): 287–298.",
@@ -1324,6 +1430,7 @@ def build():
         "Idowu, E. Bolaji. 1962. Olódùmarè: God in Yoruba Belief. London: Longmans.",
         "Jaynes, E. T. 2003. Probability Theory: The Logic of Science. Edited by G. Larry Bretthorst. Cambridge: Cambridge University Press.",
         "Jordan, Jeff. 2006. Pascal’s Wager: Pragmatic Arguments and Belief in God. Oxford: Clarendon Press.",
+        "Kallosh, Renata, and Andrei Linde. 2002. “M-theory, Cosmological Constant and Anthropic Principle.” arXiv:hep-th/0208157. Published as Physical Review D 67: 023510 (2003).",
         "Kipping, David. 2020a. “An Objective Bayesian Analysis of Life’s Early Start and Our Late Arrival.” Proceedings of the National Academy of Sciences 117 (22): 11995–12003.",
         "Kipping, David. 2020b. “A Bayesian Approach to the Simulation Argument.” Universe 6 (8): 109.",
         "Lakatos, Imre. 1978. The Methodology of Scientific Research Programmes: Philosophical Papers, Volume 1. Edited by John Worrall and Gregory Currie. Cambridge: Cambridge University Press.",
@@ -1340,6 +1447,7 @@ def build():
         "Spinoza, Baruch. 1677/1985. Ethics. In The Collected Works of Spinoza, Vol. 1, edited and translated by Edwin Curley. Princeton: Princeton University Press.",
         "Swinburne, Richard. 1997. Simplicity as Evidence of Truth. Milwaukee: Marquette University Press.",
         "Tsirelson (Cirel’son), Boris S. 1980. “Quantum Generalizations of Bell’s Inequality.” Letters in Mathematical Physics 4 (2): 93–100.",
+        "Wang, Richard J., Samer I. Al-Saffar, Jeffrey Rogers, and Matthew W. Hahn. 2023. “Human Generation Times across the Past 250,000 Years.” Science Advances 9 (1): eabm7047.",
         "Whitehead, Alfred North. 1929/1978. Process and Reality: An Essay in Cosmology. Corrected ed., edited by David Ray Griffin and Donald W. Sherburne. New York: Free Press.",
         "Wiredu, Kwasi. 1998. “Toward Decolonizing African Philosophy and Religion.” African Studies Quarterly 1 (4): 17–46.",
         "Zurek, Wojciech Hubert. 2003. “Decoherence, Einselection, and the Quantum Origins of the Classical.” Reviews of Modern Physics 75 (3): 715–775.",
@@ -1364,6 +1472,9 @@ def build():
                 break
         body.insert(insert_pos, make_bib_para(entry))
         idx_bib_end += 1
+
+    # --- REVISION XI REVIEW FIXES (FINAL PASS OVER ALL PARAGRAPHS) ---
+    apply_rev11_text_fixes(body)
 
     # 3. Serialize word/document.xml and write Weighing_Worldviews_X.docx
     files["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)

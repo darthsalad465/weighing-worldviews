@@ -277,7 +277,7 @@ def fig_many_sites_and_targets():
     for yi, v, lbl in zip(y, lrs, labels_lr):
         ax2.text(v * 1.18, yi, lbl, va="center", ha="left", fontsize=8.5, fontweight="bold", color=NAVY)
 
-    path = os.path.join(OUT_DIR, "fig1d_many_sites_and_targets.png")
+    path = os.path.join(OUT_DIR, "fig1e_many_sites_and_targets.png")
     fig.savefig(path, dpi=300)
     plt.close(fig)
     print("Saved", path)

@@ -52,6 +52,35 @@ plt.rcParams.update({
 })
 
 
+# Categories assigned by hand for every proposition in Appendix A (Table 67).
+# Keyword matching on the verdict text put several propositions in the wrong
+# category (for example consciousness under Eastern traditions and the Trinity
+# under cosmology), so the register uses this explicit map. classify_prop()
+# is only a fallback for propositions added later, and reads the proposition
+# text alone, never the verdict.
+CATEGORY_BY_ID = {}
+for _cat, _ids in {
+    "Cosmology & Existence": [1, 4, 45],
+    "God, Naturalism & Revelation": [2, 3, 8, 9, 27, 28, 29],
+    "Mind, Reason & Value": [5, 6, 7, 46],
+    "Christianity": [10, 11, 12, 13, 14, 15, 16, 17, 23, 25, 47, 48, 49, 50, 51],
+    "Islam": [18, 19, 20, 21, 22, 24, 26, 52],
+    "Judaism": [30, 31, 32, 33, 42, 53],
+    "Eastern & Other Traditions": [34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 54, 55,
+                                   58, 59, 60, 61, 62, 70],
+    "Religion & Society": [56, 57],
+    "Simulation": [63, 64, 65, 66, 69],
+    "Method & Fairness": [67, 68, 71],
+}.items():
+    for _i in _ids:
+        assert _i not in CATEGORY_BY_ID, f"proposition {_i} listed twice"
+        CATEGORY_BY_ID[_i] = _cat
+
+
+def category_for(prop_id, proposition):
+    return CATEGORY_BY_ID.get(prop_id) or classify_prop(proposition)
+
+
 def classify_prop(text):
     t = text.lower()
     if any(k in t for k in ["simulat", "lattice", "digital hardware", "lazy-render"]):
@@ -94,7 +123,7 @@ def extract_propositions():
                 "id": int(cells[0]),
                 "proposition": cells[1],
                 "verdict": cells[2],
-                "category": classify_prop(cells[1] + " " + cells[2]),
+                "category": category_for(int(cells[0]), cells[1]),
             })
     return props
 

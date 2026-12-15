@@ -9,13 +9,13 @@
     "id": 2,
     "proposition": "A personal God exists",
     "verdict": "Plausible but inconclusive. Rational order, subjectivity and value give positive reasons; they underdetermine personality, power and goodness.",
-    "category": "Consciousness & Mind"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 3,
     "proposition": "Classical theism is more plausible than naturalism",
-    "verdict": "Moderately disfavored comparatively. The baseline gives perfect theism 18.6% against 43.9% for naturalism. The gap depends on the judgments in §9.8.",
-    "category": "Cosmology & Existence"
+    "verdict": "Moderately disfavored comparatively. The baseline gives perfect theism 18.9% against 43.1% for naturalism (18.6% against 43.9% in Revision IX). The gap depends on the judgments in §9.8.",
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 4,
@@ -27,31 +27,31 @@
     "id": 5,
     "proposition": "Naturalism adequately explains consciousness",
     "verdict": "Insufficiently supported in full. Strong on neural dependence and functional capacities; subjectivity and bridge principles unresolved.",
-    "category": "Eastern & Other Traditions"
+    "category": "Mind, Reason & Value"
   },
   {
     "id": 6,
     "proposition": "Naturalism adequately explains objective morality",
     "verdict": "Plausible but inconclusive. Nontheistic moral realism has serious proposals; evolutionary genealogy alone explains neither truth nor binding force.",
-    "category": "Suffering, Hiddenness & Miracles"
+    "category": "Mind, Reason & Value"
   },
   {
     "id": 7,
     "proposition": "Naturalism adequately explains rationality",
     "verdict": "Moderately supported for fallible, correctable competence. The ultimate authority of epistemic reasons is less settled.",
-    "category": "Consciousness & Mind"
+    "category": "Mind, Reason & Value"
   },
   {
     "id": 8,
     "proposition": "Supernatural revelation is possible",
     "verdict": "Strongly supported as a coherent possibility. Whether it is actually available depends on what exists.",
-    "category": "Biology & Humanity"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 9,
     "proposition": "Supernatural revelation has occurred",
     "verdict": "Insufficiently supported. Testimony and candidate signs give some evidence; no examined case reliably identifies a supernatural sender over the strongest rivals. Not a universal negative.",
-    "category": "Biology & Humanity"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 10,
@@ -111,7 +111,7 @@
     "id": 19,
     "proposition": "Muhammad genuinely received divine revelation",
     "verdict": "Moderately disfavored for the full message assessed. Credentials underdetermine; the conflict over the crucifixion matters.",
-    "category": "Christianity"
+    "category": "Islam"
   },
   {
     "id": 20,
@@ -129,49 +129,49 @@
     "id": 22,
     "proposition": "The Islamic account of Jesus is historically credible",
     "verdict": "Strongly disfavored in its usual denial of the execution. A non-denial reading removes the sharpest conflict but leaves prophetic authority unverified.",
-    "category": "Christianity"
+    "category": "Islam"
   },
   {
     "id": 23,
     "proposition": "The Trinity is philosophically coherent",
     "verdict": "Plausible but inconclusive. Relational models avoid elementary contradiction; identity, simplicity and real distinction remain demanding.",
-    "category": "Cosmology & Existence"
+    "category": "Christianity"
   },
   {
     "id": 24,
     "proposition": "Tawḥīd is philosophically coherent",
     "verdict": "Strongly supported for essential divine unity. More complex doctrines of attributes, decree and speech need separate defense.",
-    "category": "Cosmology & Existence"
+    "category": "Islam"
   },
   {
     "id": 25,
     "proposition": "Christianity is objectively true",
-    "verdict": "Strongly disfavored overall at 1.23%. Historical evidence alone gives the Nicene mixture a small advantage of 1.16 over the reference case.",
+    "verdict": "Strongly disfavored overall at 1.25%. Historical evidence alone gives the Nicene mixture a small advantage of 1.16 over the reference case.",
     "category": "Christianity"
   },
   {
     "id": 26,
     "proposition": "Islam is objectively true",
-    "verdict": "Strongly disfavored overall at 1.19%. The mixed historical factor is 0.6. Interpretive uncertainty matters separately from the overall posterior.",
+    "verdict": "Strongly disfavored overall at 1.21%. The mixed historical factor is 0.6. Interpretive uncertainty matters separately from the overall posterior.",
     "category": "Islam"
   },
   {
     "id": 27,
     "proposition": "Philosophical naturalism is objectively true",
     "verdict": "Slightly supported comparatively. The leading conjecture; evidence for physical dependence is much stronger than evidence for completeness.",
-    "category": "Cosmology & Existence"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 28,
     "proposition": "Generic theism is more justified than either religion",
     "verdict": "Moderately supported for the less specific commitment.",
-    "category": "Cosmology & Existence"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 29,
     "proposition": "Withholding judgment is more justified than adopting a particular worldview",
     "verdict": "Moderately supported for settled commitment to a complete ontology. A provisional preference is justified.",
-    "category": "Cosmology & Existence"
+    "category": "God, Naturalism & Revelation"
   },
   {
     "id": 30,
@@ -183,7 +183,7 @@
     "id": 31,
     "proposition": "A national revelation at Sinai occurred substantially as narrated",
     "verdict": "Moderately disfavored.",
-    "category": "Cosmology & Existence"
+    "category": "Judaism"
   },
   {
     "id": 32,
@@ -195,7 +195,7 @@
     "id": 33,
     "proposition": "The survival of the Jewish people is strong evidence of divine providence",
     "verdict": "Insufficiently supported.",
-    "category": "Cosmology & Existence"
+    "category": "Judaism"
   },
   {
     "id": 34,
@@ -243,7 +243,7 @@
     "id": 41,
     "proposition": "Brahman, pure consciousness, is the sole ultimate reality",
     "verdict": "Plausible but inconclusive.",
-    "category": "Consciousness & Mind"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 42,
@@ -273,7 +273,7 @@
     "id": 46,
     "proposition": "Russellian monism without cosmic purpose gives naturalism an adequate account of consciousness",
     "verdict": "Plausible but inconclusive. Answers the hard problem better than physicalism, at a cost in economy and with the combination problem unsolved.",
-    "category": "Eastern & Other Traditions"
+    "category": "Mind, Reason & Value"
   },
   {
     "id": 47,
@@ -285,7 +285,7 @@
     "id": 48,
     "proposition": "At Fatima on 13 October 1917, the sun or a light in the sky moved in a way that requires a supernatural cause",
     "verdict": "Insufficiently supported. Puzzling features remain, but local optical and physiological effects in an expectant crowd are not excluded (Section 8.2.6).",
-    "category": "Eastern & Other Traditions"
+    "category": "Christianity"
   },
   {
     "id": 49,
@@ -297,13 +297,13 @@
     "id": 50,
     "proposition": "The biblical text has been changed so much in copying that its original wording cannot be recovered",
     "verdict": "Not supported. Changes are real but mostly minor and usually detectable; the passages central to this work are securely attested (Section 5.15.5).",
-    "category": "Biology & Humanity"
+    "category": "Christianity"
   },
   {
     "id": 51,
     "proposition": "The rapid spread of Christianity, and the Church Fathers’ arguments from it, show a divine cause",
     "verdict": "Insufficiently supported. Islam and Buddhism spread as fast or faster; the Fathers’ philosophical arguments support generic theism, not one tradition (Section 5.16).",
-    "category": "Islam"
+    "category": "Christianity"
   },
   {
     "id": 52,
@@ -321,7 +321,7 @@
     "id": 54,
     "proposition": "Modern Hindu miracle claims, such as statues drinking milk or materializations, show a supernatural cause",
     "verdict": "Not supported. Capillary action explained the first at the time, and a controlled test of the second was declined (Section 7.3.7).",
-    "category": "Suffering, Hiddenness & Miracles"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 55,
@@ -333,19 +333,19 @@
     "id": 56,
     "proposition": "Projection theories (Feuerbach, Marx, Freud) show that religious belief is false",
     "verdict": "Not supported. They address why people believe, not whether the belief is true; arguing otherwise is the genetic fallacy (Section 8.10).",
-    "category": "Cosmology & Existence"
+    "category": "Religion & Society"
   },
   {
     "id": 57,
     "proposition": "Religion declines everywhere as societies modernize",
     "verdict": "Not supported. Belief has declined in some wealthy countries but not worldwide; a leading defender of the forecast withdrew it (Section 8.10).",
-    "category": "Cosmology & Existence"
+    "category": "Religion & Society"
   },
   {
     "id": 58,
     "proposition": "The Book of Mormon describes real ancient peoples of the Americas descended from Israelites",
     "verdict": "Strongly disfavored for the narrated civilization. Genetic evidence cannot exclude every limited migration (§7.7.6).",
-    "category": "Judaism"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 59,
@@ -357,7 +357,7 @@
     "id": 60,
     "proposition": "Ifá divination conveys knowledge beyond chance and ordinary counsel",
     "verdict": "Insufficiently supported. Untested under controlled conditions (Section 7.7.7).",
-    "category": "Cosmology & Existence"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 61,
@@ -369,7 +369,7 @@
     "id": 62,
     "proposition": "The emperors of Japan descend from the sun goddess Amaterasu",
     "verdict": "Not supported. A claim of court chronicles; the rescript of 1946 disavowed the emperor’s divinity without mentioning the genealogy (Section 7.7.5).",
-    "category": "Cosmology & Existence"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 63,
@@ -399,11 +399,11 @@
     "id": 67,
     "proposition": "On the baseline MDL bit-scale, only unsimulated physicalism, perfect theism and Russellian naturalism sit on the Epistemic Pareto Frontier (§9.23)",
     "verdict": "Established within the baseline inputs; all other seven exclusive metaphysical families are Pareto-dominated on upfront cost versus predictive surprise.",
-    "category": "Simulation"
+    "category": "Method & Fairness"
   },
   {
     "id": 68,
-    "proposition": "Naturalism retains a decisive majority once its initial prior advantage is removed (§10.14)",
+    "proposition": "Naturalism retains a decisive majority once its initial prior advantage is removed (§10.15)",
     "verdict": "Refuted; under equal nine-family priors naturalism drops to 32.00% beside purposive ultimate reality at 30.26%, confirming that no worldview commands a neutral-prior majority.",
     "category": "Method & Fairness"
   },
@@ -411,18 +411,18 @@
     "id": 69,
     "proposition": "Quantum wave-function collapse provides clean evidence of observer-driven lazy rendering (§4.27.10)",
     "verdict": "Disfavored; environmental decoherence, Bell non-locality and early-universe CMB consistency undermine the video-game occlusion-culling analogy.",
-    "category": "Cosmology & Existence"
+    "category": "Simulation"
   },
   {
     "id": 70,
-    "proposition": "Process panentheism, pantheism, classical Chinese cosmology and African high-god traditions fall outside the Chapter 9 partition (§7.8)",
+    "proposition": "Process panentheism, pantheism, classical Chinese cosmology and African high-god traditions fall outside the Chapter 9 partition (§7.9)",
     "verdict": "Refuted; each maps cleanly onto existing branches (Limited cosmic mind, Russellian naturalism/Idealism, Axiarchism, Deism or Generic theism) without double-counting.",
-    "category": "Consciousness & Mind"
+    "category": "Eastern & Other Traditions"
   },
   {
     "id": 71,
-    "proposition": "Pascal’s Wager mathematically compels belief in a specific low-probability religion despite the Many-Gods Objection (§10.15)",
+    "proposition": "Pascal’s Wager mathematically compels belief in a specific low-probability religion despite the Many-Gods Objection (§10.16)",
     "verdict": "Disfavored; competing mutually exclusive infinite-utility claims and a larger generic-theism share create indeterminate ∞ − ∞ decision matrices and do not alter epistemic truth.",
-    "category": "Cosmology & Existence"
+    "category": "Method & Fairness"
   }
 ]

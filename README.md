@@ -35,6 +35,7 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 | **Q3\*:** At least one deity (simulator as creator-god) | **46.30%** | **48.07%** | 48.06% | `[34.40%, 63.30%]` |
 
 ### Key Methodological Findings
+- **How big is naturalism's lead? Slight.** Naturalism (43.13%) leads the purposive family (36.18%) by 7.0 points. By the book's own standard (§3.2.6) that is a slight lead, because reasonable changes reverse it: doubling the theistic prior (Table 45), a cell of the §9.8.3 grid, five equal macro-families (§10.15), or a suffering factor of 0.70 instead of 0.50 in the engine (purposive 41.31% to naturalism 39.09%). Other reasonable changes widen it, such as a suffering factor of 0.25 (50.12% to 27.29%).
 - **Simulation separates Q1 from Q2 (§4.27, §9.22):** Under higher Bostromian demographic priors (10%–20%), **Q1** crosses 50% (reaching **59.71%** at 20% prior) while **Q2** remains near **40–43%**, demonstrating numerically that our observable universe could be intentionally created even if ultimate reality is naturalistic.
 - **Shannon Log-Odds Bit-Ledger & Epistemic Pareto Frontier (§9.23):** Only **3 of the 10** mutually exclusive metaphysical families sit on the baseline Epistemic Pareto Frontier (**Perfect theism**, **Unsimulated physicalism**, and **Russellian naturalism**). Naturalism and purposive ultimate reality are separated by only **0.25 bits** (a quarter of a coin flip), whereas Perfect theism and Nicene Christianity are separated by **3.93 bits** (~15:1).
 - **Structural Fairness Audit (§10.15):** The ranking depends on how the starting priors are grouped. With **five equal macro-families**, Naturalism falls from `43.13%` to **20.10%** and Purposive ultimate reality leads at **33.81%** (`Q1 = 38.64%`, `Q2 = 37.15%`). With **three equal macro-families**, Naturalism keeps the lead at **33.76%** to **25.62%** (`Q1 = 30.66%`, `Q2 = 28.16%`). Under an **Equal-9-Families** test, Naturalism stands at **32.00%** right beside Purposive ultimate reality at **30.26%** (`Q3* = 51.68%`).
@@ -59,7 +60,7 @@ python engine_analysis.py
 
 # 4. Generate all 300-DPI Revision X/XI figures (Figures 1b–1e, 5–7, and bonus Figure 9)
 python rev10_figures.py
-python fig1e_human_scale.py
+python fig1d_human_scale.py
 python fig7_pareto_mdl.py
 python quantum_benchmark.py   # Optional bonus quantum wall & Bell test (Appendix I.4 — strictly extra)
 
@@ -73,6 +74,8 @@ python build_interactive_paper.py
 # 7. Run the forensic zero-mistake audit on Weighing_Worldviews_X.docx
 python audit_manuscript.py
 ```
+
+**Not included:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote, which produced the Revision IX sensitivity grids in §§9.8–9.21 and Appendix H.7–H.8. The book says so where it cites them. `simulation_model.py` reproduces the Revision IX headline values (naturalism 43.90%, perfect theism 18.62%, purposive 35.59%, Nicene 1.23%, any deity 42.39%, biological split 44.27%), but not the grids.
 
 ---
 

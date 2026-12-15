@@ -1,5 +1,5 @@
 """
-Generate Figure 1e: What These Odds Actually Look Like at Human Scale.
+Generate Figure 1d: What These Odds Actually Look Like at Human Scale.
 Designed so ANY human reader viscerally grasps how unimaginably small
 10^-11, 10^-15, 10^-120, 10^-14899, and 10^(-10^123) actually are:
   - Panel A: Literal 3-stage Dot-Field Zoom (1 in 100 -> 1 in 10,000 ->
@@ -31,7 +31,7 @@ plt.rcParams.update({
 })
 
 
-def make_fig1e():
+def make_fig1d():
     fig = plt.figure(figsize=(11.2, 8.6), dpi=300)
     # Top row: 3 literal zoom panels; Bottom row: Physical analogy visual ladder
     gs = fig.add_gridspec(2, 3, height_ratios=[1.0, 1.55], hspace=0.38, wspace=0.22,
@@ -139,11 +139,11 @@ def make_fig1e():
              bbox=dict(facecolor="white", edgecolor=COPPER, linewidth=0.8, boxstyle="round,pad=0.22"))
 
     os.makedirs("figures", exist_ok=True)
-    out = os.path.join("figures", "fig1e_human_scale_intuition.png")
+    out = os.path.join("figures", "fig1d_human_scale_intuition.png")
     fig.savefig(out, dpi=300)
     plt.close(fig)
     print("Saved", out)
 
 
 if __name__ == "__main__":
-    make_fig1e()
+    make_fig1d()

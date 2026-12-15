@@ -115,7 +115,7 @@ def main():
         assert "Figure 8   /" in full_text and "Figure 9   /" in full_text
         print(f"[PASS] All {len(required_headings)} new headings + Appendix H.10/I (Tables 39b, 83–88, Figures 8–9) present.")
 
-        # 4. Verify all 38 new bibliography entries exist and have zero duplicates
+        # 4. Verify all 40 new bibliography entries exist and have zero duplicates
         bib_start = next(i for i, p in enumerate(paras) if p.strip() == "Bibliography")
         bib_paras = [p.strip() for p in paras[bib_start + 1:] if p.strip()]
         expected_bib_keys = [
@@ -124,17 +124,27 @@ def main():
             "Campbell, Tom", "Chalmers, David J. 2022.", "Clauser, John F.", "Descartes, René.",
             "Good, I. J. 1950.", "Greenberger, Daniel M.", "Greene, Preston. 2020.", "Grünwald, Peter D.",
             "Hájek, Alan.", "Hartshorne, Charles.", "Idowu, E. Bolaji.",
-            "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
+            "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kallosh, Renata, and Andrei Linde.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
             "Lakatos, Imre. 1978.", "Landauer, Rolf.", "Li, Ming, and Paul Vitányi.",
             "Margolus, Norman", "Mills, Daniel B.", "Putnam, Hilary. 1981.",
             "Rissanen, Jorma. 1978.", "Roko. 2010.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
             "Solomonoff, Ray J. 1964.", "Spinoza, Baruch.", "Swinburne, Richard. 1997.",
-            "Tsirelson (Cirel’son), Boris S.", "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
+            "Tsirelson (Cirel’son), Boris S.", "Wang, Richard J.", "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
         ]
         for k in expected_bib_keys:
             matches = [b for b in bib_paras if b.startswith(k)]
             assert len(matches) == 1, f"Bib key {k} count={len(matches)}"
         print(f"[PASS] All {len(expected_bib_keys)} new bibliography entries present exactly once (zero duplicates).")
+
+        # 4b. Revision XI: naturalism's lead is slight in the sense of §3.2.6, and
+        #     Revision IX figures are not presented as current outside §§9.8–9.21.
+        body_text = "\n".join(paras)
+        for phrase in ["clear lead held", "clear numerical lead", "A clear family lead",
+                       "The difference is substantial within this model",
+                       "leads perfect theism by 25.3", "receives 3.41%.", "Islam receives 1.19%.",
+                       "Run python model.py", "Run python joint.py", "Run python biology.py"]:
+            assert phrase not in body_text, f"Stale Revision XI phrase still present: {phrase}"
+        print("[PASS] No overstated-lead wording, stale Revision IX headline figures or missing-script run instructions.")
 
         # 5. Verify exact numerical consistency with JSON outputs
         with open(os.path.join(BASE_DIR, "outputs", "rev10_summary.json"), encoding="utf-8") as f:
