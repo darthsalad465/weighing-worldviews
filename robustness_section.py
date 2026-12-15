@@ -586,7 +586,7 @@ def summary_rows():
     ]
     rows = []
     for label, fn, prior_pts, draws_share, div_override in tests:
-        if label.startswith("Every particular"):
+        if fn is None:
             dep_ok = sum(1 for v in dep if max(v[k] for k in rel_keys) < 10)
         else:
             dep_ok = sum(1 for v in dep if fn(v))
