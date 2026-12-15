@@ -99,7 +99,50 @@ def norm_len(s):
     return len(re.sub(r"[^a-z0-9]", "", s.lower()))
 
 
+def extract_guide_sentences():
+    guide_path = os.path.join(BASE_DIR, "docs", "guide.html")
+    html = open(guide_path, encoding="utf-8").read()
+    m = re.search(r'<main class="wrap" id="guide-root">(.*?)</main>', html, re.S)
+    body = m.group(1) if m else html
+    # Remove cover links and figcaptions (matching wrapSents() in guide.html)
+    body = re.sub(r'<div class="cover-links">.*?</div>', '', body, flags=re.S)
+    body = re.sub(r'<figcaption>.*?</figcaption>', '', body, flags=re.S)
+    class GuideExtractor(HTMLParser):
+        BLOCK_TAGS = {"h1", "h2", "p", "li"}
+        BLOCK_CLASSES = {"callout", "warn-box"}
+        SKIP_TAGS = {"script", "style", "code", "button"}
+        def __init__(self):
+            super().__init__()
+            self.skip = 0; self.in_b = 0; self.cur = []; self.blocks = []
+        def handle_starttag(self, tag, attrs):
+            cls = set(dict(attrs).get("class", "").split())
+            if tag in self.SKIP_TAGS: self.skip += 1; return
+            if tag in self.BLOCK_TAGS or (cls & self.BLOCK_CLASSES):
+                if self.cur: self._flush()
+                self.in_b += 1
+        def handle_endtag(self, tag):
+            if tag in self.SKIP_TAGS and self.skip > 0: self.skip -= 1; return
+            if tag in self.BLOCK_TAGS or tag == "div":
+                if self.cur: self._flush()
+                if self.in_b > 0: self.in_b -= 1
+        def handle_data(self, data):
+            if self.skip == 0 and self.in_b > 0: self.cur.append(data)
+        def _flush(self):
+            t = re.sub(r"\s+", " ", "".join(self.cur)).strip()
+            self.cur = []
+            if len(t) > 1: self.blocks.append(t)
+    ge = GuideExtractor()
+    ge.feed(body)
+    ge._flush()
+    sents = []
+    for blk in ge.blocks:
+        sents.extend(split_sentences(blk))
+    return sents
+
+
 def extract_chapter_sentences(cid):
+    if cid == "guide":
+        return extract_guide_sentences()
     with open(os.path.join(CH_DIR, f"{cid}.json"), encoding="utf-8") as f:
         ch = json.load(f)
     p = ReadableExtractor()

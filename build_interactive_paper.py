@@ -241,6 +241,9 @@ def build_interactive_html():
         content_html = content_html.replace(marker, tag)
         toc_html = toc_html.replace(marker, "")
 
+    with open(os.path.join(BASE_DIR, "reader", "studio.js"), encoding="utf-8") as sf:
+        studio_js = sf.read()
+
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -485,8 +488,11 @@ def build_interactive_html():
   <div class="topbar-right">
     <input type="text" id="search-box" placeholder="Search 135k words (Enter)..." onkeydown="if(event.key==='Enter') runSearch()">
     <span id="search-count"></span>
-    <button class="tb-btn" id="btn-listen" onclick="toggleAudioBar()" title="Listen aloud with live sentence highlighting">🔊 Listen</button>
-    <button class="tb-btn" id="btn-focus" onclick="toggleFocusReading()" title="Optional bold-start Focus Reading aid (some ADHD readers find it helps visual tracking; research is mixed)"><b>B</b> Focus</button>
+    <button class="tb-btn" id="btn-listen" onclick="toggleAudioBar()" title="Listen aloud with live highlighting">🔊 Listen</button>
+    <button class="tb-btn" id="btn-focus" onclick="toggleFocusReading()" title="ADHD / Neurodivergent Focus Mode: bold word starts + word-by-word audio spotlight"><b>B</b> Focus</button>
+    <button class="tb-btn" onclick="WWStudio.openStudio()" title="Translate into 12 languages &amp; customize every color">🌐🎨</button>
+    <button class="tb-btn" onclick="WWStudio.openNotes()" title="Highlights &amp; Comments">📝 Notes</button>
+    <a class="tb-btn" href="guide.html" style="text-decoration:none" title="15-minute accessible companion booklet">📖 Guide</a>
     <button class="tb-btn" onclick="cycleTheme()">Theme</button>
     <button class="tb-btn accent" onclick="openEngineModal()">⚡ Live Engine</button>
   </div>
@@ -686,7 +692,10 @@ function rankVoice(v) {{
 }}
 function populateVoices() {{
   if (!('speechSynthesis' in window)) return;
-  const raw = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const lang = window.WWStudio ? WWStudio.getLang() : {{ code: 'en', bcp47: 'en-US' }};
+  const base = lang.bcp47.split('-')[0].toLowerCase();
+  let raw = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(base));
+  if (!raw.length) raw = speechSynthesis.getVoices();
   if (!raw.length) return;
   audioVoices = raw.sort((a, b) => rankVoice(b) - rankVoice(a));
   const sel = document.getElementById('ab-voice');
@@ -694,7 +703,7 @@ function populateVoices() {{
   sel.innerHTML = audioVoices.slice(0, 20).map((v, i) =>
     `<option value="${{i}}">${{v.name.replace(/Microsoft |Google |Apple /g, '').slice(0, 26)}}</option>`
   ).join('');
-  const idx = saved ? audioVoices.findIndex(v => v.name === saved) : 0;
+  const idx = saved && lang.code === 'en' ? audioVoices.findIndex(v => v.name === saved) : 0;
   sel.value = String(idx >= 0 && idx < 20 ? idx : 0);
 }}
 if ('speechSynthesis' in window) {{ populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }}
@@ -779,17 +788,27 @@ function syncBookNeuralHighlight() {{
     blkIdx = bFound.globalIdx;
     wrapBlockSentences(bFound.el);
   }}
-  let acc = bFound.c0, sIdx = Math.max(0, curSents.length - 1);
+  let acc = bFound.c0, sIdx = Math.max(0, curSents.length - 1), sC0 = bFound.c0, sC1 = bFound.c1;
   for (let i = 0; i < curSents.length; i++) {{
-    acc += normLen(curSents[i].textContent);
-    if (charPos < acc) {{ sIdx = i; break; }}
+    const sl = normLen(curSents[i].textContent);
+    if (charPos < acc + sl || i === curSents.length - 1) {{ sIdx = i; sC0 = acc; sC1 = acc + sl; break; }}
+    acc += sl;
   }}
-  if (sIdx !== sentIdx || (curSents[sIdx] && !curSents[sIdx].classList.contains('speaking'))) {{
+  const el = curSents[sIdx];
+  if (sIdx !== sentIdx) {{
     curSents.forEach(s => s.classList.remove('speaking'));
+    if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
     sentIdx = sIdx;
-    if (curSents[sIdx]) {{
-      curSents[sIdx].classList.add('speaking');
-      curSents[sIdx].scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+    if (el) el.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+  }}
+  if (el) {{
+    if (focusOn && window.WWStudio) {{
+      el.classList.remove('speaking');
+      const sFrac = Math.max(0, Math.min(1, (charPos - sC0) / Math.max(1, sC1 - sC0)));
+      WWStudio.highlightWordAtFraction(el, sFrac);
+    }} else {{
+      if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
+      el.classList.add('speaking');
     }}
   }}
 }}
@@ -810,18 +829,21 @@ function speakCurrent() {{
     if (!curSents.length) blkIdx++;
   }}
   curSents.forEach(s => s.classList.remove('speaking'));
+  if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
   const el = curSents[sentIdx];
   if (!el) return;
   audioPlaying = true; audioPaused = false;
-  el.classList.add('speaking');
+  if (focusOn && window.WWStudio) WWStudio.highlightWordByCharIndex(el, 0);
+  else el.classList.add('speaking');
   el.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
   document.getElementById('ab-play').textContent = '⏸ Pause';
   document.getElementById('ab-stat').textContent = `Para ${{blkIdx + 1}} / ${{audioBlocks.length}}`;
   const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, ' ').trim());
   const v = audioVoices[+document.getElementById('ab-voice').value || 0];
   if (v) u.voice = v;
-  u.lang = v ? v.lang : 'en-US';
+  u.lang = v ? v.lang : (window.WWStudio ? WWStudio.getLang().bcp47 : 'en-US');
   u.rate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
+  u.onboundary = ev => {{ if (myGen === audioGen && focusOn && window.WWStudio && ev.name === 'word') WWStudio.highlightWordByCharIndex(el, ev.charIndex); }};
   u.onend = () => {{ if (myGen === audioGen && audioPlaying) {{ sentIdx++; speakCurrent(); }} }};
   u.onerror = () => {{ if (myGen === audioGen) {{ audioPlaying = false; document.getElementById('ab-play').textContent = '▶ Play'; }} }};
   speechSynthesis.speak(u);
@@ -840,7 +862,8 @@ async function toggleAudioBar() {{
   document.getElementById('ab-stat').textContent = 'Loading…';
 
   const rng = getChapterRangeForBlock(blkIdx);
-  const cues = rng ? await fetchBookCues(rng.cid) : null;
+  const isEn = !window.WWStudio || WWStudio.getLang().code === 'en';
+  const cues = (isEn && rng) ? await fetchBookCues(rng.cid) : null;
   if (cues && cues.cues && cues.cues.length) {{
     neuralMode = true; neuralCues = cues;
     chapBlocks = []; let acc = 0;
@@ -865,7 +888,7 @@ async function toggleAudioBar() {{
       document.getElementById('ab-play').textContent = '▶ Play';
       document.getElementById('ab-stat').textContent = 'Chapter done';
     }});
-    neuralTimer = setInterval(() => {{ if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }}, 150);
+    neuralTimer = setInterval(() => {{ if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }}, 90);
     audioPlaying = true; audioPaused = false;
     document.getElementById('ab-play').textContent = '⏸ Pause';
     neuralAudio.play().catch(() => {{}});
@@ -927,6 +950,17 @@ function closeAudioBar() {{
   document.getElementById('audio-bar').classList.remove('open');
   document.getElementById('btn-listen').classList.remove('on');
   document.getElementById('ab-play').textContent = '▶ Play';
+}}
+</script>
+<script>
+{studio_js}
+if (window.WWStudio) {{
+  WWStudio.init({{
+    rootSelector: '#monograph',
+    scopeId: 'full-monograph',
+    getScopeLabel: () => 'Full Monograph',
+    onLangChange: () => {{ closeAudioBar(); populateVoices(); }}
+  }});
 }}
 </script>
 </body>

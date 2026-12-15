@@ -242,8 +242,11 @@
   <div class="topbar-right">
     <input type="text" id="search-box" placeholder="Search 135k words (Enter)..." onkeydown="if(event.key==='Enter') runSearch()">
     <span id="search-count"></span>
-    <button class="tb-btn" id="btn-listen" onclick="toggleAudioBar()" title="Listen aloud with live sentence highlighting">🔊 Listen</button>
-    <button class="tb-btn" id="btn-focus" onclick="toggleFocusReading()" title="Optional bold-start Focus Reading aid (some ADHD readers find it helps visual tracking; research is mixed)"><b>B</b> Focus</button>
+    <button class="tb-btn" id="btn-listen" onclick="toggleAudioBar()" title="Listen aloud with live highlighting">🔊 Listen</button>
+    <button class="tb-btn" id="btn-focus" onclick="toggleFocusReading()" title="ADHD / Neurodivergent Focus Mode: bold word starts + word-by-word audio spotlight"><b>B</b> Focus</button>
+    <button class="tb-btn" onclick="WWStudio.openStudio()" title="Translate into 12 languages &amp; customize every color">🌐🎨</button>
+    <button class="tb-btn" onclick="WWStudio.openNotes()" title="Highlights &amp; Comments">📝 Notes</button>
+    <a class="tb-btn" href="guide.html" style="text-decoration:none" title="15-minute accessible companion booklet">📖 Guide</a>
     <button class="tb-btn" onclick="cycleTheme()">Theme</button>
     <button class="tb-btn accent" onclick="openEngineModal()">⚡ Live Engine</button>
   </div>
@@ -4913,7 +4916,10 @@ function rankVoice(v) {
 }
 function populateVoices() {
   if (!('speechSynthesis' in window)) return;
-  const raw = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  const lang = window.WWStudio ? WWStudio.getLang() : { code: 'en', bcp47: 'en-US' };
+  const base = lang.bcp47.split('-')[0].toLowerCase();
+  let raw = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(base));
+  if (!raw.length) raw = speechSynthesis.getVoices();
   if (!raw.length) return;
   audioVoices = raw.sort((a, b) => rankVoice(b) - rankVoice(a));
   const sel = document.getElementById('ab-voice');
@@ -4921,7 +4927,7 @@ function populateVoices() {
   sel.innerHTML = audioVoices.slice(0, 20).map((v, i) =>
     `<option value="${i}">${v.name.replace(/Microsoft |Google |Apple /g, '').slice(0, 26)}</option>`
   ).join('');
-  const idx = saved ? audioVoices.findIndex(v => v.name === saved) : 0;
+  const idx = saved && lang.code === 'en' ? audioVoices.findIndex(v => v.name === saved) : 0;
   sel.value = String(idx >= 0 && idx < 20 ? idx : 0);
 }
 if ('speechSynthesis' in window) { populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }
@@ -5006,17 +5012,27 @@ function syncBookNeuralHighlight() {
     blkIdx = bFound.globalIdx;
     wrapBlockSentences(bFound.el);
   }
-  let acc = bFound.c0, sIdx = Math.max(0, curSents.length - 1);
+  let acc = bFound.c0, sIdx = Math.max(0, curSents.length - 1), sC0 = bFound.c0, sC1 = bFound.c1;
   for (let i = 0; i < curSents.length; i++) {
-    acc += normLen(curSents[i].textContent);
-    if (charPos < acc) { sIdx = i; break; }
+    const sl = normLen(curSents[i].textContent);
+    if (charPos < acc + sl || i === curSents.length - 1) { sIdx = i; sC0 = acc; sC1 = acc + sl; break; }
+    acc += sl;
   }
-  if (sIdx !== sentIdx || (curSents[sIdx] && !curSents[sIdx].classList.contains('speaking'))) {
+  const el = curSents[sIdx];
+  if (sIdx !== sentIdx) {
     curSents.forEach(s => s.classList.remove('speaking'));
+    if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
     sentIdx = sIdx;
-    if (curSents[sIdx]) {
-      curSents[sIdx].classList.add('speaking');
-      curSents[sIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (el) {
+    if (focusOn && window.WWStudio) {
+      el.classList.remove('speaking');
+      const sFrac = Math.max(0, Math.min(1, (charPos - sC0) / Math.max(1, sC1 - sC0)));
+      WWStudio.highlightWordAtFraction(el, sFrac);
+    } else {
+      if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
+      el.classList.add('speaking');
     }
   }
 }
@@ -5037,18 +5053,21 @@ function speakCurrent() {
     if (!curSents.length) blkIdx++;
   }
   curSents.forEach(s => s.classList.remove('speaking'));
+  if (window.WWStudio) WWStudio.clearWordHighlights(curWrappedBlk);
   const el = curSents[sentIdx];
   if (!el) return;
   audioPlaying = true; audioPaused = false;
-  el.classList.add('speaking');
+  if (focusOn && window.WWStudio) WWStudio.highlightWordByCharIndex(el, 0);
+  else el.classList.add('speaking');
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.getElementById('ab-play').textContent = '⏸ Pause';
   document.getElementById('ab-stat').textContent = `Para ${blkIdx + 1} / ${audioBlocks.length}`;
   const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, ' ').trim());
   const v = audioVoices[+document.getElementById('ab-voice').value || 0];
   if (v) u.voice = v;
-  u.lang = v ? v.lang : 'en-US';
+  u.lang = v ? v.lang : (window.WWStudio ? WWStudio.getLang().bcp47 : 'en-US');
   u.rate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
+  u.onboundary = ev => { if (myGen === audioGen && focusOn && window.WWStudio && ev.name === 'word') WWStudio.highlightWordByCharIndex(el, ev.charIndex); };
   u.onend = () => { if (myGen === audioGen && audioPlaying) { sentIdx++; speakCurrent(); } };
   u.onerror = () => { if (myGen === audioGen) { audioPlaying = false; document.getElementById('ab-play').textContent = '▶ Play'; } };
   speechSynthesis.speak(u);
@@ -5067,7 +5086,8 @@ async function toggleAudioBar() {
   document.getElementById('ab-stat').textContent = 'Loading…';
 
   const rng = getChapterRangeForBlock(blkIdx);
-  const cues = rng ? await fetchBookCues(rng.cid) : null;
+  const isEn = !window.WWStudio || WWStudio.getLang().code === 'en';
+  const cues = (isEn && rng) ? await fetchBookCues(rng.cid) : null;
   if (cues && cues.cues && cues.cues.length) {
     neuralMode = true; neuralCues = cues;
     chapBlocks = []; let acc = 0;
@@ -5092,7 +5112,7 @@ async function toggleAudioBar() {
       document.getElementById('ab-play').textContent = '▶ Play';
       document.getElementById('ab-stat').textContent = 'Chapter done';
     });
-    neuralTimer = setInterval(() => { if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }, 150);
+    neuralTimer = setInterval(() => { if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }, 90);
     audioPlaying = true; audioPaused = false;
     document.getElementById('ab-play').textContent = '⏸ Pause';
     neuralAudio.play().catch(() => {});
@@ -5154,6 +5174,718 @@ function closeAudioBar() {
   document.getElementById('audio-bar').classList.remove('open');
   document.getElementById('btn-listen').classList.remove('on');
   document.getElementById('ab-play').textContent = '▶ Play';
+}
+</script>
+<script>
+/**
+ * Weighing Worldviews — Shared Reader Studio (v1)
+ * Provides:
+ *   1. Live 12-language translation (with RTL + local caching + audio language sync)
+ *   2. Persistent text highlighting + comments + Notes drawer + Markdown export
+ *   3. Full Custom Color Studio (Background, Text, Accent, Panel, Audio Spotlight, Focus Bold)
+ *   4. Word-by-word Focus Mode audio highlighting helpers (for ADHD / neurodivergent readers)
+ */
+(function () {
+  const LANGS = [
+    ['en', 'English', 'en-US', false],
+    ['es', 'Español', 'es-ES', false],
+    ['fr', 'Français', 'fr-FR', false],
+    ['de', 'Deutsch', 'de-DE', false],
+    ['pt', 'Português', 'pt-BR', false],
+    ['it', 'Italiano', 'it-IT', false],
+    ['ar', 'العربية', 'ar-SA', true],
+    ['zh-CN', '中文 (简体)', 'zh-CN', false],
+    ['ja', '日本語', 'ja-JP', false],
+    ['hi', 'हिन्दी', 'hi-IN', false],
+    ['ru', 'Русский', 'ru-RU', false],
+    ['ko', '한국어', 'ko-KR', false]
+  ];
+  const HL_COLORS = [
+    { name: 'Gold', hex: '#ffe066' },
+    { name: 'Mint', hex: '#b2f2bb' },
+    { name: 'Sky', hex: '#a5d8ff' },
+    { name: 'Rose', hex: '#ffc9c9' },
+    { name: 'Lavender', hex: '#d0bfff' }
+  ];
+  const NOTES_KEY = 'ww-notes-v1';
+  const COLOR_KEY = 'ww-colors-v1';
+  const LANG_KEY = 'ww-lang-v1';
+
+  let cfg = {};
+  let currentLang = 'en';
+  let notes = [];
+  let customColors = {};
+  let translateAbort = 0;
+
+  function loadJSON(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
+  }
+  function saveJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+  function escH(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function hexToRgba(hex, a) {
+    const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+    if (!m) return `rgba(226,164,91,${a})`;
+    return `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})`;
+  }
+
+  /* ---------- 1. STYLES ---------- */
+  function injectStyles() {
+    if (document.getElementById('ww-studio-css')) return;
+    const st = document.createElement('style');
+    st.id = 'ww-studio-css';
+    st.textContent = `
+      .tts-w{border-radius:3px;transition:background .09s ease,box-shadow .09s ease}
+      .tts-w.speaking{background:var(--tts-hl-bg,rgba(226,164,91,.42));box-shadow:0 0 0 2px var(--tts-hl-ring,rgba(226,164,91,.28));color:var(--ink,inherit)}
+      .tts-s.speaking{background:var(--tts-hl-bg,rgba(226,164,91,.30))!important;box-shadow:0 0 0 3px var(--tts-hl-ring,rgba(226,164,91,.22))!important}
+      .bf{color:var(--bf-col,inherit)}
+      mark.ww-hl{padding:1px 2px;border-radius:3px;cursor:pointer;color:#111827;position:relative;transition:filter .15s}
+      mark.ww-hl:hover{filter:brightness(.94)}
+      mark.ww-hl[data-has-note="1"]::after{content:"💬";font-size:.72em;margin-left:2px;vertical-align:super;opacity:.85}
+      #ww-hl-pop{position:fixed;z-index:900;background:#102235;color:#fff;border:1px solid rgba(255,255,255,.18);
+        border-radius:12px;padding:7px 9px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:none;align-items:center;gap:6px;
+        font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:12.5px}
+      #ww-hl-pop.open{display:flex;flex-wrap:wrap;max-width:310px}
+      #ww-hl-pop .sw{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.65);cursor:pointer;padding:0;flex:none}
+      #ww-hl-pop .sw:hover{transform:scale(1.12)}
+      #ww-hl-pop .pbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:7px;
+        padding:4px 8px;font-size:12px;font-weight:600;cursor:pointer}
+      #ww-hl-pop .pbtn:hover{background:rgba(255,255,255,.24)}
+      #ww-hl-pop .pbtn.del{background:rgba(220,38,38,.35);border-color:rgba(248,113,113,.5)}
+      #ww-hl-pop input[type="color"]{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+      .ww-drawer-bg{position:fixed;inset:0;z-index:850;background:rgba(8,14,22,.48);display:none}
+      .ww-drawer-bg.open{display:block}
+      .ww-drawer{position:fixed;top:0;right:0;bottom:0;z-index:860;width:min(380px,94vw);background:var(--bg,#fff);color:var(--ink,#1c2631);
+        border-left:1px solid var(--line,#dce2e8);box-shadow:-12px 0 36px rgba(0,0,0,.22);display:flex;flex-direction:column;
+        transform:translateX(102%);transition:transform .24s ease;font-family:Inter,"Segoe UI",system-ui,sans-serif}
+      .ww-drawer.open{transform:none}
+      .ww-dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line,#dce2e8)}
+      .ww-dh b{font-size:15px}
+      .ww-db{flex:1;overflow-y:auto;padding:14px 16px}
+      .ww-df{padding:10px 16px;border-top:1px solid var(--line,#dce2e8);display:flex;gap:8px;flex-wrap:wrap}
+      .ww-btn{background:var(--panel,#f1f4f7);color:var(--ink,#1c2631);border:1px solid var(--line,#dce2e8);border-radius:9px;
+        padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+      .ww-btn.pri{background:var(--acc,#1f6f78);color:#fff;border-color:transparent}
+      .ww-note-card{border:1px solid var(--line,#dce2e8);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:var(--panel,#f8fafc)}
+      .ww-note-q{font-size:13px;line-height:1.45;padding:4px 8px;border-radius:6px;color:#111827;margin-bottom:6px;cursor:pointer}
+      .ww-note-t{font-size:12.5px;line-height:1.45;white-space:pre-wrap;margin:4px 0 6px}
+      .ww-note-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;opacity:.72}
+      .ww-color-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line,#dce2e8);font-size:13.5px}
+      .ww-color-row input[type="color"]{width:40px;height:30px;border:1px solid var(--line,#ccc);border-radius:7px;cursor:pointer;background:none;padding:2px}
+      .ww-lang-bar{display:inline-flex;align-items:center;gap:5px}
+      .ww-tr-toast{position:fixed;left:50%;top:64px;transform:translateX(-50%);z-index:880;background:#0F2437;color:#fff;
+        padding:7px 14px;border-radius:999px;font:600 12.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.28);display:none}
+      .ww-tr-toast.open{display:block}
+      #ww-note-modal{position:fixed;inset:0;z-index:920;background:rgba(8,14,22,.55);display:none;align-items:center;justify-content:center;padding:16px}
+      #ww-note-modal.open{display:flex}
+      .ww-nm-box{width:min(420px,96vw);background:var(--bg,#fff);color:var(--ink,#1c2631);border-radius:14px;padding:16px;
+        box-shadow:0 16px 44px rgba(0,0,0,.32);font-family:Inter,system-ui,sans-serif}
+      .ww-nm-box textarea{width:100%;min-height:92px;border:1px solid var(--line,#cbd5e1);border-radius:9px;padding:10px;
+        font:14px/1.45 Inter,system-ui,sans-serif;background:var(--panel,#f8fafc);color:var(--ink,#1c2631);margin:8px 0 12px;resize:vertical}
+    `;
+    document.head.appendChild(st);
+  }
+
+  /* ---------- 2. CUSTOM COLOR STUDIO ---------- */
+  function applyCustomColors() {
+    const r = document.documentElement;
+    const c = customColors || {};
+    const set = (v, val) => val ? r.style.setProperty(v, val) : r.style.removeProperty(v);
+    set('--bg', c.bg);
+    set('--paper', c.bg);
+    set('--page', c.bg);
+    set('--ink', c.ink);
+    set('--text', c.ink);
+    set('--acc', c.acc);
+    set('--accent', c.acc);
+    set('--navy', c.acc);
+    set('--panel', c.panel);
+    set('--bf-col', c.bf);
+    if (c.hl) {
+      r.style.setProperty('--tts-hl-bg', hexToRgba(c.hl, 0.38));
+      r.style.setProperty('--tts-hl-ring', hexToRgba(c.hl, 0.24));
+    } else {
+      r.style.removeProperty('--tts-hl-bg');
+      r.style.removeProperty('--tts-hl-ring');
+    }
+    if (c.bg) document.body.style.background = c.bg;
+    else document.body.style.background = '';
+    if (c.ink) document.body.style.color = c.ink;
+    else document.body.style.color = '';
+  }
+
+  /* ---------- 3. LIVE 12-LANGUAGE TRANSLATION ---------- */
+  function toast(msg, ms) {
+    const el = document.getElementById('ww-tr-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('open');
+    clearTimeout(el._t);
+    if (ms) el._t = setTimeout(() => el.classList.remove('open'), ms);
+  }
+  function hideToast() {
+    const el = document.getElementById('ww-tr-toast');
+    if (el) el.classList.remove('open');
+  }
+
+  async function translateChunk(text, targetLang) {
+    const cacheKey = 'wwtr:' + targetLang + ':' + text.slice(0, 40) + ':' + text.length;
+    try {
+      const hit = sessionStorage.getItem(cacheKey);
+      if (hit) return hit;
+    } catch (e) {}
+    try {
+      const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' +
+        encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
+      const r = await fetch(url);
+      if (r.ok) {
+        const d = await r.json();
+        const out = (d[0] || []).map(x => x[0] || '').join('');
+        if (out) {
+          try { sessionStorage.setItem(cacheKey, out); } catch (e) {}
+          return out;
+        }
+      }
+    } catch (e) {}
+    // Fallback: MyMemory free public API
+    try {
+      const r2 = await fetch('https://api.mymemory.translated.net/get?q=' +
+        encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang));
+      if (r2.ok) {
+        const d2 = await r2.json();
+        const out2 = d2.responseData && d2.responseData.translatedText;
+        if (out2) return out2;
+      }
+    } catch (e) {}
+    return text;
+  }
+
+  async function translateRoot(lang) {
+    const root = document.querySelector(cfg.rootSelector);
+    if (!root) return;
+    translateAbort++;
+    const myRun = translateAbort;
+    currentLang = lang || 'en';
+    try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+
+    const meta = LANGS.find(l => l[0] === currentLang) || LANGS[0];
+    root.setAttribute('dir', meta[3] ? 'rtl' : 'ltr');
+    root.setAttribute('lang', currentLang);
+    if (cfg.onLangChange) cfg.onLangChange(currentLang, meta[2]);
+
+    const blocks = [...root.querySelectorAll('h1,h2,h3,p,figcaption,.call,.warn,.callout,.eyebrow,.subtitle,.lead')].filter(el => {
+      if (el.closest('script,style,math,.embedded-engine-box,table')) return false;
+      return el.textContent.trim().length > 1;
+    });
+
+    if (currentLang === 'en') {
+      for (const el of blocks) {
+        if (el.dataset.wwOrig !== undefined) {
+          el.innerHTML = el.dataset.wwOrig;
+          delete el.dataset.wwTrLang;
+        }
+      }
+      reapplyHighlights();
+      toast('English restored', 1500);
+      return;
+    }
+
+    toast('Translating to ' + meta[1] + '…');
+    // Save originals first
+    const toDo = [];
+    for (const el of blocks) {
+      if (el.dataset.wwOrig === undefined) el.dataset.wwOrig = el.innerHTML;
+      if (el.dataset.wwTrLang !== currentLang) toDo.push(el);
+    }
+
+    // Prioritize blocks currently near the viewport so reading feels instant!
+    const vh = window.innerHeight || 800;
+    toDo.sort((a, b) => {
+      const ra = a.getBoundingClientRect().top, rb = b.getBoundingClientRect().top;
+      const da = Math.abs(ra - vh * 0.3), db = Math.abs(rb - vh * 0.3);
+      return da - db;
+    });
+
+    const SEP = '\n[[[WWSEP]]]\n';
+    let done = 0;
+    let i = 0;
+    while (i < toDo.length) {
+      if (myRun !== translateAbort) return;
+      const batch = [];
+      let chars = 0;
+      while (i < toDo.length && (batch.length === 0 || chars + toDo[i].textContent.length < 1300) && batch.length < 12) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = toDo[i].dataset.wwOrig;
+        const plain = tmp.textContent.replace(/\s+/g, ' ').trim();
+        batch.push({ el: toDo[i], plain });
+        chars += plain.length + SEP.length;
+        i++;
+      }
+      const joined = batch.map(b => b.plain).join(SEP);
+      const translated = await translateChunk(joined, currentLang);
+      if (myRun !== translateAbort) return;
+      const parts = translated.split(/\s*\[\[\[WWSEP\]\]\]\s*/);
+      if (parts.length === batch.length) {
+        for (let k = 0; k < batch.length; k++) {
+          batch[k].el.textContent = parts[k].trim();
+          batch[k].el.dataset.wwTrLang = currentLang;
+        }
+      } else {
+        for (const b of batch) {
+          if (myRun !== translateAbort) return;
+          b.el.textContent = await translateChunk(b.plain, currentLang);
+          b.el.dataset.wwTrLang = currentLang;
+        }
+      }
+      done += batch.length;
+      if (done < toDo.length) toast(`Translating (${meta[1]})… ${Math.round(done / toDo.length * 100)}%`);
+    }
+    if (myRun === translateAbort) {
+      reapplyHighlights();
+      toast('Translated to ' + meta[1], 1800);
+    }
+  }
+
+  /* ---------- 4. HIGHLIGHTS & COMMENTS ---------- */
+  let pendingRange = null;
+  let editingNoteId = null;
+
+  function getScope() {
+    return cfg.getScopeKey ? cfg.getScopeKey() : (cfg.scopeId || 'default');
+  }
+
+  function applyHighlightToDOM(note) {
+    const root = document.querySelector(cfg.rootSelector);
+    if (!root || !note.text) return;
+    if (root.querySelector(`mark.ww-hl[data-nid="${note.id}"]`)) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || p.closest('script,style,mark.ww-hl,button,code,math')) return NodeFilter.FILTER_REJECT;
+        return n.data.includes(note.text) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const tn = walker.nextNode();
+    if (!tn) return;
+    const idx = tn.data.indexOf(note.text);
+    if (idx < 0) return;
+    const mid = tn.splitText(idx);
+    mid.splitText(note.text.length);
+    const m = document.createElement('mark');
+    m.className = 'ww-hl';
+    m.dataset.nid = note.id;
+    m.dataset.hasNote = note.comment ? '1' : '0';
+    m.style.background = note.color || '#ffe066';
+    m.title = note.comment ? note.comment : 'Click to edit highlight or add comment';
+    m.textContent = mid.data;
+    mid.replaceWith(m);
+  }
+
+  function reapplyHighlights() {
+    const sc = getScope();
+    for (const n of notes) {
+      if (n.scope === sc) applyHighlightToDOM(n);
+    }
+  }
+
+  function createHighlightFromSelection(color, openComment) {
+    if (!pendingRange) return;
+    const txt = pendingRange.toString().trim();
+    if (txt.length < 2) return;
+    const id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const note = {
+      id,
+      scope: getScope(),
+      scopeLabel: cfg.getScopeLabel ? cfg.getScopeLabel() : getScope(),
+      text: txt.slice(0, 400),
+      color: color || '#ffe066',
+      comment: '',
+      ts: Date.now()
+    };
+    try {
+      const m = document.createElement('mark');
+      m.className = 'ww-hl';
+      m.dataset.nid = id;
+      m.dataset.hasNote = '0';
+      m.style.background = note.color;
+      m.title = 'Click to edit highlight or add comment';
+      pendingRange.surroundContents(m);
+    } catch (e) {
+      // Selection crossed element boundaries: fallback to text-node match
+      applyHighlightToDOM(note);
+    }
+    notes.unshift(note);
+    saveJSON(NOTES_KEY, notes);
+    hidePopover();
+    window.getSelection()?.removeAllRanges();
+    renderNotesDrawer();
+    if (openComment) openNoteModal(id);
+  }
+
+  function openNoteModal(id) {
+    const note = notes.find(n => n.id === id);
+    if (!note) return;
+    editingNoteId = id;
+    const mod = document.getElementById('ww-note-modal');
+    document.getElementById('ww-nm-quote').textContent = '“' + note.text + '”';
+    document.getElementById('ww-nm-quote').style.background = note.color;
+    document.getElementById('ww-nm-input').value = note.comment || '';
+    document.getElementById('ww-nm-color').value = note.color || '#ffe066';
+    mod.classList.add('open');
+    document.getElementById('ww-nm-input').focus();
+  }
+
+  function saveNoteModal() {
+    const note = notes.find(n => n.id === editingNoteId);
+    if (note) {
+      note.comment = document.getElementById('ww-nm-input').value.trim();
+      note.color = document.getElementById('ww-nm-color').value || note.color;
+      saveJSON(NOTES_KEY, notes);
+      document.querySelectorAll(`mark.ww-hl[data-nid="${note.id}"]`).forEach(m => {
+        m.style.background = note.color;
+        m.dataset.hasNote = note.comment ? '1' : '0';
+        m.title = note.comment || 'Click to edit highlight or add comment';
+      });
+      renderNotesDrawer();
+    }
+    document.getElementById('ww-note-modal').classList.remove('open');
+  }
+
+  function deleteNote(id) {
+    notes = notes.filter(n => n.id !== id);
+    saveJSON(NOTES_KEY, notes);
+    document.querySelectorAll(`mark.ww-hl[data-nid="${id}"]`).forEach(m => {
+      m.replaceWith(document.createTextNode(m.textContent));
+    });
+    document.getElementById('ww-note-modal').classList.remove('open');
+    renderNotesDrawer();
+  }
+
+  function hidePopover() {
+    const p = document.getElementById('ww-hl-pop');
+    if (p) p.classList.remove('open');
+    pendingRange = null;
+  }
+
+  function showSelectionPopover() {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { hidePopover(); return; }
+    const root = document.querySelector(cfg.rootSelector);
+    const range = sel.getRangeAt(0);
+    if (!root || !root.contains(range.commonAncestorContainer)) { hidePopover(); return; }
+    const txt = range.toString().trim();
+    if (txt.length < 2) { hidePopover(); return; }
+    pendingRange = range.cloneRange();
+    const rect = range.getBoundingClientRect();
+    const pop = document.getElementById('ww-hl-pop');
+    pop.classList.add('open');
+    const left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 10, rect.left + rect.width / 2 - pop.offsetWidth / 2));
+    const top = rect.top > 64 ? rect.top - pop.offsetHeight - 10 : rect.bottom + 10;
+    pop.style.left = left + 'px';
+    pop.style.top = Math.max(8, top) + 'px';
+  }
+
+  function renderNotesDrawer() {
+    const body = document.getElementById('ww-notes-body');
+    if (!body) return;
+    if (!notes.length) {
+      body.innerHTML = '<p style="opacity:.7;font-size:13.5px;line-height:1.55">Select any text in the book to highlight it in any color or attach a personal comment. All notes stay saved privately in your browser.</p>';
+      return;
+    }
+    body.innerHTML = notes.map(n => `
+      <div class="ww-note-card">
+        <div class="ww-note-q" style="background:${escH(n.color)}" data-jump="${escH(n.id)}">“${escH(n.text)}”</div>
+        ${n.comment ? `<div class="ww-note-t">${escH(n.comment)}</div>` : ''}
+        <div class="ww-note-meta">
+          <span>${escH(n.scopeLabel || n.scope)}</span>
+          <span>
+            <button class="ww-btn" style="padding:3px 7px;font-size:11px" data-edit="${escH(n.id)}">Edit</button>
+            <button class="ww-btn" style="padding:3px 7px;font-size:11px" data-del="${escH(n.id)}">✕</button>
+          </span>
+        </div>
+      </div>`).join('');
+  }
+
+  function exportNotesMarkdown() {
+    if (!notes.length) { toast('No notes to export yet', 1500); return; }
+    const md = '# Weighing Worldviews — My Highlights & Notes\n\n' + notes.map(n =>
+      `### ${n.scopeLabel || n.scope}\n> ${n.text}\n${n.comment ? '\n**Note:** ' + n.comment + '\n' : ''}`
+    ).join('\n---\n\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+    a.download = 'weighing_worldviews_notes.md';
+    a.click();
+  }
+
+  /* ---------- 5. WORD-BY-WORD FOCUS AUDIO HIGHLIGHTING ---------- */
+  function wrapWordsInSentence(sentEl) {
+    if (!sentEl) return [];
+    if (sentEl.dataset.wwWords) return [...sentEl.querySelectorAll('.tts-w')];
+    const walker = document.createTreeWalker(sentEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        if (!n.data || n.parentElement.closest('.tts-w')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    let wIdx = 0;
+    for (const tn of nodes) {
+      const parts = tn.data.split(/(\s+)/);
+      const frag = document.createDocumentFragment();
+      for (const p of parts) {
+        if (!p) continue;
+        if (/^\s+$/.test(p)) {
+          frag.append(document.createTextNode(p));
+        } else {
+          // Keep existing .bf span intact if parent is .bf, else wrap word
+          const sp = document.createElement('span');
+          sp.className = 'tts-w';
+          sp.dataset.wi = String(wIdx++);
+          sp.textContent = p;
+          frag.append(sp);
+        }
+      }
+      tn.replaceWith(frag);
+    }
+    sentEl.dataset.wwWords = '1';
+    return [...sentEl.querySelectorAll('.tts-w')];
+  }
+
+  function clearWordHighlights(root) {
+    (root || document).querySelectorAll('.tts-w.speaking').forEach(w => w.classList.remove('speaking'));
+  }
+
+  function highlightWordAtFraction(sentEl, frac) {
+    if (!sentEl) return;
+    const words = wrapWordsInSentence(sentEl);
+    if (!words.length) return;
+    const lens = words.map(w => Math.max(2, w.textContent.trim().length + 1));
+    const total = lens.reduce((a, b) => a + b, 0);
+    const target = Math.max(0, Math.min(0.999, frac)) * total;
+    let acc = 0, pick = words.length - 1;
+    for (let i = 0; i < words.length; i++) {
+      acc += lens[i];
+      if (target < acc) { pick = i; break; }
+    }
+    words.forEach((w, i) => w.classList.toggle('speaking', i === pick));
+  }
+
+  function highlightWordByCharIndex(sentEl, charIdx) {
+    if (!sentEl) return;
+    const words = wrapWordsInSentence(sentEl);
+    if (!words.length) return;
+    let acc = 0, pick = 0;
+    for (let i = 0; i < words.length; i++) {
+      const len = words[i].textContent.length + 1;
+      if (charIdx < acc + len) { pick = i; break; }
+      acc += len;
+      pick = i;
+    }
+    words.forEach((w, i) => w.classList.toggle('speaking', i === pick));
+  }
+
+  /* ---------- 6. BUILD FLOATING UI OVERLAYS ---------- */
+  function buildOverlays() {
+    if (document.getElementById('ww-hl-pop')) return;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `
+      <div id="ww-tr-toast" class="ww-tr-toast"></div>
+      <div id="ww-hl-pop">
+        ${HL_COLORS.map(c => `<button class="sw" data-col="${c.hex}" title="Highlight ${c.name}" style="background:${c.hex}"></button>`).join('')}
+        <input type="color" id="ww-hl-custom" value="#ffd43b" title="Pick any highlight color">
+        <button class="pbtn" id="ww-hl-note">💬 Note</button>
+      </div>
+      <div class="ww-drawer-bg" id="ww-drawer-bg"></div>
+      <aside class="ww-drawer" id="ww-notes-drawer" aria-label="Highlights and Notes">
+        <div class="ww-dh"><b>📝 Highlights &amp; Notes</b><button class="ww-btn" id="ww-notes-close">✕</button></div>
+        <div class="ww-db" id="ww-notes-body"></div>
+        <div class="ww-df">
+          <button class="ww-btn pri" id="ww-notes-exp">Export Markdown</button>
+          <button class="ww-btn" id="ww-notes-clr">Clear All</button>
+        </div>
+      </aside>
+      <aside class="ww-drawer" id="ww-colors-drawer" aria-label="Custom Color Studio">
+        <div class="ww-dh"><b>🎨 Custom Colors &amp; Language</b><button class="ww-btn" id="ww-colors-close">✕</button></div>
+        <div class="ww-db">
+          <div style="margin-bottom:14px">
+            <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-bottom:6px">🌐 Reading &amp; Audio Language</div>
+            <select id="ww-lang-sel" style="width:100%;height:38px;border-radius:9px;border:1px solid var(--line,#cbd5e1);background:var(--panel,#f8fafc);color:var(--ink,#1c2631);padding:0 10px;font-size:14px">
+              ${LANGS.map(([code, name]) => `<option value="${code}">${name}</option>`).join('')}
+            </select>
+            <div style="font-size:11.5px;opacity:.72;margin-top:5px">Translates headings, text, and spoken audio live. Arabic switches to right-to-left automatically.</div>
+          </div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin:14px 0 6px">🎨 Customize Every Color</div>
+          <div class="ww-color-row"><span>Page Background</span><input type="color" data-ck="bg" value="#ffffff"></div>
+          <div class="ww-color-row"><span>Reading Text (Ink)</span><input type="color" data-ck="ink" value="#1c2631"></div>
+          <div class="ww-color-row"><span>Headings &amp; Accent</span><input type="color" data-ck="acc" value="#1f6f78"></div>
+          <div class="ww-color-row"><span>Panels &amp; Cards</span><input type="color" data-ck="panel" value="#f3f5f7"></div>
+          <div class="ww-color-row"><span>Audio Spotlight Color</span><input type="color" data-ck="hl" value="#e2a45b"></div>
+          <div class="ww-color-row"><span>Focus Bold-Start Color</span><input type="color" data-ck="bf" value="#0f2437"></div>
+        </div>
+        <div class="ww-df">
+          <button class="ww-btn" id="ww-colors-reset">Reset All Colors</button>
+          <button class="ww-btn pri" id="ww-colors-done">Done</button>
+        </div>
+      </aside>
+      <div id="ww-note-modal">
+        <div class="ww-nm-box">
+          <div style="font-weight:700;font-size:15px;margin-bottom:8px">💬 Highlight &amp; Comment</div>
+          <div id="ww-nm-quote" style="font-size:13px;padding:7px 9px;border-radius:7px;color:#111827;max-height:80px;overflow:auto"></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px">
+            <span>Highlight color:</span><input type="color" id="ww-nm-color" value="#ffe066">
+          </div>
+          <textarea id="ww-nm-input" placeholder="Write your comment, question, or reflection here…"></textarea>
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button class="ww-btn" id="ww-nm-del" style="margin-right:auto;color:#b91c1c">Delete</button>
+            <button class="ww-btn" id="ww-nm-cancel">Cancel</button>
+            <button class="ww-btn pri" id="ww-nm-save">Save Note</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+
+    // Popover handlers
+    document.querySelectorAll('#ww-hl-pop .sw').forEach(b => {
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.addEventListener('click', () => createHighlightFromSelection(b.dataset.col, false));
+    });
+    document.getElementById('ww-hl-custom').addEventListener('change', e => createHighlightFromSelection(e.target.value, false));
+    document.getElementById('ww-hl-note').addEventListener('mousedown', e => e.preventDefault());
+    document.getElementById('ww-hl-note').addEventListener('click', () => createHighlightFromSelection(document.getElementById('ww-hl-custom').value || '#ffe066', true));
+
+    // Selection listeners
+    document.addEventListener('mouseup', () => setTimeout(showSelectionPopover, 20));
+    document.addEventListener('touchend', () => setTimeout(showSelectionPopover, 120));
+    document.addEventListener('mousedown', e => {
+      if (!e.target.closest('#ww-hl-pop')) hidePopover();
+    });
+
+    // Click existing highlight to edit comment/color
+    document.addEventListener('click', e => {
+      const m = e.target.closest('mark.ww-hl');
+      if (m && m.dataset.nid) { e.stopPropagation(); openNoteModal(m.dataset.nid); }
+    });
+
+    // Note modal handlers
+    document.getElementById('ww-nm-save').addEventListener('click', saveNoteModal);
+    document.getElementById('ww-nm-cancel').addEventListener('click', () => document.getElementById('ww-note-modal').classList.remove('open'));
+    document.getElementById('ww-nm-del').addEventListener('click', () => deleteNote(editingNoteId));
+
+    // Drawers
+    const closeDrawers = () => {
+      document.getElementById('ww-drawer-bg').classList.remove('open');
+      document.getElementById('ww-notes-drawer').classList.remove('open');
+      document.getElementById('ww-colors-drawer').classList.remove('open');
+    };
+    document.getElementById('ww-drawer-bg').addEventListener('click', closeDrawers);
+    document.getElementById('ww-notes-close').addEventListener('click', closeDrawers);
+    document.getElementById('ww-colors-close').addEventListener('click', closeDrawers);
+    document.getElementById('ww-colors-done').addEventListener('click', closeDrawers);
+
+    document.getElementById('ww-notes-exp').addEventListener('click', exportNotesMarkdown);
+    document.getElementById('ww-notes-clr').addEventListener('click', () => {
+      if (!notes.length) return;
+      if (confirm('Clear all saved highlights and comments?')) {
+        notes = []; saveJSON(NOTES_KEY, notes);
+        document.querySelectorAll('mark.ww-hl').forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+        renderNotesDrawer();
+      }
+    });
+    document.getElementById('ww-notes-body').addEventListener('click', e => {
+      const ed = e.target.closest('[data-edit]');
+      if (ed) { openNoteModal(ed.dataset.edit); return; }
+      const dl = e.target.closest('[data-del]');
+      if (dl) { deleteNote(dl.dataset.del); return; }
+      const jp = e.target.closest('[data-jump]');
+      if (jp) {
+        const m = document.querySelector(`mark.ww-hl[data-nid="${jp.dataset.jump}"]`);
+        if (m) { closeDrawers(); m.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        else toast('Open that chapter to view this highlight', 1800);
+      }
+    });
+
+    // Color inputs
+    document.querySelectorAll('#ww-colors-drawer input[data-ck]').forEach(inp => {
+      const k = inp.dataset.ck;
+      if (customColors[k]) inp.value = customColors[k];
+      inp.addEventListener('input', () => {
+        customColors[k] = inp.value;
+        saveJSON(COLOR_KEY, customColors);
+        applyCustomColors();
+      });
+    });
+    document.getElementById('ww-colors-reset').addEventListener('click', () => {
+      customColors = {};
+      saveJSON(COLOR_KEY, customColors);
+      applyCustomColors();
+      toast('Colors reset to theme defaults', 1500);
+    });
+
+    // Language select
+    const lsel = document.getElementById('ww-lang-sel');
+    lsel.value = currentLang;
+    lsel.addEventListener('change', () => translateRoot(lsel.value));
+  }
+
+  window.WWStudio = {
+    LANGS,
+    init(options) {
+      cfg = options || {};
+      notes = loadJSON(NOTES_KEY, []);
+      customColors = loadJSON(COLOR_KEY, {});
+      try { currentLang = localStorage.getItem(LANG_KEY) || 'en'; } catch (e) { currentLang = 'en'; }
+      injectStyles();
+      buildOverlays();
+      applyCustomColors();
+      renderNotesDrawer();
+      reapplyHighlights();
+      if (currentLang !== 'en') {
+        const lsel = document.getElementById('ww-lang-sel');
+        if (lsel) lsel.value = currentLang;
+        setTimeout(() => translateRoot(currentLang), 250);
+      }
+    },
+    openNotes() {
+      renderNotesDrawer();
+      document.getElementById('ww-drawer-bg').classList.add('open');
+      document.getElementById('ww-notes-drawer').classList.add('open');
+    },
+    openStudio() {
+      document.getElementById('ww-drawer-bg').classList.add('open');
+      document.getElementById('ww-colors-drawer').classList.add('open');
+    },
+    setLang(code) {
+      const lsel = document.getElementById('ww-lang-sel');
+      if (lsel) lsel.value = code;
+      return translateRoot(code);
+    },
+    getLang() {
+      const meta = LANGS.find(l => l[0] === currentLang) || LANGS[0];
+      return { code: meta[0], name: meta[1], bcp47: meta[2], rtl: meta[3] };
+    },
+    onChapterLoaded() {
+      reapplyHighlights();
+      if (currentLang !== 'en') translateRoot(currentLang);
+    },
+    wrapWordsInSentence,
+    clearWordHighlights,
+    highlightWordAtFraction,
+    highlightWordByCharIndex
+  };
+})();
+
+if (window.WWStudio) {
+  WWStudio.init({
+    rootSelector: '#monograph',
+    scopeId: 'full-monograph',
+    getScopeLabel: () => 'Full Monograph',
+    onLangChange: () => { closeAudioBar(); populateVoices(); }
+  });
 }
 </script>
 </body>
