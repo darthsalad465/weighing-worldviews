@@ -6,7 +6,7 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 
 > **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Every calculation, source, sensitivity grid, and interactive model is published openly for public scrutiny, criticism, and independent replication.
 >
-> **Reader Note on Existential Themes:** This monograph examines deep questions about existence, consciousness, suffering, cosmic scale, the simulation hypothesis (§4.27), and speculative decision-theoretic thought experiments including Pascal’s Wager and a clearly marked yellow warning box on Roko’s Basilisk (§10.16.2). If you are sensitive to existential anxiety or intrusive philosophical thoughts, please read at your own pace and feel free to skip those speculative sections.
+> **Reader Note on Existential Themes:** This monograph examines deep questions about existence, consciousness, suffering, cosmic scale, the simulation hypothesis (§4.27), and speculative decision-theoretic wagers (§10.16). If you are sensitive to existential anxiety or intrusive philosophical thoughts, please read at your own pace and feel free to skip any section that feels heavy.
 
 ---
 

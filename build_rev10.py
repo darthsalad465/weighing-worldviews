@@ -972,10 +972,6 @@ def build():
         make_para(
             "An identical structure arises in simulation ethics (Greene 2020): a “simulation wager” arguing that we should avoid testing the simulation hypothesis lest programmers terminate our universe depends entirely on unverified assumptions about simulator motives (curious programmers might equally reward discovery). Decision-theoretic wagers therefore cannot rescue a low-probability worldview from the public-evidence ledger, though they legitimately remind readers that existential stakes remain a separate, deeply personal dimension of human choice."
         ),
-        make_warning_callout(
-            "Reader Warning — Sensitive Existential Thought Experiment (Roko’s Basilisk).",
-            "This boxed note discusses a speculative internet thought experiment that some readers prone to existential anxiety or intrusive thoughts find unsettling; it may be skipped without missing any core argument of this monograph. Originating on the LessWrong forum in 2010, Roko’s Basilisk imagines a hypothetical future superintelligent AI that retroactively simulates and punishes people who knew of its possibility yet failed to help create it. Philosophically, it is simply a secular, AI-era variant of Pascal’s Wager—and it collapses for two decisive reasons. First, the exact same Many-Gods symmetry applies: for every conceivable future AI that punishes non-contributors, an equally conceivable “anti-basilisk” punishes anyone who helps build a tyrannical AI, canceling the wager to zero. Second, under standard causal decision theory, simulating a copy in the future cannot causally alter the present, giving rational agents no reason to submit to acausal blackmail."
-        ),
         make_callout(
             "Finding.",
             "Pascal’s Wager addresses practical action under infinite stakes, not epistemic truth. Inside a multi-tradition probability space where competing exclusive religions hold nearly identical posteriors (~1.2%) alongside a much larger generic-theism share (~9.8%), the Many-Gods Objection renders classical infinite expected-utility dominance mathematically indeterminate."
