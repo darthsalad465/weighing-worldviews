@@ -212,6 +212,37 @@ def main():
         assert not two_dec, f"Decimal percentages left in Abstract or Chapter 11: {two_dec}"
         print(f"[PASS] All {len(rounded_checks)} rounded headlines in the Abstract and Chapter 11 match the exact model outputs; no decimal percentages there.")
 
+        # 5c. The Contents page is a real table of contents field, not typed numbers
+        body_list = list(body)
+        texts = ["".join(t.text or "" for t in el.findall(f".//{W}t")).strip() for el in body_list]
+        i_c = texts.index("Contents")
+        i_rp = texts.index("READING PATHS", i_c)
+        toc_lines = texts[i_c + 1:i_rp]
+        assert len(toc_lines) == 24, f"Contents should list 24 lines, found {len(toc_lines)}"
+        typed = [t for t in toc_lines if re.search(r"\d$", t)]
+        assert not typed, f"Contents lines still carry hand-typed page numbers: {typed}"
+        instrs = [it.text or "" for it in doc.iter(f"{W}instrText")]
+        toc_fields = [s for s in instrs if s.strip().startswith("TOC ")]
+        assert len(toc_fields) == 1 and "\\f" in toc_fields[0], f"Expected one TOC \\f field, found {toc_fields}"
+        toc_instr_paras = [i for i, el in enumerate(body_list)
+                           if any((it.text or "").strip().startswith("TOC ") for it in el.iter(f"{W}instrText"))]
+        assert toc_instr_paras == [i_c + 1], "TOC field does not start on the first Contents line"
+        tc_by_text = {}
+        for el in body_list:
+            for it in el.iter(f"{W}instrText"):
+                m_tc = re.match(r'\s*TC "(.*)" \\l 1\s*$', it.text or "")
+                if m_tc:
+                    ps = el.find(f"{W}pPr/{W}pStyle")
+                    st = ps.attrib.get(f"{W}val", "") if ps is not None else ""
+                    assert st in ("Heading1", "Heading2"), f"TC entry {m_tc.group(1)!r} is not on a heading ({st})"
+                    tc_by_text.setdefault(m_tc.group(1), []).append(el)
+        missing_tc = [t for t in toc_lines if len(tc_by_text.get(t, [])) != 1]
+        extra_tc = [t for t in tc_by_text if t not in toc_lines]
+        assert not missing_tc and not extra_tc, f"Contents/heading mismatch: missing {missing_tc}, extra {extra_tc}"
+        styles_xml = z.read("word/styles.xml").decode("utf-8")
+        assert 'w:styleId="TOC1"' in styles_xml and 'w:styleId="TOC2"' in styles_xml, "Contents paragraph styles missing"
+        print(f"[PASS] Contents is an automatic table of contents: all {len(toc_lines)} lines are tied to exactly one heading each, with no typed page numbers.")
+
         # 6. Check doubled consecutive words in all Revision X sections
         rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
         doubled = []

@@ -25,6 +25,7 @@ Additions in Revision X:
 """
 
 import os
+import re
 import zipfile
 import xml.etree.ElementTree as ET
 from PIL import Image
@@ -567,6 +568,137 @@ def apply_rev11_text_fixes(body):
             raise ValueError(f"Revision XI fix matched {changed} paragraphs, expected {expected}: {old[:70]}")
 
 
+# ---------------------------------------------------------------------------
+# Automatic Contents
+# ---------------------------------------------------------------------------
+# The Contents page used to carry hand-typed page numbers, which went stale
+# whenever the text moved. It is now a real table of contents field:
+#   * every chapter, appendix and front-matter heading gets a hidden TC entry
+#     holding the exact wording shown in the Contents ("1 Introduction",
+#     "Appendix A. Verdicts on individual propositions", ...);
+#   * the Contents list is wrapped in a TOC field that collects those entries
+#     (TOC \f \l "1-1"), so LibreOffice and Word compute the page numbers.
+# TC entries are used instead of the heading styles directly because the
+# chapter headings hold only the bare title (the "CHAPTER 01" label is a
+# separate line) and Appendix I is a level-2 heading. The cached page numbers
+# are left blank so a PDF exported without refreshing the field shows the gap
+# instead of silently wrong numbers. export_pdf.py refreshes and checks it.
+
+CONTENTS_FIELD_INSTR = ' TOC \\f \\l "1-1" \\h \\z '
+CONTENTS_TC_STYLE = "TOCPageNumber"
+
+
+def _field_runs(instr, dirty=False):
+    """Return (begin, instr, separate_or_None) runs for a complex field."""
+    r1 = ET.Element(w("r"))
+    fc = ET.SubElement(r1, w("fldChar"))
+    fc.set(w("fldCharType"), "begin")
+    if dirty:
+        fc.set(w("dirty"), "true")
+    r2 = ET.Element(w("r"))
+    it = ET.SubElement(r2, w("instrText"))
+    it.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    it.text = instr
+    return r1, r2
+
+
+def _fld_char_run(kind):
+    r = ET.Element(w("r"))
+    ET.SubElement(r, w("fldChar")).set(w("fldCharType"), kind)
+    return r
+
+
+def contents_entry_heading(entry):
+    """Map a Contents line to (heading style, heading text) in the body."""
+    if entry.startswith("Appendix I."):
+        return "Heading2", entry
+    m_ch = re.match(r"(\d+) (.*)", entry)
+    if m_ch:
+        return "Heading1", m_ch.group(2)
+    m_app = re.match(r"Appendix [A-H]\. (.*)", entry)
+    if m_app:
+        return "Heading1", m_app.group(1)
+    return "Heading1", entry
+
+
+def para_style(p):
+    ps = p.find(f"{w('pPr')}/{w('pStyle')}")
+    return ps.get(w("val")) if ps is not None else ""
+
+
+def make_contents_automatic(body):
+    idx_c = next(i for i, el in enumerate(body) if elem_text(el).strip() == "Contents")
+    idx_rp = next(i for i in range(idx_c + 1, len(body)) if elem_text(body[i]).strip() == "READING PATHS")
+    entry_paras = body[idx_c + 1:idx_rp]
+    if len(entry_paras) != 24:
+        raise ValueError(f"Expected 24 Contents lines, found {len(entry_paras)}")
+
+    for p in entry_paras:
+        ts = p.findall(f".//{w('t')}")
+        entry = ts[0].text
+        style, head = contents_entry_heading(entry)
+        hits = [el for el in body[idx_rp + 1:]
+                if el.tag == w("p") and para_style(el) == style and elem_text(el).strip() == head]
+        if len(hits) != 1:
+            raise ValueError(f"Contents line {entry!r}: {len(hits)} matching {style} headings")
+        esc = entry.replace('"', "'")
+        begin, instr = _field_runs(f' TC "{esc}" \\l 1 ')
+        hits[0].extend([begin, instr, _fld_char_run("end")])
+        # Blank cached page number; the paragraph keeps its tab and look.
+        ts[-1].text = ""
+        # Cached result uses the Contents style so Word/LibreOffice keep the look.
+        ppr = p.find(w("pPr"))
+        ps = ET.Element(w("pStyle"))
+        ps.set(w("val"), "TOC1")
+        ppr.insert(0, ps)
+
+    first, last = entry_paras[0], entry_paras[-1]
+    begin, instr = _field_runs(CONTENTS_FIELD_INSTR, dirty=True)
+    pos = list(first).index(first.find(w("pPr"))) + 1
+    for k, r in enumerate([begin, instr, _fld_char_run("separate")]):
+        first.insert(pos + k, r)
+    last.append(_fld_char_run("end"))
+
+
+def add_contents_styles(styles_xml):
+    s = styles_xml.decode("utf-8")
+    if 'w:styleId="TOC1"' in s or 'w:styleId="TOC2"' in s:
+        raise ValueError("styles.xml already has Contents styles")
+    # LibreOffice files TC entries marked \l 1 under its second Contents
+    # level, Word under the first, so both levels get the same look.
+    def toc_para_style(level):
+        return (
+            f'<w:style w:type="paragraph" w:styleId="TOC{level}"><w:name w:val="toc {level}"/>'
+            '<w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:uiPriority w:val="39"/>'
+            '<w:unhideWhenUsed/><w:pPr><w:widowControl/>'
+            '<w:tabs><w:tab w:val="right" w:leader="none" w:pos="9302"/></w:tabs>'
+            '<w:spacing w:before="40" w:after="60" w:line="250" w:lineRule="auto"/>'
+            '<w:ind w:left="0" w:right="0" w:firstLine="0"/></w:pPr>'
+            '<w:rPr><w:rFonts w:ascii="Constantia" w:hAnsi="Constantia"/>'
+            '<w:color w:val="142F48"/><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style>'
+        )
+    toc1 = (
+        toc_para_style(1) + toc_para_style(2) +
+        f'<w:style w:type="character" w:customStyle="1" w:styleId="{CONTENTS_TC_STYLE}">'
+        '<w:name w:val="TOC Page Number"/><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>'
+        '<w:b/><w:color w:val="9B572E"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>'
+    )
+    if "</w:styles>" not in s:
+        raise ValueError("styles.xml has no closing tag")
+    return s.replace("</w:styles>", toc1 + "</w:styles>").encode("utf-8")
+
+
+def add_update_fields_setting(settings_xml):
+    """Ask Word to refresh fields (the Contents) when the file is opened."""
+    s = settings_xml.decode("utf-8")
+    if "<w:updateFields" in s:
+        return settings_xml
+    for anchor in ("<w:hdrShapeDefaults", "<w:footnotePr", "<w:endnotePr", "<w:compat"):
+        if anchor in s:
+            return s.replace(anchor, '<w:updateFields w:val="true"/>' + anchor, 1).encode("utf-8")
+    raise ValueError("No place for updateFields in settings.xml")
+
+
 def build():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         files = {name: zin.read(name) for name in zin.namelist()}
@@ -611,45 +743,21 @@ def build():
     idx_rev = find_idx("NINTH REVISION")
     replace_para_text(body[idx_rev], "NINTH REVISION", "ELEVENTH REVISION")
 
-    # Sync static TOC page numbers to exact 340-page Revision X PDF & add Appendix I
-    toc_updates = {
-        "Authorship and use of this work": "3",
-        "Abstract": "4",
-        "How to read this dissertation": "6",
-        "1 Introduction": "7",
-        "2 The debates this work draws on": "14",
-        "3 Method": "25",
-        "4 Existence, order, mind and value": "36",
-        "5 Christianity: Jesus, the Resurrection and the material evidence": "103",
-        "6 Islam: Muhammad, the Qur’an and the claim of revelation": "128",
-        "7 Judaism, Hindu traditions and Buddhism": "151",
-        "8 Naturalism tested, and the case against theism": "178",
-        "9 Synthesis: combining the evidence and testing the result": "204",
-        "10 Can worldviews be weighed? Objections to the method": "252",
-        "11 Conclusions": "266",
-        "Appendix A. Verdicts on individual propositions": "279",
-        "Appendix B. How the references were checked": "284",
-        "Appendix C. Glossary": "288",
-        "Appendix D. The Shroud of Turin and Eucharistic miracles in detail": "290",
-        "Appendix E. What changed in this revised edition": "297",
-        "Appendix F. The books of the Bible examined": "299",
-        "Appendix G. The same tests applied to every tradition": "306",
-        "Appendix H. Responses to outside reviews": "309",
-        "Bibliography": "326",
-    }
+    # Add the Appendix I line to the Contents. Page numbers are no longer typed
+    # here: make_contents_automatic() turns the whole list into a real table of
+    # contents field that LibreOffice or Word fills in from the headings.
     idx_toc_app_h = None
     for i in range(6, 30):
         ts = body[i].findall(f".//{w('t')}")
-        if len(ts) >= 2 and ts[0].text in toc_updates:
-            ts[-1].text = toc_updates[ts[0].text]
-            if ts[0].text.startswith("Appendix H."):
-                idx_toc_app_h = i
-    if idx_toc_app_h is not None:
-        toc_app_i = copy.deepcopy(body[idx_toc_app_h])
-        ts_i = toc_app_i.findall(f".//{w('t')}")
-        ts_i[0].text = "Appendix I. The Worldview Probability Engine"
-        ts_i[-1].text = "323"
-        body.insert(idx_toc_app_h + 1, toc_app_i)
+        if len(ts) >= 2 and (ts[0].text or "").startswith("Appendix H."):
+            idx_toc_app_h = i
+            break
+    if idx_toc_app_h is None:
+        raise ValueError("Contents line for Appendix H not found")
+    toc_app_i = copy.deepcopy(body[idx_toc_app_h])
+    ts_i = toc_app_i.findall(f".//{w('t')}")
+    ts_i[0].text = "Appendix I. The Worldview Probability Engine"
+    body.insert(idx_toc_app_h + 1, toc_app_i)
 
     idx_rp = find_idx("4.14–4.26")
     replace_para_text(
@@ -1501,6 +1609,11 @@ def build():
 
     # --- REVISION XI REVIEW FIXES (FINAL PASS OVER ALL PARAGRAPHS) ---
     apply_rev11_text_fixes(body)
+
+    # --- AUTOMATIC CONTENTS (TOC FIELD BUILT FROM THE HEADINGS) ---
+    make_contents_automatic(body)
+    files["word/styles.xml"] = add_contents_styles(files["word/styles.xml"])
+    files["word/settings.xml"] = add_update_fields_setting(files["word/settings.xml"])
 
     # 3. Serialize word/document.xml and write Weighing_Worldviews_X.docx
     files["word/document.xml"] = ET.tostring(doc_root, encoding="utf-8", xml_declaration=True)

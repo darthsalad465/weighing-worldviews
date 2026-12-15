@@ -76,7 +76,14 @@ python build_interactive_paper.py
 
 # 7. Run the forensic zero-mistake audit on Weighing_Worldviews_X.docx
 python audit_manuscript.py
+
+# 8. Export the PDF with LibreOffice's own Python. This refreshes the automatic
+#    Contents page, checks every page number against its heading, then writes
+#    Weighing_Worldviews_X.pdf (Windows path shown; see export_pdf.py for others)
+"C:\Program Files\LibreOffice\program\python.exe" export_pdf.py
 ```
+
+The Contents page is an automatic table of contents. A plain LibreOffice export leaves its page numbers blank; either run step 8, or in LibreOffice choose **Tools > Update > Update All** before **File > Export as PDF** (that route gives dotted leader lines instead of the book's plain style).
 
 **Not included:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote, which produced the Revision IX sensitivity grids in §§9.8–9.21 and Appendix H.7–H.8. The book says so where it cites them. `simulation_model.py` reproduces the Revision IX headline values (naturalism 43.90%, perfect theism 18.62%, purposive 35.59%, Nicene 1.23%, any deity 42.39%, biological split 44.27%), but not the deity, biology and joint grids, most rows of Table 45 or the §4.14 existence checks.
 

@@ -88,6 +88,8 @@ def build_interactive_html():
     sec_counter = 0
     in_cover = True
     engine_embedded_in_app_i = False
+    in_word_toc = False
+    toc_done = False
 
     for idx, el in enumerate(body):
         tag = el.tag.split("}")[-1]
@@ -98,11 +100,17 @@ def build_interactive_html():
             style = ps.attrib.get(f"{W}val", "") if ps is not None else ""
             blip = el.find(f".//{A}blip")
 
-            # Skip old static Word TOC lines (between "Contents" and "READING PATHS")
-            if idx == 5 and txt == "Contents":
+            # Skip the Word Contents list (from "Contents" up to "READING PATHS");
+            # the sidebar builds its own table of contents from the headings.
+            if txt == "Contents" and not in_word_toc and toc_done is False:
+                in_word_toc = True
                 continue
-            if 6 <= idx <= 28:
-                continue
+            if in_word_toc:
+                if txt == "READING PATHS":
+                    in_word_toc = False
+                    toc_done = True
+                else:
+                    continue
 
             if blip is not None:
                 rid = blip.attrib.get(f"{R}embed")
