@@ -318,6 +318,7 @@ def section_d(H):
         ("Naturalism (all three)", "naturalism"), ("Purposive family", "purposive"), ("Perfect theism", "perfect_theism"),
         ("Any deity (Q3)", "any_deity_q3"), ("Traditional Buddhism", "buddhism"), ("Judaism together", "judaism"),
         ("Nicene Christianity", "nicene"), ("Islam", "islam"), ("Theistic Vedānta", "vedanta")]]
+    from weight_examples import EXAMPLES
     pain = one["pain"]
     lead = d["share_naturalism_leads_purposive"]
     big = d["share_largest_religion"]
@@ -351,6 +352,7 @@ def section_d(H):
             f"purposive family rises to {pct(pain['at_high']['purposive'])}. The order and mind ratios come next. The historical "
             "judgments barely move the family totals, but those for the Jesus line, Islam and Judaism each change which particular religion is largest.",
             lead_bold="One at a time. "),
+        *(H.make_para(body, lead_bold=label + " ") for label, body in EXAMPLES),
         H.make_para(
             f"To test the ranges together, {d['draws']:,} sets of values were drawn, each judgment independently from a "
             "triangular distribution on the logarithmic scale with its peak at the central value and its ends at the range. "
