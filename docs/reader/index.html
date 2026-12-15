@@ -646,7 +646,7 @@ function clearFocus(root) {
 
 /* ---------- Human Neural Audiobook + Browser Fallback with live sentence highlight ---------- */
 let ttsSents = [], ttsIdx = 0, ttsPlaying = false, ttsPaused = false, ttsVoices = [], ttsGen = 0;
-let neuralAudio = null, neuralCues = null, neuralMode = false, neuralTimer = null, domTotalChars = 1;
+let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, lastWordEl = null, domTotalChars = 1;
 const cueCache = {};
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
 const fmtTime = sec => {
@@ -753,6 +753,7 @@ async function fetchChapterCues(cid) {
   } catch (e) { cueCache[cid] = null; return null; }
 }
 function sentToNeuralTime(i) {
+  if (neuralTimeline && neuralTimeline.sentTimes[i] != null) return neuralTimeline.sentTimes[i];
   if (!neuralCues || !ttsSents[i]) return 0;
   const targetC = (ttsSents[i]._c0 / domTotalChars) * neuralCues.totalChars;
   const cues = neuralCues.cues;
@@ -770,6 +771,30 @@ function syncNeuralHighlight() {
   const t = neuralAudio.currentTime;
   const dur = neuralAudio.duration || neuralCues.duration || 0;
   $('#astat').textContent = fmtTime(t) + ' / ' + fmtTime(dur);
+
+  if (neuralTimeline && window.WWStudio) {
+    const hit = WWStudio.findTimelineAt(neuralTimeline, t);
+    if (!hit) return;
+    const dom = hit.dom;
+    if (dom.sentIdx !== ttsIdx) {
+      ttsSents.forEach(s => s.classList.remove('speaking'));
+      ttsIdx = dom.sentIdx;
+      dom.sentEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (st.focus) {
+      dom.sentEl.classList.remove('speaking');
+      if (lastWordEl !== dom.el) {
+        if (lastWordEl) lastWordEl.classList.remove('speaking');
+        dom.el.classList.add('speaking');
+        lastWordEl = dom.el;
+      }
+    } else {
+      if (lastWordEl) { lastWordEl.classList.remove('speaking'); lastWordEl = null; }
+      dom.sentEl.classList.add('speaking');
+    }
+    return;
+  }
+
   const cues = neuralCues.cues;
   let cue = cues[cues.length - 1];
   for (let k = 0; k < cues.length; k++) {
@@ -840,7 +865,7 @@ function stopTTS(hideBar) {
   ttsGen++; ttsPlaying = false; ttsPaused = false;
   if (neuralTimer) { clearInterval(neuralTimer); neuralTimer = null; }
   if (neuralAudio) { try { neuralAudio.pause(); neuralAudio.src = ''; } catch (e) {} neuralAudio = null; }
-  neuralMode = false; neuralCues = null;
+  neuralMode = false; neuralCues = null; neuralTimeline = null; lastWordEl = null;
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   ttsSents.forEach(s => s.classList.remove('speaking'));
   $('#aplay').textContent = '▶ Play';
@@ -866,6 +891,8 @@ $('#blisten').addEventListener('click', async () => {
   if (cues && cues.cues && cues.cues.length) {
     neuralMode = true;
     neuralCues = cues;
+    lastWordEl = null;
+    neuralTimeline = (cues.words && cues.words.length && window.WWStudio) ? WWStudio.buildWordTimeline(ttsSents, cues.words) : null;
     $('#avoice').hidden = true;
     $('#abadge').hidden = false;
     $('#abadge').textContent = '🎙 ' + (cues.voice || 'Neural Audio');
@@ -876,10 +903,10 @@ $('#blisten').addEventListener('click', async () => {
     neuralAudio.addEventListener('ended', () => {
       ttsPlaying = false; ttsPaused = false; $('#aplay').textContent = '▶ Play'; $('#astat').textContent = 'Done';
     });
-    neuralTimer = setInterval(() => { if (ttsPlaying && !ttsPaused) syncNeuralHighlight(); }, 90);
+    neuralTimer = setInterval(() => { if (ttsPlaying && !ttsPaused) syncNeuralHighlight(); }, 45);
     speakAt(startIdx);
   } else {
-    neuralMode = false; neuralCues = null;
+    neuralMode = false; neuralCues = null; neuralTimeline = null;
     $('#abadge').hidden = true;
     $('#avoice').hidden = false;
     speakAt(startIdx);
@@ -916,8 +943,14 @@ $('#arate').addEventListener('change', () => {
 $('#avoice').addEventListener('change', () => { const v = ttsVoices[+$('#avoice').value || 0]; if (v) { st.voice = v.name; save(); } if (ttsPlaying && !neuralMode) speakAt(ttsIdx); });
 art.addEventListener('click', e => {
   if ($('#audiobar').hidden) return;
+  if (e.target.closest('a,mark.ww-hl')) return;
+  const w = e.target.closest('.tts-w');
+  if (neuralMode && neuralAudio && w && w._t0 !== undefined) {
+    neuralAudio.currentTime = w._t0; ttsPlaying = true; ttsPaused = false;
+    neuralAudio.play().catch(() => {}); $('#aplay').textContent = '⏸ Pause'; syncNeuralHighlight(); return;
+  }
   const sp = e.target.closest('.tts-s');
-  if (sp && !e.target.closest('a')) { speakAt(+sp.dataset.ti); }
+  if (sp) { speakAt(+sp.dataset.ti); }
 });
 
 /* ---------- lightbox ---------- */

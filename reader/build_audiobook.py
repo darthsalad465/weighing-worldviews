@@ -1,16 +1,16 @@
 """
 Generates human-sounding Neural Audiobook narration (.mp3) AND exact
-character-aligned sentence timing cues (.json) for Weighing Worldviews chapters
-using Microsoft's Neural TTS (en-US-AndrewNeural via edge-tts).
+millisecond word-level timestamps (.json) for Weighing Worldviews chapters
+using Microsoft's Neural TTS (en-US-AndrewNeural via edge-tts, WordBoundary mode).
 
 Output per chapter in docs/reader/audio/:
   - cXX.mp3   : Crisp 32kbps mono human neural narration (fast mobile streaming)
-  - cXX.json  : Compact timing cues {cid, voice, duration, totalChars, cues: [[t0,t1,c0,c1], ...]}
+  - cXX.json  : Exact word-level timestamps:
+                {cid, voice, duration, totalChars, words: [[t0, t1, word], ...], cues: [[t0, t1, c0, c1], ...]}
   - manifest.json : List of chapters with neural audio available
 
 Usage:
-  python reader/build_audiobook.py c00 c01 c02 c03 c13
-  python reader/build_audiobook.py --all
+  python reader/build_audiobook.py guide c00 c01 c02 c03 c13 c22 --force
 """
 
 import asyncio
@@ -104,33 +104,50 @@ def extract_guide_sentences():
     html = open(guide_path, encoding="utf-8").read()
     m = re.search(r'<main class="wrap" id="guide-root">(.*?)</main>', html, re.S)
     body = m.group(1) if m else html
-    # Remove cover links and figcaptions (matching wrapSents() in guide.html)
     body = re.sub(r'<div class="cover-links">.*?</div>', '', body, flags=re.S)
     body = re.sub(r'<figcaption>.*?</figcaption>', '', body, flags=re.S)
+    body = re.sub(r'<div class="art-plate">.*?</div>', '', body, flags=re.S)
+
     class GuideExtractor(HTMLParser):
         BLOCK_TAGS = {"h1", "h2", "p", "li"}
         BLOCK_CLASSES = {"callout", "warn-box"}
-        SKIP_TAGS = {"script", "style", "code", "button"}
+        SKIP_TAGS = {"script", "style", "button"}
+
         def __init__(self):
             super().__init__()
-            self.skip = 0; self.in_b = 0; self.cur = []; self.blocks = []
+            self.skip = []
+            self.blk = []
+            self.cur = []
+            self.blocks = []
+
         def handle_starttag(self, tag, attrs):
             cls = set(dict(attrs).get("class", "").split())
-            if tag in self.SKIP_TAGS: self.skip += 1; return
+            if self.skip:
+                self.skip.append(tag); return
+            if tag in self.SKIP_TAGS:
+                self.skip.append(tag); return
             if tag in self.BLOCK_TAGS or (cls & self.BLOCK_CLASSES):
-                if self.cur: self._flush()
-                self.in_b += 1
+                if self.cur:
+                    self._flush()
+                self.blk.append(tag)
+
         def handle_endtag(self, tag):
-            if tag in self.SKIP_TAGS and self.skip > 0: self.skip -= 1; return
-            if tag in self.BLOCK_TAGS or tag == "div":
-                if self.cur: self._flush()
-                if self.in_b > 0: self.in_b -= 1
+            if self.skip:
+                self.skip.pop(); return
+            if self.blk and tag == self.blk[-1]:
+                self._flush()
+                self.blk.pop()
+
         def handle_data(self, data):
-            if self.skip == 0 and self.in_b > 0: self.cur.append(data)
+            if not self.skip and self.blk:
+                self.cur.append(data)
+
         def _flush(self):
             t = re.sub(r"\s+", " ", "".join(self.cur)).strip()
             self.cur = []
-            if len(t) > 1: self.blocks.append(t)
+            if len(t) > 1:
+                self.blocks.append(t)
+
     ge = GuideExtractor()
     ge.feed(body)
     ge._flush()
@@ -167,21 +184,23 @@ async def synth_batch(text, retries=4):
     last_err = None
     for attempt in range(retries):
         try:
-            comm = edge_tts.Communicate(text, VOICE, rate=RATE)
+            comm = edge_tts.Communicate(text, VOICE, rate=RATE, boundary="WordBoundary")
             audio = bytearray()
+            words = []
             last_end = 0.0
             async for ev in comm.stream():
                 if ev["type"] == "audio":
                     audio.extend(ev["data"])
-                elif ev["type"] in ("WordBoundary", "SentenceBoundary"):
-                    end = (ev["offset"] + ev["duration"]) / 1e7
-                    if end > last_end:
-                        last_end = end
+                elif ev["type"] == "WordBoundary":
+                    t0 = ev["offset"] / 1e7
+                    t1 = (ev["offset"] + ev["duration"]) / 1e7
+                    words.append((t0, t1, ev["text"]))
+                    if t1 > last_end:
+                        last_end = t1
             if not audio:
                 raise RuntimeError("Empty audio returned")
-            # Estimate duration if boundaries absent (48kbps default = 6000 B/s)
             dur = last_end if last_end > 0.1 else (len(audio) / 6000.0)
-            return bytes(audio), dur
+            return bytes(audio), dur, words
         except Exception as e:
             last_err = e
             await asyncio.sleep(1.5 * (attempt + 1))
@@ -189,7 +208,6 @@ async def synth_batch(text, retries=4):
 
 
 def get_mp3_duration(path):
-    """Exact duration via ffprobe if available."""
     try:
         out = subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -209,7 +227,6 @@ async def synth_chapter(cid):
         print(f"[{cid}] No readable text, skipping.")
         return
 
-    # Group into small ~1400-char batches for tight timing accuracy & reliable streaming
     batches = []
     cur_batch, cur_len = [], 0
     char_cursor = 0
@@ -229,31 +246,33 @@ async def synth_chapter(cid):
 
     total_chars = char_cursor
 
-    # Synthesize batches with bounded concurrency (5 workers)
     sem = asyncio.Semaphore(5)
     async def run_one(bi, batch):
         text = " ".join(sp for _, sp, _, _ in batch)
         async with sem:
-            data, dur = await synth_batch(text)
-            return bi, batch, data, dur
+            data, dur, wlist = await synth_batch(text)
+            return bi, batch, data, dur, wlist
 
     results = await asyncio.gather(*(run_one(i, b) for i, b in enumerate(batches)))
     results.sort(key=lambda x: x[0])
 
-    # Concatenate raw MP3s via temp files and re-encode cleanly to 32kbps mono 24kHz
     cues = []
+    all_words = []
     time_offset = 0.0
     with tempfile.TemporaryDirectory() as tmp:
         list_file = os.path.join(tmp, "concat.txt")
         lines = []
-        for bi, batch, data, est_dur in results:
+        for bi, batch, data, est_dur, wlist in results:
             seg_path = os.path.join(tmp, f"seg_{bi:04d}.mp3")
             with open(seg_path, "wb") as sf:
                 sf.write(data)
             real_dur = get_mp3_duration(seg_path) or est_dur
             lines.append(f"file '{seg_path.replace(os.sep, '/')}'\n")
 
-            # Proportional sentence timing inside this ~50-sec batch (tight & drift-free)
+            # Record exact millisecond WordBoundary timestamps shifted by exact MP3 segment offset!
+            for wt0, wt1, wtxt in wlist:
+                all_words.append([round(time_offset + wt0, 2), round(time_offset + wt1, 2), wtxt])
+
             total_sp = max(1, sum(len(sp) for _, sp, _, _ in batch))
             acc = 0.0
             for _, sp, c0, c1 in batch:
@@ -278,11 +297,13 @@ async def synth_chapter(cid):
             "voice": VOICE_LABEL,
             "duration": round(final_dur, 2),
             "totalChars": total_chars,
+            "words": all_words,
             "cues": cues,
         }, f, separators=(",", ":"))
 
     mb = os.path.getsize(mp3_path) / (1024 * 1024)
-    print(f"[{cid}] OK: {len(sents)} sentences | {final_dur/60:.1f} min | {mb:.2f} MB")
+    jkb = os.path.getsize(json_path) / 1024
+    print(f"[{cid}] OK: {len(all_words)} exact words | {final_dur/60:.1f} min | {mb:.2f} MB mp3 | {jkb:.0f} KB json")
 
 
 def write_manifest():
@@ -293,8 +314,9 @@ def write_manifest():
 
 
 async def main():
-    args = sys.argv[1:]
-    if not args or "--all" in args:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    force = "--force" in sys.argv[1:]
+    if not args or "--all" in sys.argv[1:]:
         targets = sorted(f[:-5] for f in os.listdir(CH_DIR) if f.endswith(".json") and f != "c23.json")
     else:
         targets = args
@@ -302,7 +324,7 @@ async def main():
     for cid in targets:
         mp3_path = os.path.join(AUDIO_DIR, f"{cid}.mp3")
         json_path = os.path.join(AUDIO_DIR, f"{cid}.json")
-        if os.path.exists(mp3_path) and os.path.exists(json_path) and "--force" not in args:
+        if os.path.exists(mp3_path) and os.path.exists(json_path) and not force:
             print(f"[{cid}] Already exists, skipping.")
             continue
         await synth_chapter(cid)

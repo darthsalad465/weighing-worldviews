@@ -557,6 +557,77 @@
     words.forEach((w, i) => w.classList.toggle('speaking', i === pick));
   }
 
+  /* ---------- 5B. EXACT MILLISECOND WORD-BOUNDARY ALIGNER ---------- */
+  function normW(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function buildWordTimeline(sentEls, audioWords) {
+    if (!sentEls || !sentEls.length || !audioWords || !audioWords.length) return null;
+    const domWords = [];
+    for (let si = 0; si < sentEls.length; si++) {
+      const ws = wrapWordsInSentence(sentEls[si]);
+      for (const wEl of ws) {
+        const nw = normW(wEl.textContent);
+        if (nw) domWords.push({ el: wEl, sentEl: sentEls[si], sentIdx: si, norm: nw });
+      }
+    }
+    if (!domWords.length) return null;
+
+    const timeline = [];
+    const sentTimes = new Array(sentEls.length).fill(null);
+    let di = 0;
+    const nDom = domWords.length;
+
+    for (let ai = 0; ai < audioWords.length; ai++) {
+      const [t0, t1, wtxt] = audioWords[ai];
+      const an = normW(wtxt);
+      if (!an) continue;
+      let matchIdx = -1;
+      const lim = Math.min(nDom - 1, di + 12);
+      // Pass 1: exact match in lookahead window
+      for (let j = di; j <= lim; j++) {
+        if (domWords[j].norm === an) { matchIdx = j; break; }
+      }
+      // Pass 2: prefix / substring match for hyphenated or punctuation-joined tokens
+      if (matchIdx < 0 && an.length >= 2) {
+        for (let j = di; j <= Math.min(nDom - 1, di + 8); j++) {
+          const dn = domWords[j].norm;
+          if (dn.includes(an) || an.includes(dn)) { matchIdx = j; break; }
+        }
+      }
+      let dom;
+      if (matchIdx >= 0) {
+        dom = domWords[matchIdx];
+        di = matchIdx + 1;
+      } else {
+        dom = domWords[Math.min(di, nDom - 1)];
+      }
+      if (dom.el._t0 === undefined) dom.el._t0 = t0;
+      if (sentTimes[dom.sentIdx] === null) sentTimes[dom.sentIdx] = t0;
+      timeline.push({ t0, t1, dom });
+    }
+    // Fill any unmapped sentence start times from nearest neighbor
+    let lastT = 0;
+    for (let i = 0; i < sentTimes.length; i++) {
+      if (sentTimes[i] === null) sentTimes[i] = lastT;
+      else lastT = sentTimes[i];
+    }
+    return { timeline, sentTimes };
+  }
+
+  function findTimelineAt(tlObj, t) {
+    if (!tlObj || !tlObj.timeline.length) return null;
+    const arr = tlObj.timeline;
+    const target = t + 0.04; // slight 40ms lookahead matches perceptual audio onset
+    let lo = 0, hi = arr.length - 1, best = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (arr[mid].t0 <= target) { best = mid; lo = mid + 1; }
+      else hi = mid - 1;
+    }
+    return arr[best];
+  }
+
   /* ---------- 6. BUILD FLOATING UI OVERLAYS ---------- */
   function buildOverlays() {
     if (document.getElementById('ww-hl-pop')) return;
@@ -744,6 +815,8 @@
     wrapWordsInSentence,
     clearWordHighlights,
     highlightWordAtFraction,
-    highlightWordByCharIndex
+    highlightWordByCharIndex,
+    buildWordTimeline,
+    findTimelineAt
   };
 })();

@@ -633,8 +633,8 @@ if (localStorage.getItem('ww-book-focus') === '1') toggleFocusReading();
 // --- HUMAN NEURAL AUDIOBOOK + BROWSER FALLBACK WITH LIVE SENTENCE HIGHLIGHTING ---
 let audioBlocks = [], blkIdx = 0, curSents = [], sentIdx = 0, curWrappedBlk = null;
 let audioPlaying = false, audioPaused = false, audioVoices = [], audioGen = 0;
-let neuralAudio = null, neuralCues = null, neuralMode = false, neuralTimer = null;
-let chapBlocks = [], chapTotalChars = 1;
+let neuralAudio = null, neuralCues = null, neuralTimeline = null, neuralMode = false, neuralTimer = null, lastWordEl = null;
+let chapBlocks = [], chapSents = [], chapTotalChars = 1;
 const bookCueCache = {{}};
 const normLen = s => (s.toLowerCase().replace(/[^a-z0-9]/g, '').length || 1);
 const fmtTime = sec => {{
@@ -770,10 +770,34 @@ function neuralCharToTime(targetC) {{
   return 0;
 }}
 function syncBookNeuralHighlight() {{
-  if (!neuralMode || !neuralAudio || !neuralCues || !chapBlocks.length) return;
+  if (!neuralMode || !neuralAudio || !neuralCues) return;
   const t = neuralAudio.currentTime;
   const dur = neuralAudio.duration || neuralCues.duration || 0;
   document.getElementById('ab-stat').textContent = fmtTime(t) + ' / ' + fmtTime(dur);
+
+  if (neuralTimeline && window.WWStudio) {{
+    const hit = WWStudio.findTimelineAt(neuralTimeline, t);
+    if (!hit) return;
+    const dom = hit.dom;
+    if (dom.sentIdx !== sentIdx) {{
+      chapSents.forEach(s => s.classList.remove('speaking'));
+      sentIdx = dom.sentIdx;
+      dom.sentEl.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
+    }}
+    if (focusOn) {{
+      dom.sentEl.classList.remove('speaking');
+      if (lastWordEl !== dom.el) {{
+        if (lastWordEl) lastWordEl.classList.remove('speaking');
+        dom.el.classList.add('speaking');
+        lastWordEl = dom.el;
+      }}
+    }} else {{
+      if (lastWordEl) {{ lastWordEl.classList.remove('speaking'); lastWordEl = null; }}
+      dom.sentEl.classList.add('speaking');
+    }}
+    return;
+  }}
+  if (!chapBlocks.length) return;
   const cues = neuralCues.cues;
   let cue = cues[cues.length - 1];
   for (let k = 0; k < cues.length; k++) {{
@@ -865,14 +889,41 @@ async function toggleAudioBar() {{
   const isEn = !window.WWStudio || WWStudio.getLang().code === 'en';
   const cues = (isEn && rng) ? await fetchBookCues(rng.cid) : null;
   if (cues && cues.cues && cues.cues.length) {{
-    neuralMode = true; neuralCues = cues;
-    chapBlocks = []; let acc = 0;
+    neuralMode = true; neuralCues = cues; lastWordEl = null;
+    chapBlocks = []; chapSents = []; let acc = 0;
+    let startSentIdx = 0;
     for (let i = rng.start; i < rng.end; i++) {{
-      const n = normLen(audioBlocks[i].textContent);
-      chapBlocks.push({{ el: audioBlocks[i], globalIdx: i, c0: acc, c1: acc + n }});
+      const el = audioBlocks[i];
+      const n = normLen(el.textContent);
+      chapBlocks.push({{ el, globalIdx: i, c0: acc, c1: acc + n }});
       acc += n;
+      if (i === blkIdx) startSentIdx = chapSents.length;
+      if (cues.words && cues.words.length) {{
+        // Wrap chapter block sentences cleanly for exact word-boundary alignment
+        if (el.dataset.bfDone) {{
+          el.querySelectorAll('span.bf').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+          el.normalize(); delete el.dataset.bfDone;
+        }}
+        const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {{
+          acceptNode(nd) {{ if (!nd.data.trim() || nd.parentElement.closest('code,script,style,button,.tts-s')) return NodeFilter.FILTER_REJECT; return NodeFilter.FILTER_ACCEPT; }}
+        }});
+        const tns = []; while (w.nextNode()) tns.push(w.currentNode);
+        for (const tn of tns) {{
+          const segs = tn.data.match(/[^.!?]+(?:[.!?]+["”’)\\]]*|$)/g);
+          if (!segs) continue;
+          const frag = document.createDocumentFragment();
+          for (const s of segs) {{
+            if (!s.trim()) {{ frag.append(document.createTextNode(s)); continue; }}
+            const sp = document.createElement('span'); sp.className = 'tts-s'; sp.textContent = s;
+            frag.append(sp); chapSents.push(sp);
+          }}
+          tn.replaceWith(frag);
+        }}
+        if (focusOn) applyFocusEl(el);
+      }}
     }}
     chapTotalChars = Math.max(1, acc);
+    neuralTimeline = (cues.words && cues.words.length && window.WWStudio) ? WWStudio.buildWordTimeline(chapSents, cues.words) : null;
     const startBlk = chapBlocks.find(b => b.globalIdx === blkIdx) || chapBlocks[0];
     document.getElementById('ab-voice').style.display = 'none';
     const badge = document.getElementById('ab-badge');
@@ -881,20 +932,20 @@ async function toggleAudioBar() {{
     neuralAudio = new Audio('reader/audio/' + rng.cid + '.mp3');
     neuralAudio.preload = 'auto';
     neuralAudio.playbackRate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
-    neuralAudio.currentTime = neuralCharToTime(startBlk.c0);
+    neuralAudio.currentTime = (neuralTimeline && neuralTimeline.sentTimes[startSentIdx] != null) ? neuralTimeline.sentTimes[startSentIdx] : neuralCharToTime(startBlk.c0);
     neuralAudio.addEventListener('timeupdate', syncBookNeuralHighlight);
     neuralAudio.addEventListener('ended', () => {{
       audioPlaying = false; audioPaused = false;
       document.getElementById('ab-play').textContent = '▶ Play';
       document.getElementById('ab-stat').textContent = 'Chapter done';
     }});
-    neuralTimer = setInterval(() => {{ if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }}, 90);
+    neuralTimer = setInterval(() => {{ if (audioPlaying && !audioPaused) syncBookNeuralHighlight(); }}, 45);
     audioPlaying = true; audioPaused = false;
     document.getElementById('ab-play').textContent = '⏸ Pause';
     neuralAudio.play().catch(() => {{}});
     syncBookNeuralHighlight();
   }} else {{
-    neuralMode = false; neuralCues = null;
+    neuralMode = false; neuralCues = null; neuralTimeline = null;
     document.getElementById('ab-badge').style.display = 'none';
     document.getElementById('ab-voice').style.display = '';
     speakCurrent();
@@ -944,7 +995,15 @@ function closeAudioBar() {{
   audioGen++; audioPlaying = false; audioPaused = false;
   if (neuralTimer) {{ clearInterval(neuralTimer); neuralTimer = null; }}
   if (neuralAudio) {{ try {{ neuralAudio.pause(); neuralAudio.src = ''; }} catch (e) {{}} neuralAudio = null; }}
-  neuralMode = false; neuralCues = null;
+  neuralMode = false; neuralCues = null; neuralTimeline = null; lastWordEl = null;
+  if (chapBlocks.length) {{
+    for (const b of chapBlocks) {{
+      b.el.querySelectorAll('.tts-w').forEach(w => w.replaceWith(document.createTextNode(w.textContent)));
+      b.el.querySelectorAll('.tts-s').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+      b.el.normalize();
+    }}
+    chapBlocks = []; chapSents = [];
+  }}
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   unwrapCurrentBlock();
   document.getElementById('audio-bar').classList.remove('open');
