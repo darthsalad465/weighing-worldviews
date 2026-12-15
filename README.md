@@ -23,6 +23,8 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 
 ### Three Separated Ultimate Questions (§9.22, Proportional Residual Allocation)
 
+> **How to read these numbers:** These percentages do **not** claim to be accurate, objective probabilities of truth. They serve strictly as an explicit comparative scale recording what the adversarial AI adjudications and peer reviews argued over and decided under stated assumptions.
+
 | Question | Reference ($h=1.0$) | With Bio Split ($h=0.5$) | 100k MC Median | 10%–90% Band |
 |---|---:|---:|---:|---|
 | **Q1:** Our observable universe was intentionally created | **42.96%** | **44.85%** | 44.81% | `[30.36%, 60.98%]` |
