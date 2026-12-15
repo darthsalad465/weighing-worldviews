@@ -12,7 +12,7 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 
 ## Live Interactive Edition & Documents
 
-- **Unified Interactive Monograph (Full 137,000+ word book + all 12 figures + embedded live 8-tab engine):** [`docs/index.html`](docs/index.html) *(also packaged as `Weighing_Worldviews_X_Interactive.html`)*
+- **Unified Interactive Monograph (Full 139,000+ word book + all 14 figures + embedded live 8-tab engine):** [`docs/index.html`](docs/index.html) *(also packaged as `Weighing_Worldviews_X_Interactive.html`)*
 - **Standalone 8-Tab Worldview Probability Engine (71 graded propositions):** [`docs/engine.html`](docs/engine.html) *(also at `engine/index.html`)*
 - **Print / Typeset PDF Edition:** `Weighing_Worldviews_X.pdf`
 - **Microsoft Word Manuscript:** `Weighing_Worldviews_X.docx`
@@ -39,6 +39,7 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 - **Shannon Log-Odds Bit-Ledger & Epistemic Pareto Frontier (§9.23):** Only **3 of the 10** mutually exclusive metaphysical families sit on the baseline Epistemic Pareto Frontier (**Perfect theism**, **Unsimulated physicalism**, and **Russellian naturalism**). Naturalism and purposive ultimate reality are separated by only **0.25 bits** (a quarter of a coin flip), whereas Perfect theism and Nicene Christianity are separated by **3.93 bits** (~15:1).
 - **Structural Fairness Audit (§10.15):** Stripping away naturalism’s initial prior advantage via an **Equal-9-Families** test drops Naturalism from `43.13%` to **32.00%** right beside Purposive ultimate reality at **30.26%** (`Q3* = 51.68%`).
 - **100,000-Run Monte Carlo Bounds (Appendix I):** Across 100,000 tight independent parameter draws, Q1, Q2, and Q3 cross 50% in **26%–43%** of scenarios and reach dogmatic `>95%` or `<5%` certainty in **0.000%** of runs. Under the wider correlated analysis added in the Eleventh Revision (ρ = 0.55, 100,000 draws), the Q1 10%–90% band widens to roughly **15%–87%** and **2.7%–3.1%** of runs exceed 95%.
+- **Bonus Quantum Simulation Demo — Strictly Extra (Appendix I.4, Table 82, Figure 9):** Added purely for fun and curiosity (not part of the Bayesian or log-odds ledger): a live statevector quantum entanglement benchmark on a home PC ($N = 4$ to $24$ qubits showing the $2^N$ memory wall hitting 256 MB at $N = 24$ and exceeding the atoms in the observable universe by $N \approx 262$) paired with a 100,000-shot CHSH Bell-inequality non-locality test ($S = 2.832 > 2.000$ classical local limit).
 
 ---
 
@@ -56,10 +57,11 @@ python mdl_model.py
 # 3. Extract all 71 Appendix A propositions, run 100,000-draw Monte Carlo, and build Figure 8
 python engine_analysis.py
 
-# 4. Generate all 300-DPI Revision X figures (Figures 1b–1e, 5–7)
+# 4. Generate all 300-DPI Revision X/XI figures (Figures 1b–1e, 5–7, and bonus Figure 9)
 python rev10_figures.py
 python fig1e_human_scale.py
 python fig7_pareto_mdl.py
+python quantum_benchmark.py   # Optional bonus quantum wall & Bell test (Appendix I.4 — strictly extra)
 
 # 5. Build the standalone 8-tab interactive Worldview Probability Engine
 python engine/build_engine.py
