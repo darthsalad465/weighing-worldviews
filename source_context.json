@@ -1,0 +1,2626 @@
+[
+  {
+    "label": "How communities recognize authoritative texts",
+    "rows": [
+      {
+        "title": "Early Christianity — Nicaea I and Constantinople I (325 and 381 CE)",
+        "what": "Nicaea affirmed that the Son is of one substance with the Father; Constantinople reaffirmed Nicene faith and is associated with the fuller creed confessing the Holy Spirit. Their surviving ecclesiastical canons are rules, not lists of biblical books.",
+        "why": "Received as ecumenical doctrinal milestones by Catholic, Eastern Orthodox, Oriental Orthodox, and many Protestant churches. Neither council selected the books of the Bible.",
+        "source": "https://www.newadvent.org/fathers/3801.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Early Christianity — Athanasius, Festal Letter 39 (367 CE)",
+        "what": "The Alexandrian bishop listed the 27 books now in the New Testament; he also distinguished his Old Testament list from other books approved for instruction.",
+        "why": "An Easter letter from Alexandria, not a universal decree. Its Old Testament list is not identical to any of the major later Western lists.",
+        "source": "https://www.newadvent.org/fathers/2806039.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "North African Christianity — Hippo and Carthage (393, 397, and 419 CE)",
+        "what": "African bishops listed the books permitted to be read as divine Scripture in church, including the 27-book New Testament and several Old Testament books later disputed in the West.",
+        "why": "Regional decisions, not universal enactments. The 419 African Code, canon 24, transmits the earlier African rule; do not treat its wording as a surviving verbatim transcript of Hippo or Carthage 397.",
+        "source": "https://www.newadvent.org/fathers/3816.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Roman Catholic Christianity — Florence, Cantate Domino (1442 CE)",
+        "what": "The decree produced in an effort toward union with the Copts enumerated the books it accepted as inspired, including Tobit, Judith, Wisdom, Sirach, Baruch and 1–2 Maccabees.",
+        "why": "An authoritative Catholic conciliar witness before the Reformation; the union context is not evidence that all Coptic or other Eastern Christians adopted the Roman list.",
+        "source": "https://www.papalencyclicals.net/councils/ecum17.htm",
+        "source_label": "papalencyclicals.net"
+      },
+      {
+        "title": "Roman Catholic Christianity — Trent, Session IV (1546 CE)",
+        "what": "In the Reformation era the council reaffirmed the Catholic list, receiving the books in their entirety with all their parts as read in church and contained in the old Latin Vulgate.",
+        "why": "Binding for Roman Catholicism; not a shared decree with Protestant or Orthodox churches, and not the first Catholic list.",
+        "source": "https://www.papalencyclicals.net/councils/trent/the-complete-text.htm",
+        "source_label": "papalencyclicals.net"
+      },
+      {
+        "title": "Reformed Protestant Christianity — Westminster Confession 1.2–3 (1646 CE)",
+        "what": "Lists the books of Scripture and explicitly excludes those it calls the Apocrypha from the canon and from scriptural authority.",
+        "why": "A confessional standard in Presbyterian and some other Reformed churches, not a decree binding all Protestants or a claim that all Protestant Bibles historically omitted those books.",
+        "source": "https://www.opc.org/WCF-WIP.html",
+        "source_label": "opc.org"
+      },
+      {
+        "title": "Eastern Orthodox Christianity — Jerusalem Synod, Confession of Dositheus (1672 CE)",
+        "what": "In response to a confession associated with Cyril Lucaris, Question III affirms as Scripture a number of the disputed books, including Wisdom, Judith, Tobit, Maccabees and Sirach, as well as Susanna and Bel and the Dragon.",
+        "why": "An influential Eastern Orthodox statement that acknowledges variation in earlier reception. It should not be treated as a universal list for all Eastern and Oriental Orthodox churches.",
+        "source": "https://studyorthodoxy.com/fathers/synod-of-jerusalem-1672/confession-of-dositheus",
+        "source_label": "studyorthodoxy.com"
+      },
+      {
+        "title": "Islam — ʿUthmānic standardization (mid-seventh century CE)",
+        "what": "Muslim tradition credits Caliph ʿUthmān with commissioning and distributing exemplars to establish a common written Qur’anic text and limit disputes.",
+        "why": "The resulting consonantal skeleton became the basis of the received Qur’an. It did not specify every vowel or settle every accepted recitation. The traditional account of the commission and the surviving manuscript evidence are distinct.",
+        "source": "https://academic.oup.com/jis/article-abstract/23/1/1/785304",
+        "source_label": "academic.oup.com"
+      },
+      {
+        "title": "Islam — Recognition of Qur’anic readings (tenth century onward)",
+        "what": "Ibn Mujāhid of Baghdad selected seven received recitation traditions in the tenth century. A later scholarly tradition recognized ten.",
+        "why": "The seven gained broad acceptance over time, not by a single universally binding vote. These are transmitted readings of the Qur’an, not seven or ten different canons of books, and the seven readings are not identical to the hadith’s seven aḥruf.",
+        "source": "https://corpuscoranicum.de/en/variants",
+        "source_label": "corpuscoranicum.de"
+      },
+      {
+        "title": "Islam — Sunni and Shiʿi hadith collections",
+        "what": "Medieval Sunni scholars came to privilege a set of six collections, especially al-Bukhārī and Muslim. Twelver Shiʿi scholars came to group four collections compiled in the tenth and eleventh centuries, transmitting reports including those attributed to the Imams.",
+        "why": "These are authoritative collections, not Qur’anic scripture, and their reception did not make every report equally sound. Sunni lists were not always identical. The Twelver Four Books should not be generalized to all Shiʿi traditions; Ismaʿili and Zaydi authorities have their own corpora.",
+        "source": "https://link.springer.com/chapter/10.1007/978-3-030-83582-8_2",
+        "source_label": "link.springer.com"
+      },
+      {
+        "title": "Judaism — Gradual formation of the Hebrew Bible (Tanakh)",
+        "what": "Torah, Prophets and Writings came to be recognized over centuries; surviving Second Temple sources attest multiple authoritative collections rather than a single universally fixed list.",
+        "why": "The twenty-four-book Tanakh became standard in Rabbinic Judaism. Debates associated with Yavneh (Jamnia) do not establish that a single council there closed the whole canon or fixed its wording.",
+        "source": "https://academic.oup.com/yale-scholarship-online/book/29755",
+        "source_label": "academic.oup.com"
+      },
+      {
+        "title": "Judaism — Mishnah and rabbinic authority (c. 200 CE onward)",
+        "what": "The Mishnah, traditionally associated with Judah ha-Nasi, organized teachings and disputes on law and practice. Its study and commentary helped produce the Palestinian and Babylonian Talmuds.",
+        "why": "These texts became central to Rabbinic Judaism, with the Babylonian Talmud especially influential. They are not additions to the Tanakh, and preserving disagreements did not settle every question of law or practice.",
+        "source": "https://doi.org/10.1017/jlr.2023.32",
+        "source_label": "doi.org"
+      },
+      {
+        "title": "Judaism — Masoretic transmission (early medieval period)",
+        "what": "Masoretes preserved an older Hebrew consonantal tradition and supplied notes, vowels and accents to guide accurate copying and reading.",
+        "why": "The Masoretic Text became the standard received Hebrew text in Rabbinic Judaism. This is about transmitting the wording, not choosing which books belonged in the canon; the Dead Sea Scrolls, Septuagint and Samaritan Pentateuch preserve important evidence of earlier textual diversity.",
+        "source": "https://www.cambridge.org/core/books/cambridge-companion-to-the-hebrew-bibleold-testament/texts-titles-and-translations/E2FB15A92E8748D4F6892B7A4494A8D6",
+        "source_label": "cambridge.org"
+      },
+      {
+        "title": "Buddhism — First and Second Councils in the Vinayas",
+        "what": "The First Council narratives portray communal recitation after the Buddha's death; the Second portrays adjudication of monastic conduct at Vesālī, traditionally about a century later.",
+        "why": "These are lineage-preserved accounts, not contemporary minutes. The surviving versions differ and neither event fixes the later Buddhist canons for all schools.",
+        "source": "https://suttacentral.net/pli-tv-kd21",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Buddhism — Pāli Tipiṭaka and Sri Lankan transmission",
+        "what": "Theravāda preserves discipline, discourses, and systematic teachings in Pāli. The Pāli discourses were first written down in Sri Lanka in the first century BCE according to the received history, after oral transmission.",
+        "why": "The Tipiṭaka is authoritative in Theravāda; its writing down was not a decision on which scriptures Chinese or Tibetan communities should accept. Its early discourse parallels preserve both agreement and variation.",
+        "source": "https://academic.oup.com/reference/62340/reference-article-abstract/554137156",
+        "source_label": "academic.oup.com"
+      },
+      {
+        "title": "Buddhism — Chinese and Tibetan collections",
+        "what": "Chinese collections preserve translations from multiple Indian lineages, including early Āgamas and Mahāyāna texts. Tibetan editions distinguish the Kangyur (works received as the Buddha's word) from the Tengyur (translated treatises and commentaries).",
+        "why": "These collections are not merely translations of the Pāli canon. Inclusion and authority depend on the collection and tradition; parallel versions are useful historical comparanda without implying identical wording or equivalent reception.",
+        "source": "https://suttacentral.net/methodology?lang=en",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Hindu traditions — Oral Veda and śruti",
+        "what": "Vedic schools transmitted Sanskrit texts through disciplined oral recitation. The Vedas and their related strata, including Upaniṣads, are traditionally received as śruti, or heard revelation.",
+        "why": "Many Hindu traditions acknowledge the Veda's high formal authority. Preservation by lineages did not establish one central institution, a single interpretation, or a uniform list of texts used in daily practice.",
+        "source": "https://ich.unesco.org/en/RL/tradition-of-vedic-chanting-00062",
+        "source_label": "ich.unesco.org"
+      },
+      {
+        "title": "Hindu traditions — Smṛti, epics, and school or lineage authority",
+        "what": "Epics and other remembered texts, ritual and devotional writings, and teachers' commentaries convey different kinds of authority; the Gītā, within the Mahābhārata, became a major site of differently interpreted teachings.",
+        "why": "The distinction between formal scriptural rank and practical influence matters. Do not assume that the place of the Gītā, a Purāṇa, or a sectarian ritual text is identical across communities, or that a single canon council settled their use.",
+        "source": "https://ignca.gov.in/Asi_data/843.pdf#page=23",
+        "source_label": "ignca.gov.in"
+      },
+      {
+        "title": "Jainism — Valabhī redaction and Śvetāmbara Āgamas",
+        "what": "Śvetāmbara tradition associates the final collecting and writing down of its Āgamas with Devarddhi and Valabhī in Gujarat in roughly the fifth century CE.",
+        "why": "This explains one line of reception, not a pan-Jain decision. Śvetāmbara subtraditions differ on the precise scope of the collection, and Digambaras do not accept the Valabhī recension as the preserved original canon.",
+        "source": "https://jainpedia.org/article/themes/principles/sects/svetambara/devarddhi-gani/",
+        "source_label": "jainpedia.org"
+      },
+      {
+        "title": "Jainism — Digambara transmission",
+        "what": "Digambaras hold that the original Aṅga collection was lost and accord authority to a different body of transmitted works and commentary.",
+        "why": "Ācārāṅga can document Śvetāmbara scriptural reception; it should not be presented as having the same canonical authority for every Jain, even where a teaching such as non-injury is broadly shared.",
+        "source": "https://jainpedia.org/article/themes/principles/sacred-writings/",
+        "source_label": "jainpedia.org"
+      },
+      {
+        "title": "Confucian traditions — Zhu Xi's Four Books and examination reception",
+        "what": "In the twelfth century Zhu Xi selected and commented on the Analects, Mencius, Great Learning, and Doctrine of the Mean. Later examination and education systems extended their institutional reach.",
+        "why": "This was a curricular and interpretive development, not an early act of revelation or a council that determined what every Confucian accepted. The earlier Five Classics remained important.",
+        "source": "https://academic.oup.com/columbia-scholarship-online/book/13988/chapter-abstract/167758296",
+        "source_label": "academic.oup.com"
+      },
+      {
+        "title": "Daoist traditions — Imperial Daozang collections and Ming edition",
+        "what": "Text collections kept by Daoist institutions were also assembled under imperial sponsorship. The surviving Ming repository dates to 1445 and was supplemented in 1607.",
+        "why": "The repository preserves a plurality of lineages, ritual texts, and teachings. Its inclusion decisions should not be read as a universal creed or as evidence that the Daodejing and Zhuangzi represent the totality of Daoist practice.",
+        "source": "https://press.uchicago.edu/ucp/books/book/chicago/T/bo3533948.html",
+        "source_label": "press.uchicago.edu"
+      },
+      {
+        "title": "Sikh — Ādi Granth installed (1604)",
+        "what": "Guru Arjan assembled and installed a collection of hymns at Harmandir Sahib in Amritsar as a foundation for worship.",
+        "why": "Sikh congregation and subsequent communities; first compilation, not when all constituent hymns were written.",
+        "source": "https://new.sgpc.net/sri-guru-granth-sahib/",
+        "source_label": "new.sgpc.net"
+      },
+      {
+        "title": "Sikh — Guru Granth Sahib named enduring Guru (1708, Sikh tradition)",
+        "what": "Guru Gobind Singh ended the line of personal Gurus by recognizing the Granth as Guru; distinguish its early eighteenth-century recension from installation in 1604.",
+        "why": "Central Sikh worship and guidance; subsidiary writings and practice codes do not share the Granth's unique authority as Guru.",
+        "source": "https://new.sgpc.net/ten-guru-sahibs/guru-gobind-singh-sahib/",
+        "source_label": "new.sgpc.net"
+      },
+      {
+        "title": "Zoroastrian — Avesta transmitted, catalogued and partially preserved (Sasanian era, 224–651 CE; later witness)",
+        "what": "Old liturgical compositions survived through oral transmission. Later Pahlavi Dēnkard records a larger Avestan corpus conventionally counted as 21 nasks; surviving Avesta is not the complete list.",
+        "why": "Priestly transmission and community worship; the exact history of writing and collection is uncertain, and a later catalogue does not prove a single canon decree.",
+        "source": "https://www.iranicaonline.org/articles/denkard/",
+        "source_label": "iranicaonline.org"
+      },
+      {
+        "title": "Shinto — Kojiki (712) and Nihon Shoki (720); Engishiki compilation (927)",
+        "what": "Court chronicles recorded myth, origin narratives and lineages; Engishiki codified court ritual procedures, including shrine rites. Different kinds of authority, not one canon formation.",
+        "why": "Imperial court and later shrine, scholarly and public audiences; local practice and shrine traditions are not exhausted by court texts. No universal closure date.",
+        "source": "https://d-museum.kokugakuin.ac.jp/eos/detail/id%3D8613",
+        "source_label": "d-museum.kokugakuin.ac.jp"
+      },
+      {
+        "title": "Latter-day Saints — Book of Mormon published (1830); Doctrine and Covenants accepted (1835)",
+        "what": "Early Latter-day Saints received the Book of Mormon alongside the Bible, then adopted a collected volume of revelations and other materials; subsequent editions altered contents.",
+        "why": "The church that became today's Church of Jesus Christ of Latter-day Saints; shared movement origins do not imply that other Restoration churches accept its exact canon.",
+        "source": "https://www.churchofjesuschrist.org/study/manual/about-the-scriptures/history?lang=eng",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Latter-day Saints — Pearl of Great Price canonized (1880); later revisions",
+        "what": "Originally a mission compilation (1851), then accepted at general conference as a fourth standard work. Standard works are Bible, Book of Mormon, Doctrine and Covenants, Pearl of Great Price.",
+        "why": "The Church of Jesus Christ of Latter-day Saints; 1880 is not a final closure date or publication date of each item.",
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/pgp/introduction?lang=eng",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Bahá’í — Founding revelation (mid-to-late nineteenth century); authorized interpretation; elected institution (since 1963)",
+        "what": "Writings of the Báb and Bahá’u’lláh are foundational; distinguish ‘Abdu’l-Bahá and Shoghi Effendi's authoritative interpretation from the Universal House of Justice's guidance and legislation.",
+        "why": "Bahá’í community; a selected reference library is not an exhaustive closed list, and guidance is not equivalent to a fresh foundational revelation.",
+        "source": "https://www.bahai.org/library/authoritative-texts",
+        "source_label": "bahai.org"
+      },
+      {
+        "title": "Aboriginal Australian traditions — Country-based authority in Dreaming traditions (oral origins undated)",
+        "what": "The desert Jukurrpa example transmits ancestral relationships to Country and moral, practical and spiritual law through community-held narratives; no shared canon-closure event.",
+        "why": "Custodians and authorized audiences vary by Country and community; published public accounts are not substitutes for restricted knowledge or authority to share it.",
+        "source": "https://www.nma.gov.au/exhibitions/yiwarra-kuju-canning-stock-route/artworks/jukurrpa",
+        "source_label": "nma.gov.au"
+      },
+      {
+        "title": "Yoruba Ifá — transmission through practice",
+        "what": "The verse corpus is passed on through training, recitation, and divination. Modern transcription records particular versions; it did not create a closed canon.",
+        "why": "Different diviners and communities preserve variants. A recognized ritual authority is not the same as an independently tested prediction.",
+        "source": "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+        "source_label": "ich.unesco.org"
+      },
+      {
+        "title": "Lakota traditions — testimony, interpretation, and publication",
+        "what": "Black Elk spoke in Lakota through interpretation. Neihardt’s 1932 book and DeMallie’s later publication of fuller interviews preserve different editorial presentations.",
+        "why": "A published account can illuminate one speaker and his community, but neither book is a canon binding all Lakota communities.",
+        "source": "https://www.nebraskapress.unl.edu/bison-books/9780803265646/the-sixth-grandfather/",
+        "source_label": "nebraskapress.unl.edu"
+      },
+      {
+        "title": "Philosophical naturalism — no binding canon",
+        "what": "Authors argue through public criticism and revision rather than a council deciding doctrine. Scientific findings and the philosophical claims built on them have distinct standards of support.",
+        "why": "Influential arguments can be reassessed or rejected. A thinker’s prominence is not evidence that a proposition is true.",
+        "source": "",
+        "source_label": ""
+      }
+    ]
+  },
+  {
+    "label": "Hebrew Bible and Protestant Old Testament",
+    "rows": [
+      {
+        "title": "Genesis",
+        "who": "Anonymous Israelite and Judahite storytellers and editors; traditionally associated with Moses; early readership uncertain.",
+        "what": "Creation, flood, ancestors, and Joseph.",
+        "when": "Layered; final form often placed in the exilic or Persian period.",
+        "where": "Several traditions; final editorial location unknown.",
+        "why": "Relates the beginnings of the world and Israel to promise and covenant.",
+        "role": "Creation and flood stories parallel older Mesopotamian myths. Little weight as history before the patriarchs; its theology of creation is compatible with Chapter 4.",
+        "source": "https://bible.usccb.org/bible/genesis/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Exodus",
+        "who": "Anonymous Torah storytellers and editors; traditionally associated with Moses; Israelite and later Jewish communities.",
+        "what": "Liberation from Egypt, Sinai covenant, and sanctuary.",
+        "when": "Layers from different periods; final form often placed in exilic or Persian times.",
+        "where": "Composition sites uncertain; Egypt and Sinai are narrative settings.",
+        "why": "Grounds communal identity, worship, and law in liberation and covenant.",
+        "role": "No archaeological trace of a large exodus (Section 7.2.4). The slave laws of chapter 21 are weighed in Section 8.8.",
+        "source": "https://bible.usccb.org/bible/exodus/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Leviticus",
+        "who": "Priestly writers and editors; the text addresses Israel through Moses.",
+        "what": "Sacrifice, purity, holiness, and priesthood.",
+        "when": "Older ritual material; priestly compilation often placed around exilic or Persian times.",
+        "where": "Judahite priestly context plausible; exact place unknown; story set at Sinai.",
+        "why": "Regulates worship and describes what living as a holy community requires.",
+        "role": "Ritual and purity law. Moral difficulties in some penalties; no evidential weight either way.",
+        "source": "https://bible.usccb.org/bible/leviticus/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Numbers",
+        "who": "Anonymous Torah writers and editors; Israelite and later Jewish communities.",
+        "what": "Censuses, wilderness journeys, rebellions, and laws.",
+        "when": "Composite; final form commonly placed in the Persian period.",
+        "where": "Editorial site uncertain; story ranges from Sinai to Moab.",
+        "why": "Interprets wilderness testing and prepares Israel for settlement.",
+        "role": "Wilderness narratives with large census figures that critics regard as unhistorical. Small cost to strict inerrancy.",
+        "source": "https://bible.usccb.org/bible/numbers/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Deuteronomy",
+        "who": "Anonymous writers and editors; speeches are attributed within the book to Moses and addressed to Israel.",
+        "what": "Covenant laws, blessings, warnings, and Moses’ final speeches.",
+        "when": "A core often linked to late seventh-century BCE Judah; exilic and later editing.",
+        "where": "Judah likely for an early core; speeches are set east of the Jordan.",
+        "why": "Calls Israel to covenant loyalty and regulates communal worship.",
+        "role": "Commands to destroy the Canaanites (chapter 20) are a moral cost (Section 8.8). Supplies the test of a prophet (18:21-22).",
+        "source": "https://bible.usccb.org/bible/deuteronomy/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Joshua",
+        "who": "Anonymous writers and editors drawing on older traditions; Israelite and Judahite audiences likely.",
+        "what": "Entry into Canaan, conquest traditions, land allocation, and covenant.",
+        "when": "Substantial late monarchic or exilic editing often proposed.",
+        "where": "Judah possible for editing; conquest is set in Canaan.",
+        "why": "Interprets possession of the land through covenant obedience.",
+        "role": "Conquest account largely contradicted by archaeology (Dever 2003). A cost to historical reliability and a moral difficulty.",
+        "source": "https://bible.usccb.org/bible/joshua/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Judges",
+        "who": "Anonymous collectors and editors; Israelite traditions transmitted to later readers.",
+        "what": "Tribal leaders, oppression, deliverance, and civil disorder.",
+        "when": "Older stories; late monarchic or exilic shaping often proposed.",
+        "where": "Editorial site unknown; stories set among Israelite tribes.",
+        "why": "Interprets social disintegration and repeated deliverance; raises questions about leadership.",
+        "role": "Preserves old tribal traditions. Its violent closing chapters are a moral difficulty with little evidential weight.",
+        "source": "https://bible.usccb.org/bible/judges/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Ruth",
+        "who": "Anonymous; likely Jewish readers, exact audience unknown.",
+        "what": "A Moabite widow joins Naomi’s family and becomes David’s ancestor.",
+        "when": "Disputed; a postexilic date is often proposed.",
+        "where": "Composition unknown; narrative moves from Moab to Bethlehem.",
+        "why": "Explores loyalty, kinship, and belonging through a Davidic family story.",
+        "role": "A short story of loyalty with a foreign ancestor of David. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/ruth/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "1 Samuel",
+        "who": "Anonymous collectors and historians; Israelite and Judahite readers.",
+        "what": "Samuel, Saul, origins of kingship, and David’s rise.",
+        "when": "Older sources; late monarchic and exilic editing often proposed.",
+        "where": "Editorial site unknown; narrative set in Israel and Judah.",
+        "why": "Examines prophetic authority and the benefits and dangers of monarchy.",
+        "role": "Rise of Saul and David; some historical memory. Little weight either way.",
+        "source": "https://bible.usccb.org/bible/1samuel/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "2 Samuel",
+        "who": "Same anonymous literary history as 1 Samuel; originally one book.",
+        "what": "David’s reign, covenant, abuses of power, and family crises.",
+        "when": "Older traditions and late monarchic or exilic editing.",
+        "where": "Story centered on Judah and Jerusalem; composition site uncertain.",
+        "why": "Interprets Davidic rule without suppressing the king’s failures.",
+        "role": "Court narrative of David with some historical value. Little weight either way.",
+        "source": "https://bible.usccb.org/bible/1samuel/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "1 Kings",
+        "who": "Anonymous historians and editors drawing on royal traditions and records; Israelite or Judahite readership.",
+        "what": "Solomon, the temple, kingdom division, and Elijah.",
+        "when": "Earlier sources; overall history reached an exilic form in the sixth century BCE.",
+        "where": "Judah or exilic circles possible; precise place unknown.",
+        "why": "Evaluates kings and kingdoms by covenant loyalty and worship.",
+        "role": "Kings of Israel and Judah, partly confirmed by Assyrian records. Supports the general historicity of the monarchy, not its miracles.",
+        "source": "https://bible.usccb.org/bible/1kings/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "2 Kings",
+        "who": "Same anonymous history as 1 Kings; Israelite and Judahite readership.",
+        "what": "Elisha, the fall of Israel and Jerusalem, and exile.",
+        "when": "Exilic form includes events after Jerusalem’s fall, ending with Jehoiachin’s release in about 561 BCE.",
+        "where": "Judah or exilic circles possible; site unknown.",
+        "why": "Offers a theological interpretation of the disasters of both kingdoms.",
+        "role": "Josiah’s reform and the fall of Jerusalem; good external corroboration. Neutral for the Christian case.",
+        "source": "https://bible.usccb.org/bible/1kings/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "1 Chronicles",
+        "who": "Anonymous Chronicler; probably readers in the restored Jewish community.",
+        "what": "Genealogies and David’s reign, especially preparations for temple worship.",
+        "when": "Late Persian or early Hellenistic period often proposed.",
+        "where": "Jerusalem or Judah plausible; not established.",
+        "why": "Retells earlier history around David, worship, and continuity after exile.",
+        "role": "Retells Samuel with idealizing changes. Shows that biblical writers revised earlier sources.",
+        "source": "https://bible.usccb.org/bible/1chronicles/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "2 Chronicles",
+        "who": "Same anonymous Chronicler; originally one work with 1 Chronicles.",
+        "what": "Solomon’s temple, Judah’s kings, exile, and Cyrus’s decree.",
+        "when": "Late Persian or early Hellenistic period often proposed.",
+        "where": "Jerusalem or Judah plausible; not established.",
+        "why": "Presents temple-centered history for a community rebuilding after exile.",
+        "role": "Retells Kings. Same bearing as 1 Chronicles.",
+        "source": "https://bible.usccb.org/bible/1chronicles/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Ezra",
+        "who": "Anonymous compiler using lists, documents, and traditions associated with Ezra; restored Jewish community.",
+        "what": "Return, the rebuilt temple, and Ezra’s Torah reforms.",
+        "when": "Persian-period events; later Persian or early Hellenistic compilation often proposed.",
+        "where": "Judah is the subject; compilation site uncertain.",
+        "why": "Explains restoration through worship, Torah, and community boundaries.",
+        "role": "Return from exile and rebuilding of the Temple. Some historical value; no bearing on the main question.",
+        "source": "https://bible.usccb.org/bible/ezra/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Nehemiah",
+        "who": "Anonymous compiler using material in Nehemiah’s first person; restored Jewish community.",
+        "what": "Jerusalem’s walls, reform, and communal struggles.",
+        "when": "Events mainly fifth century BCE; final editing later and debated.",
+        "where": "Memoir centers on Jerusalem; final compilation site uncertain.",
+        "why": "Recounts civic and religious restoration and explains reform.",
+        "role": "Rebuilding of Jerusalem’s walls. Some historical value; no bearing on the main question.",
+        "source": "https://bible.usccb.org/bible/nehemiah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Esther",
+        "who": "Anonymous Jewish author; Jewish readers; here the Hebrew version.",
+        "what": "Esther and Mordecai avert a massacre; origin of Purim.",
+        "when": "Disputed; late Persian or Hellenistic period often proposed.",
+        "where": "Composition unknown; story set at Susa in Persia.",
+        "why": "Explores Jewish survival under foreign rule and explains Purim.",
+        "role": "A court tale that never names God. Historicity doubted; no evidential weight.",
+        "source": "https://bible.usccb.org/bible/esther/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Job",
+        "who": "Anonymous poet or editor combining prose and verse; original audience unknown.",
+        "what": "An innocent sufferer disputes conventional explanations and encounters God.",
+        "when": "Disputed; exilic or Persian period often proposed for major composition.",
+        "where": "Place unknown; story set in Uz.",
+        "why": "Tests the link between suffering and guilt and the limits of human judgment.",
+        "role": "Rejects the idea that suffering always tracks guilt and leaves God’s reasons hidden. Discussed in Section 8.5.5 (Newsom 2003).",
+        "source": "https://bible.usccb.org/bible/job/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Psalms",
+        "who": "Many poets, singers, and editors; some psalms traditionally linked to David.",
+        "what": "Anthology of prayers, laments, praise, and royal songs.",
+        "when": "Many periods; collected into its final form after the exile.",
+        "where": "Various settings; Jerusalem temple use for some; often uncertain.",
+        "why": "Preserves forms of public and private prayer.",
+        "role": "Psalm 22 is discussed in Chapter 6. Psalm 137 contains a curse on Babylonian infants, a moral difficulty.",
+        "source": "https://bible.usccb.org/bible/psalms/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Proverbs",
+        "who": "Several groups of sages and collectors; many sayings traditionally attributed to Solomon.",
+        "what": "Wisdom instruction and short sayings on character, prudence, and order.",
+        "when": "Collections from different periods; final date uncertain.",
+        "where": "Israelite and Judahite settings; individual origins usually unknown.",
+        "why": "Trains practical and moral judgment.",
+        "role": "Practical wisdom; 22:17-24:22 parallels the Egyptian Instruction of Amenemope (Fox 2009). Shows borrowing, not special revelation.",
+        "source": "https://bible.usccb.org/bible/proverbs/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Ecclesiastes",
+        "who": "An anonymous teacher, Qoheleth, speaking through a Solomonic persona; audience uncertain.",
+        "what": "Reflections on transience, injustice, death, and enjoyment.",
+        "when": "Often dated to the late Persian or early Hellenistic period.",
+        "where": "Judah or Jerusalem plausible; not established.",
+        "why": "Questions confidence that wisdom guarantees lasting gain or justice.",
+        "role": "Doubts any clear afterlife and finds justice absent in this life. Shows the canon includes honest doubt; discussed in Section 5.15.3.",
+        "source": "https://bible.usccb.org/bible/ecclesiastes/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Song of Songs",
+        "who": "Anonymous poets or collector; Solomon is a traditional attribution; audience unknown.",
+        "what": "Dialogues and poems of desire between lovers.",
+        "when": "Dates of individual poems and collection disputed.",
+        "where": "Composition unknown; imagery evokes Israel and nearby lands.",
+        "why": "Celebrates human love; later allegorical readings are distinct from literary purpose.",
+        "role": "Love poetry that never mentions God, later read as allegory. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/songofsongs/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Isaiah",
+        "who": "Eighth-century Isaiah and later prophetic voices and editors; audiences include Judahites and exiles.",
+        "what": "Judgment, the Assyrian crisis, exile, consolation, and restoration.",
+        "when": "Eighth through sixth-century BCE and later material.",
+        "where": "Early Jerusalem setting; later contexts include exile and restored Judah; sites uncertain.",
+        "why": "Calls for trust and justice and offers hope through crisis and restoration.",
+        "role": "Names Cyrus as a contemporary, not as a distant prediction. Chapter 53 is discussed in Chapter 6; 7:14 concerns a sign to Ahaz.",
+        "source": "https://bible.usccb.org/bible/isaiah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Jeremiah",
+        "who": "Jeremiah and later transmitters and editors; Baruch figures as scribe; Judahites and exiles.",
+        "what": "Warnings, Jerusalem’s fall, exile, and a new covenant.",
+        "when": "Late seventh and early sixth-century BCE ministry; editing later.",
+        "where": "Prophet active in Judah; compilation location unknown.",
+        "why": "Interprets national disaster, counsels exiles, and imagines renewal.",
+        "role": "Predicts the Babylonian exile, which was foreseeable at the time. Its 70-year figure is approximate.",
+        "source": "https://bible.usccb.org/bible/jeremiah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Lamentations",
+        "who": "Anonymous poets; traditionally attributed to Jeremiah; mourners after Jerusalem’s fall.",
+        "what": "Five poems of grief and lament for ruined Jerusalem.",
+        "when": "Often linked to the aftermath of the 587/586 BCE destruction.",
+        "where": "Judah or Jerusalem plausible; origins of individual poems uncertain.",
+        "why": "Gives communal expression to grief, protest, guilt, and hope.",
+        "role": "Laments the fall of Jerusalem. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/lamentations/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Ezekiel",
+        "who": "Ezekiel and later transmitters; originally addresses Judahite deportees.",
+        "what": "Visions of judgment, renewed life, and a restored sanctuary.",
+        "when": "Dated oracles about 593–571 BCE; possible later editing.",
+        "where": "The prophet worked among Babylonian exiles; editorial site uncertain.",
+        "why": "Explains Jerusalem’s fall and sustains hope in exile.",
+        "role": "The prophecy against Tyre (chapter 26) is followed by an admission that the siege failed (29:17-20). A cost to the argument from prophecy.",
+        "source": "https://bible.usccb.org/bible/ezekiel/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Daniel",
+        "who": "Anonymous writers and editors using the figure of Daniel; Jewish readers under Hellenistic pressure.",
+        "what": "Court stories and visions, including resurrection.",
+        "when": "Older stories possible; major final visions about 167–164 BCE.",
+        "where": "Judean context likely for final visions; tales set in Babylon and Persia.",
+        "why": "Encourages fidelity under Antiochus IV and offers hope of vindication.",
+        "role": "Its visions are accurate up to the persecution under Antiochus IV and then miss. The clearest case of prophecy written after the events.",
+        "source": "https://bible.usccb.org/bible/daniel/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Hosea",
+        "who": "Hosea and later collectors; northern Israelites are the main early audience.",
+        "what": "Covenant betrayal, judgment, and divine love.",
+        "when": "Eighth-century BCE core with later editing.",
+        "where": "Northern Israel for core preaching; final editorial site unknown.",
+        "why": "Confronts religious infidelity and misdirected alliances while holding out restoration.",
+        "role": "Prophecy against the northern kingdom. Little weight either way.",
+        "source": "https://bible.usccb.org/bible/hosea/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Joel",
+        "who": "Joel is named but otherwise unknown; priests and people of Judah.",
+        "what": "Agricultural crisis, repentance, the day of the Lord, and divine spirit.",
+        "when": "Disputed; about 450–400 BCE is one scholarly estimate.",
+        "where": "Jerusalem temple context plausible; composition site unconfirmed.",
+        "why": "Turns a communal crisis into a call for repentance and hope.",
+        "role": "Day of the Lord imagery, quoted in Acts 2. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/joel/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Amos",
+        "who": "Amos of Tekoa and later transmitters; first chiefly addresses northern Israel.",
+        "what": "Oracles against injustice, exploitation, and complacency.",
+        "when": "Eighth-century BCE preaching; later editing.",
+        "where": "Preaching in northern Israel, including Bethel; editorial site uncertain.",
+        "why": "Challenges a prosperous society’s injustice and presumption of divine favor.",
+        "role": "Prophetic call for social justice. Supports the moral seriousness of the prophets, not a supernatural source.",
+        "source": "https://bible.usccb.org/bible/amos/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Obadiah",
+        "who": "Author otherwise unknown; Judahite audience likely.",
+        "what": "Oracle against Edom and hope for Zion.",
+        "when": "Commonly placed after Jerusalem’s fall in 587/586 BCE; debated.",
+        "where": "Judah likely; exact location uncertain.",
+        "why": "Condemns Edom’s role in Judah’s catastrophe and imagines reversal.",
+        "role": "Oracle against Edom. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/obadiah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Jonah",
+        "who": "Anonymous storyteller writing about an older prophet; likely Jewish readers.",
+        "what": "A reluctant prophet, Nineveh’s repentance, and God’s mercy.",
+        "when": "Usually dated after the exile; distinct from the eponym’s eighth-century setting.",
+        "where": "Composition unknown; narrative includes Nineveh and the sea.",
+        "why": "Challenges resentment of mercy shown to outsiders.",
+        "role": "A didactic story, widely read as fiction by critical scholars. Jesus’ reference to it (Matthew 12:40) raises a question only for strict literalism.",
+        "source": "https://bible.usccb.org/bible/jonah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Micah",
+        "who": "Micah of Moresheth and later transmitters; Judah and Samaria addressed.",
+        "what": "Exploitation, judgment, and restoration.",
+        "when": "Late eighth-century BCE core; later shaping possible.",
+        "where": "Judah for Micah’s activity; editorial site unknown.",
+        "why": "Condemns injustice and warns that worship sites offer no immunity.",
+        "role": "5:2 names Bethlehem; Matthew applies it to Jesus, but the birth stories carry little historical weight (Section 5.13.2). Small weight.",
+        "source": "https://bible.usccb.org/bible/micah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Nahum",
+        "who": "Nahum of Elkosh, an unidentified place; Judeans likely.",
+        "what": "Poetic oracle on Nineveh’s destruction.",
+        "when": "Late seventh century BCE; relation to the fall in 612 BCE debated.",
+        "where": "Composition site unknown; Assyria is the subject.",
+        "why": "Anticipates or celebrates the downfall of a violent imperial power.",
+        "role": "Celebrates the fall of Nineveh. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/nahum/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Habakkuk",
+        "who": "Habakkuk and possible later transmitters; Judean readers.",
+        "what": "Dialogue about injustice and the Babylonian threat, with a prayer.",
+        "when": "Late seventh or early sixth century BCE often proposed.",
+        "where": "Judah likely; exact place unknown.",
+        "why": "Asks how justice works if God allows a more violent power to prevail.",
+        "role": "Questions why God allows injustice. Like Job, it shows the problem of evil was felt within the tradition.",
+        "source": "https://bible.usccb.org/bible/habakkuk/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Zephaniah",
+        "who": "Named prophet and later transmitters; Judeans.",
+        "what": "Day-of-the-Lord judgment and hope for a remnant.",
+        "when": "Core often placed under Josiah in the seventh century BCE.",
+        "where": "Jerusalem and Judah are the context; exact site unknown.",
+        "why": "Warns against corrupt worship and complacency and calls for humility.",
+        "role": "Day of the Lord oracles. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/zephaniah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Haggai",
+        "who": "Haggai with an editor framing his message; leaders, priests, and people of Judah.",
+        "what": "Dated oracles urging reconstruction of the temple.",
+        "when": "Oracles explicitly dated to 520 BCE; compilation may be later.",
+        "where": "Jerusalem and Judah for the activity; exact writing site unknown.",
+        "why": "Encourages rebuilding and renews communal confidence.",
+        "role": "Urges rebuilding of the Temple. No evidential weight.",
+        "source": "https://bible.usccb.org/bible/haggai/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Zechariah",
+        "who": "Zechariah and later anonymous writers; restored Jewish community.",
+        "what": "Early visions of recovery and temple rebuilding, followed by later oracles.",
+        "when": "Chapters 1–8 begin about 520 BCE; later chapters’ dates disputed.",
+        "where": "Judah and Jerusalem for early activity; later sites uncertain.",
+        "why": "Encourages restoration and reflects on future leadership and deliverance.",
+        "role": "9:9 (the king on a donkey) was used by the Gospel writers, who may have shaped the entry into Jerusalem to fit it. Little weight.",
+        "source": "https://bible.usccb.org/bible/zechariah/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Malachi",
+        "who": "Otherwise anonymous; the name may mean “my messenger”; priests and Judeans.",
+        "what": "Disputes about sacrifice, marriage, tithes, and justice.",
+        "when": "Fifth century BCE often proposed.",
+        "where": "Persian-period Judah and Jerusalem’s temple; exact site unknown.",
+        "why": "Calls the clergy and community to renewed covenant fidelity.",
+        "role": "Expects a messenger before the Day of the Lord, applied to John the Baptist. Little weight.",
+        "source": "https://bible.usccb.org/bible/malachi/0",
+        "source_label": "bible.usccb.org"
+      }
+    ]
+  },
+  {
+    "label": "New Testament",
+    "rows": [
+      {
+        "title": "Matthew",
+        "who": "Anonymous; traditionally Matthew the apostle. Greek-speaking Christians engaged with Jewish scripture and practice.",
+        "what": "Jesus’ life, teaching, passion, and resurrection.",
+        "when": "Often c. 80–90 CE.",
+        "where": "Unknown; Syria, possibly Antioch, is proposed.",
+        "why": "Presents Jesus as fulfilling scripture and teaches disciples how to live.",
+        "role": "Adds the guard at the tomb and resurrected saints, which most historians doubt. Applies Hebrew texts to Jesus in ways Chapter 6 judges loose.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Matthew&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Mark",
+        "who": "Anonymous; traditionally John Mark associated with Peter; exact readers uncertain.",
+        "what": "Jesus’ ministry, suffering, death, and empty tomb.",
+        "when": "Around 70 CE.",
+        "where": "Uncertain; Rome is traditional.",
+        "why": "Explores Jesus’ identity through the cross and what it means to follow him.",
+        "role": "Earliest Gospel. Ends at 16:8 with the empty tomb and no appearance; the longer ending is a later addition. Central to Chapter 5.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Mark&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Luke",
+        "who": "Anonymous; traditionally Luke, a companion of Paul; addressed to Theophilus and a wider readership.",
+        "what": "Narrative of Jesus’ ministry, death, and resurrection; first volume of Luke–Acts.",
+        "when": "Often c. 80–90 CE.",
+        "where": "Unknown.",
+        "why": "Gives assurance about received teaching through an orderly account.",
+        "role": "Its census at Jesus’ birth sits about a decade after Herod’s death (Section 5.13.2). Appearance stories are later than Paul’s list.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Luke&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "John",
+        "who": "Final narrator or editors uncertain; traditionally John the apostle; invokes the beloved disciple’s testimony.",
+        "what": "Jesus’ signs, discourses, death, and resurrection.",
+        "when": "Often c. 90–100 CE, possibly in stages.",
+        "where": "Unknown; Ephesus or western Asia Minor is traditionally proposed.",
+        "why": "Invites belief that Jesus is the Messiah and Son of God.",
+        "role": "High Christology and long speeches unlike the other Gospels; historians use it with caution (Bauckham 2017 defends more). Little additional weight.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=John&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Acts",
+        "who": "Same anonymous author as Luke; addressed to Theophilus and a wider readership.",
+        "what": "Early movement from Jerusalem toward Rome, particularly Peter, Paul, and the Gentile mission.",
+        "when": "Often late first century; later dates also proposed.",
+        "where": "Unknown.",
+        "why": "Narrates expansion under the Spirit and explains Gentile inclusion.",
+        "role": "Some details of Paul’s travels are confirmed, but speeches are composed by the author. Moderate value for early church history.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Acts&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Romans",
+        "who": "Paul; Christians in Rome, including Jews and Gentiles.",
+        "what": "Gospel, righteousness, Israel, ethics, and community.",
+        "when": "c. 56–58 CE.",
+        "where": "Probably Corinth or its vicinity.",
+        "why": "Introduces Paul’s work before a visit, seeks help for western mission, and addresses communal tensions.",
+        "role": "Primary evidence for early belief in the Resurrection. Supports the case of Chapter 5.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Romans&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "1 Corinthians",
+        "who": "Paul; the Christian community he founded in Corinth.",
+        "what": "Community disputes, worship, ethics, and resurrection.",
+        "when": "Mid-50s CE.",
+        "where": "Ephesus.",
+        "why": "Answers questions and addresses reports of division, conduct, and denial of resurrection of the dead.",
+        "role": "Chapter 15 preserves the earliest list of appearances. The most important text for the Christian case.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=1+Corinthians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "2 Corinthians",
+        "who": "Paul; Christians in Corinth and Achaia; compositional unity disputed.",
+        "what": "Reconciliation, apostolic authority, suffering, and the Jerusalem collection.",
+        "when": "Mid-50s CE.",
+        "where": "Probably Macedonia.",
+        "why": "Repairs relations, defends ministry, and encourages the collection.",
+        "role": "Paul’s visions and sufferings. Supports the sincerity of his belief.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=2+Corinthians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Galatians",
+        "who": "Paul; churches in Galatia, with the precise region and churches debated.",
+        "what": "Gentile inclusion, Torah, faith, and Paul’s account of his calling.",
+        "when": "Late 40s to mid-50s CE.",
+        "where": "Unknown; proposals depend on date and audience.",
+        "why": "Resists requiring circumcision for Gentile believers and defends Paul’s mission.",
+        "role": "Paul met Peter and James within a few years of the crucifixion (1:18-19). Strengthens the early date of the testimony.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Galatians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Ephesians",
+        "who": "Names Paul; many propose a later Pauline writer; some early manuscripts lack “in Ephesus.”",
+        "what": "Unity of Jews and Gentiles in Christ, and church and household life.",
+        "when": "Early 60s if Pauline; otherwise often late first century.",
+        "where": "Unknown; Roman imprisonment is a traditional Pauline setting.",
+        "why": "Encourages Christian unity and conduct; possibly intended to circulate among churches.",
+        "role": "Household code endorsing slavery (6:5) is a moral difficulty (Section 8.8). Probable pseudonymity is a small cost.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Ephesians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Philippians",
+        "who": "Paul, with Timothy in the greeting; Christians at Philippi.",
+        "what": "Friendship, suffering, humility, and Christ’s exaltation.",
+        "when": "Usually 50s or early 60s CE.",
+        "where": "A prison; Rome, Ephesus, and Caesarea are proposed.",
+        "why": "Thanks the church for support and encourages unity and perseverance.",
+        "role": "The hymn of 2:6-11 shows very early devotion to Jesus (Section 5.3). Supports the case.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Philippians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Colossians",
+        "who": "Names Paul and Timothy; Pauline authorship debated; church at Colossae.",
+        "what": "Cosmic role of Christ and Christian conduct.",
+        "when": "Early 60s if Pauline; often later first century if not.",
+        "where": "Unknown; a prison setting is proposed under Pauline attribution.",
+        "why": "Reassures readers that Christ is sufficient and warns against competing teachings and practices.",
+        "role": "Similar to Ephesians. Small cost if pseudonymous.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Colossians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "1 Thessalonians",
+        "who": "Paul, Silvanus, and Timothy; church at Thessalonica.",
+        "what": "Community life, persecution, and hope for the dead at Jesus’ return.",
+        "when": "c. 50–51 CE.",
+        "where": "Probably Corinth.",
+        "why": "Encourages the community and addresses anxieties about believers who had died.",
+        "role": "The earliest surviving Christian writing. Expects the return of Jesus within Paul’s lifetime (4:15-17), which did not occur.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=1+Thessalonians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "2 Thessalonians",
+        "who": "Names Paul, Silvanus, and Timothy; authorship disputed; addressed to Thessalonica.",
+        "what": "Perseverance and the day of the Lord.",
+        "when": "Early 50s if Pauline; later first century often proposed otherwise.",
+        "where": "Unknown; Corinth plausible only on an early Pauline dating.",
+        "why": "Counters the claim that the day of the Lord has arrived and urges orderly conduct.",
+        "role": "Corrects expectations of an imminent end. Probable pseudonymity is a small cost.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=2+Thessalonians&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "1 Timothy",
+        "who": "Names Paul; often assigned to a later Pauline writer; addresses Timothy as a leader at Ephesus.",
+        "what": "Church offices, worship, teaching, and obligations.",
+        "when": "60s if Pauline; late first or early second century on many critical readings.",
+        "where": "Unknown; Ephesus is the addressee’s setting, not known place of composition.",
+        "why": "Guides leadership and counters teachings the author rejects.",
+        "role": "Church order and restrictions on women. A cost to claims that every attribution in the canon is accurate.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=1+Timothy&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "2 Timothy",
+        "who": "Names Paul; disputed; addressed to Timothy.",
+        "what": "Endurance and transmission of teaching, in the form of a farewell letter.",
+        "when": "60s if Pauline; possibly late first or early second century otherwise.",
+        "where": "Rome is the letter’s apparent prison setting; actual site uncertain if pseudonymous.",
+        "why": "Urges Timothy to persevere and safeguard the message.",
+        "role": "Same as 1 Timothy.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=2+Timothy&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Titus",
+        "who": "Names Paul; often assigned to a later Pauline writer; addresses Titus in Crete.",
+        "what": "Appointing leaders, sound teaching, and public conduct.",
+        "when": "60s if Pauline; late first or early second century on many critical readings.",
+        "where": "Unknown; Crete is where Titus is portrayed as working.",
+        "why": "Organizes churches and addresses contested teaching.",
+        "role": "Same as 1 Timothy.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Titus&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Philemon",
+        "who": "Paul with Timothy in the greeting; Philemon, Apphia, Archippus, and the house church.",
+        "what": "Personal appeal for Onesimus, an enslaved man.",
+        "when": "50s or early 60s CE.",
+        "where": "A prison; Rome and Ephesus are among proposals.",
+        "why": "Asks that Onesimus be received as a brother; it does not explicitly request emancipation.",
+        "role": "Returns an enslaved man to his owner while asking for kindness. Neutral evidence, minor moral question.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Philemon&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Hebrews",
+        "who": "Anonymous; Pauline in some traditions but generally not attributed to him today; audience knows Israel’s scriptures.",
+        "what": "Sermon-like work on Christ’s priesthood, sacrifice, and perseverance.",
+        "when": "Broadly c. 60–95 CE.",
+        "where": "Unknown; the reference to people from Italy is ambiguous.",
+        "why": "Encourages endurance and explains Christ’s role through Israel’s scriptures and worship.",
+        "role": "Interprets Jesus through Temple sacrifice. No evidential weight for the Resurrection.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Hebrews&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "James",
+        "who": "Names James, traditionally Jesus’ brother; disputed; addressed to the twelve tribes in the dispersion.",
+        "what": "Practical wisdom on speech, wealth, trials, and faith expressed in deeds.",
+        "when": "Mid-first century if by James; later first century often proposed otherwise.",
+        "where": "Unknown.",
+        "why": "Encourages professed faith to show itself in ethical conduct.",
+        "role": "Practical ethics, stressing works with faith. No evidential weight.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=James&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "1 Peter",
+        "who": "Names Peter; direct authorship disputed; communities across Asia Minor.",
+        "what": "Conduct, endurance, and hope amid suffering.",
+        "when": "60s if Petrine; later first century if not.",
+        "where": "“Babylon” is often understood as Rome; not certain.",
+        "why": "Encourages socially marginalized Christians to endure and live honorably.",
+        "role": "Encourages suffering believers. Small cost if pseudonymous.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=1+Peter&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "2 Peter",
+        "who": "Names Simon Peter; widely assigned to a later author; a general Christian readership.",
+        "what": "False teachers, apostolic testimony, and the delayed return.",
+        "when": "Often early second century.",
+        "where": "Unknown.",
+        "why": "Resists rival teachers and replies to objections about the apparent delay of Jesus’ return.",
+        "role": "Answers doubts about the delayed return of Jesus. The clearest case of forgery in the canon.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=2+Peter&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "1 John",
+        "who": "Anonymous; Johannine tradition; churches affected by a split.",
+        "what": "Fellowship, love, and confession of Jesus Christ come in the flesh.",
+        "when": "Late first or early second century.",
+        "where": "Unknown; western Asia Minor is often proposed.",
+        "why": "Reassures readers and addresses a division over belief and conduct.",
+        "role": "Stresses that Jesus came in the flesh. No evidential weight.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=1+John&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "2 John",
+        "who": "“The elder”; addressed to the “chosen lady” and her children, often read as a local church.",
+        "what": "Love, truth, and caution about welcoming itinerant teachers.",
+        "when": "Late first or early second century.",
+        "where": "Unknown; western Asia Minor is often proposed.",
+        "why": "Encourages fidelity and discourages support for teachers the elder rejects.",
+        "role": "Brief letter. No evidential weight.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=2+John&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "3 John",
+        "who": "“The elder”; addressed to Gaius.",
+        "what": "Hospitality and conflict with Diotrephes.",
+        "when": "Late first or early second century.",
+        "where": "Unknown; western Asia Minor is often proposed.",
+        "why": "Commends Gaius for welcoming missionaries and challenges obstruction.",
+        "role": "Brief letter. No evidential weight.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=3+John&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Jude",
+        "who": "Names Jude, brother of James; identity and direct authorship uncertain; general Christian readers.",
+        "what": "Polemic against rival teachers, drawing on Jewish traditions including 1 Enoch.",
+        "when": "Often late first century; debated.",
+        "where": "Unknown.",
+        "why": "Urges readers to protect received teaching and resist rival teachers.",
+        "role": "Quotes 1 Enoch (verses 14-15) as prophecy, a text outside both canons. Shows the canon’s boundaries were not fixed when it was written.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Jude&version=NABRE",
+        "source_label": "biblegateway.com"
+      },
+      {
+        "title": "Revelation",
+        "who": "John of Patmos, not securely identified with the apostle; seven churches in Roman Asia.",
+        "what": "Apocalyptic visions, messages to churches, and divine victory.",
+        "when": "Often c. 95 CE; earlier dates are also proposed.",
+        "where": "Patmos is where John locates the visions; final composition site uncertain.",
+        "why": "Encourages endurance, resists compromise, and assures readers of divine victory.",
+        "role": "Apocalyptic visions addressed to its own time, with Rome as the beast. Unfulfilled expectations of an imminent end are a small cost.",
+        "source": "https://www.biblegateway.com/passage/intro/?search=Revelation&version=NABRE",
+        "source_label": "biblegateway.com"
+      }
+    ]
+  },
+  {
+    "label": "Additional Catholic and Orthodox books and additions",
+    "rows": [
+      {
+        "title": "Tobit",
+        "who": "Anonymous Jewish author; Jewish readers in or familiar with diaspora",
+        "what": "A family tale involving Tobit, Tobias, Sarah and Raphael",
+        "when": "Likely early second century BCE; older dates proposed",
+        "where": "Unknown; the story's Assyrian and Median setting does not locate composition",
+        "why": "Teach fidelity, almsgiving, prayer and divine care",
+        "role": "Development of Jewish angelology, not independent confirmation of a miracle",
+        "source": "https://bible.usccb.org/bible/tobit/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Judith",
+        "who": "Anonymous Jewish author; community familiar with Jewish law and worship",
+        "what": "A widow saves a besieged community by killing Holofernes",
+        "when": "Probably late second or early first century BCE",
+        "where": "Probably Judea; not known; the story mixes historical settings",
+        "why": "Celebrate fidelity and deliverance under threat",
+        "role": "Illustrates religious fiction with deliberately mixed historical signals",
+        "source": "https://bible.usccb.org/bible/judith/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Additions to Esther",
+        "who": "Several anonymous Jewish writers or editors; Greek-speaking Jews",
+        "what": "Six passages add royal letters, prayers, dreams and explicit divine action",
+        "when": "Hellenistic period; parts need not be contemporary",
+        "where": "Egypt is plausible for some material; translation colophon is not proof of where all additions originated",
+        "why": "Make religious themes and narrative motives explicit",
+        "role": "Shows how the Esther tradition grew in Greek",
+        "source": "https://bible.usccb.org/bible/esther/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Wisdom of Solomon",
+        "who": "Anonymous Greek-speaking Jewish writer using Solomon's voice; probably Jewish readers in a Hellenistic city",
+        "what": "Wisdom, justice, immortality and a reinterpretation of Exodus",
+        "when": "Around the late first century BCE or early first century CE",
+        "where": "Probably Alexandria",
+        "why": "Encourage fidelity and express Jewish wisdom in Greek intellectual vocabulary",
+        "role": "Evidence of Jewish engagement with Greek philosophy and immortality",
+        "source": "https://bible.usccb.org/bible/wisdom/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Sirach",
+        "who": "Jesus ben Sira, Jewish teacher; originally pupils and other Jewish readers; grandson translated for Greek-speaking Jews",
+        "what": "Practical and theological wisdom, praise of Israel's ancestors",
+        "when": "Hebrew work around 180 BCE; grandson reached Egypt in 132 BCE and translated later",
+        "where": "Hebrew work probably Jerusalem; translation Egypt",
+        "why": "Teach conduct and fidelity to Torah",
+        "role": "A dated example of Jewish wisdom without a clear developed doctrine of personal life after death",
+        "source": "https://bible.usccb.org/bible/sirach/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Baruch",
+        "who": "Anonymous compilers writing under Jeremiah's scribe's name; Jewish communities facing the consequences of exile",
+        "what": "Confession, wisdom poem and Jerusalem's consolation",
+        "when": "Composite and disputed; much commonly placed in the last centuries BCE",
+        "where": "Unknown; its Babylonian frame is not secure provenance",
+        "why": "Interpret calamity, call to repentance and sustain hope",
+        "role": "Pseudonymous work, not firsthand testimony from Jeremiah's scribe",
+        "source": "https://bible.usccb.org/bible/baruch/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Letter of Jeremiah",
+        "who": "Anonymous Jewish author using Jeremiah's voice; literary address to exiles",
+        "what": "Satire on idols and their worship",
+        "when": "Hellenistic or earlier; fourth to second century BCE often proposed",
+        "where": "Unknown; Babylon is the destination in the literary frame",
+        "why": "Warn Jewish readers against adopting idol worship",
+        "role": "Illustrates Jewish polemic and pseudonymous attribution",
+        "source": "https://bible.usccb.org/bible/baruch/6",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Prayer of Azariah and Song of the Three",
+        "who": "Anonymous Jewish composition or editors; readers and worshippers",
+        "what": "Confession and hymn inserted in the furnace narrative",
+        "when": "Hellenistic period, precise date disputed",
+        "where": "Unknown; Babylon is the setting",
+        "why": "Model repentance and praise amid persecution",
+        "role": "Illustrates expansion of the Daniel tradition",
+        "source": "https://bible.usccb.org/bible/daniel/3",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Susanna",
+        "who": "Anonymous Jewish author; readers of Greek Daniel and related traditions",
+        "what": "Daniel exposes false testimony against Susanna",
+        "when": "Hellenistic period, uncertain",
+        "where": "Unknown; Babylon is the setting",
+        "why": "Exemplify fidelity, justice and scrutiny of testimony",
+        "role": "Illustrates literary growth of Daniel, not independent evidence about its court setting",
+        "source": "https://bible.usccb.org/bible/daniel/13",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "Bel and the Dragon",
+        "who": "Anonymous Jewish author or editors; readers of Greek Daniel",
+        "what": "Daniel exposes fraudulent idol worship and survives a lions' den",
+        "when": "Hellenistic period, uncertain",
+        "where": "Unknown; Babylon is the setting",
+        "why": "Ridicule idolatry and portray deliverance",
+        "role": "Illustrates literary growth of Daniel",
+        "source": "https://bible.usccb.org/bible/daniel/14",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "1 Maccabees",
+        "who": "Anonymous Jewish historian; likely Judean readers conversant with Hasmonean rule",
+        "what": "History of the revolt and rise of Judas and his brothers",
+        "when": "Around 100 BCE, original probably Hebrew",
+        "where": "Probably Judea",
+        "why": "Preserve and interpret the revolt and legitimize the Hasmonean leadership",
+        "role": "Historical setting for interpreting Daniel 7–12",
+        "source": "https://bible.usccb.org/bible/1maccabees/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "2 Maccabees",
+        "who": "Anonymous Greek epitomist of Jason of Cyrene; Greek-reading Jews, with prefatory letters directed to Egypt",
+        "what": "Temple crisis and revolt, martyrdom, resurrection and purification",
+        "when": "Probably late second century BCE; prefatory letters and main work have separate histories",
+        "where": "Epitomist's place unknown; Cyrene is Jason's designation, Judea and Egypt figure in the book",
+        "why": "Encourage fidelity and commemorate the Temple's rededication",
+        "role": "Chapter 7 is pre-Christian evidence for Jewish hope of bodily resurrection",
+        "source": "https://bible.usccb.org/bible/2maccabees/0",
+        "source_label": "bible.usccb.org"
+      },
+      {
+        "title": "1 Esdras",
+        "who": "Anonymous editor; Greek-speaking Jewish readers",
+        "what": "Alternate telling of parts of Chronicles, Ezra and Nehemiah including the court contest",
+        "when": "Usually Hellenistic; exact dating uncertain",
+        "where": "Unknown",
+        "why": "Retell restoration and foreground the Temple and truth",
+        "role": "Exhibits parallel literary editions of restoration history",
+        "source": "https://ccat.sas.upenn.edu/nets/edition/",
+        "source_label": "ccat.sas.upenn.edu"
+      },
+      {
+        "title": "Prayer of Manasseh",
+        "who": "Anonymous Jewish or possibly Christian author; worshippers or readers of the king's story",
+        "what": "Penitential prayer in the voice of Manasseh",
+        "when": "Date and origin disputed, likely around the late Second Temple era or later",
+        "where": "Unknown",
+        "why": "Supply a model of repentance and give voice to the prayer mentioned in Chronicles",
+        "role": "Devotional expansion, not independent evidence for Manasseh's reign",
+        "source": "https://ccat.sas.upenn.edu/nets/edition/",
+        "source_label": "ccat.sas.upenn.edu"
+      },
+      {
+        "title": "Psalm 151",
+        "who": "Anonymous Psalm attributed to David; Hebrew and Greek worshippers or readers",
+        "what": "David's election and victory in a short first-person psalm",
+        "when": "Second Temple era, exact date uncertain; distinct Hebrew forms survive at Qumran",
+        "where": "Unknown; Judean transmission does not establish first composition",
+        "why": "Give poetic voice to David's election and deliverance",
+        "role": "Shows textual and canonical variation in the Psalter",
+        "source": "https://ccat.sas.upenn.edu/nets/edition/",
+        "source_label": "ccat.sas.upenn.edu"
+      },
+      {
+        "title": "3 Maccabees",
+        "who": "Anonymous Greek-writing Jew; probably Jewish diaspora readers",
+        "what": "Deliverance of Egyptian Jews under Ptolemy IV; unrelated to the Maccabean revolt",
+        "when": "Usually late first century BCE or early first century CE, disputed",
+        "where": "Probably Egypt, often Alexandria proposed",
+        "why": "Encourage fidelity under pressure and explain a deliverance observance",
+        "role": "Literary witness to diaspora identity, not secure proof of the depicted events",
+        "source": "https://ccat.sas.upenn.edu/nets/edition/",
+        "source_label": "ccat.sas.upenn.edu"
+      },
+      {
+        "title": "4 Maccabees",
+        "who": "Anonymous Jewish writer; attribution to Josephus not accepted; Greek-speaking Jewish readers",
+        "what": "Philosophical sermon on devout reason governing passions, illustrated by martyrs",
+        "when": "Likely first century CE, possibly later",
+        "where": "Unknown; proposals include Antioch and other diaspora centers",
+        "why": "Commend reason disciplined by Jewish law and honor martyrs",
+        "role": "Evidence of philosophical reception of martyr traditions, not independent corroboration",
+        "source": "https://ccat.sas.upenn.edu/nets/edition/",
+        "source_label": "ccat.sas.upenn.edu"
+      }
+    ]
+  },
+  {
+    "label": "Other early Jewish and Christian writings",
+    "rows": [
+      {
+        "title": "1 Enoch",
+        "who": "Several anonymous Jewish authors, writing under Enoch's name; readers in Jewish apocalyptic circles",
+        "what": "Visions, judgment, fallen angels, and calendars in a composite collection",
+        "when": "Third century BCE to around first century CE, depending on part",
+        "where": "Probably Jewish Palestine for much of the collection; exact locations vary or unknown",
+        "why": "Interpret evil, judgment, and sacred time",
+        "role": "Quoted in Jude; Ethiopic canonical reception shows different boundaries",
+        "source": "https://www.earlyjewishwritings.com/1enoch.html",
+        "source_label": "earlyjewishwritings.com"
+      },
+      {
+        "title": "Jubilees",
+        "who": "Anonymous Jewish author; writes as revelation to Moses; Torah-observant readers",
+        "what": "Retells Genesis and early Exodus through a calendar and legal scheme",
+        "when": "Second century BCE",
+        "where": "Probably Judea",
+        "why": "Explain ancestral observance and defend calendrical and covenantal practice",
+        "role": "Shows alternative ancient Jewish transmission; canonical in Ethiopia",
+        "source": "https://www.earlyjewishwritings.com/jubilees.html",
+        "source_label": "earlyjewishwritings.com"
+      },
+      {
+        "title": "Gospel of Thomas",
+        "who": "Anonymous compiler using Thomas's name; readers interested in Jesus' sayings",
+        "what": "114 sayings with no passion or resurrection narrative",
+        "when": "Second century CE on one view; some traditions may be earlier",
+        "where": "Unknown; Syria is often proposed; surviving manuscripts found in Egypt",
+        "why": "Transmit sayings interpreted as giving insight or life",
+        "role": "Possible independent sayings; dependence and dates debated",
+        "source": "https://www.earlychristianwritings.com/thomas.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Gospel of Peter",
+        "who": "Anonymous author writing as Peter; Christian readers",
+        "what": "Surviving passion and resurrection fragment with expanded signs",
+        "when": "Usually second century CE",
+        "where": "Unknown; Akhmim in Egypt is findspot, not composition site",
+        "why": "Retell Christ's passion and resurrection",
+        "role": "Later reception; not independent early corroboration on the book's reading",
+        "source": "https://www.earlychristianwritings.com/gospelpeter.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Gospel of Mary",
+        "who": "Anonymous author; readers involved in competing Christian accounts of revelation and authority",
+        "what": "Mary transmits a vision and her authority is challenged",
+        "when": "Probably second century CE; later Greek and Coptic witnesses",
+        "where": "Unknown; surviving copies associated with Egypt",
+        "why": "Teach about the soul and defend Mary as an authoritative disciple",
+        "role": "Documents early Christian diversity, not firsthand evidence about Mary",
+        "source": "https://www.earlychristianwritings.com/gospelmary.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Gospel of Judas",
+        "who": "Anonymous author; readers in a Gnostic Christian milieu",
+        "what": "Secret dialogues about heavenly realities, other disciples and Judas",
+        "when": "Usually second century CE if Irenaeus refers to this work; surviving Coptic codex later",
+        "where": "Unknown; surviving codex associated with Egypt",
+        "why": "Set out a distinctive theology and criticize rival practices; Judas's status disputed",
+        "role": "Documents diversity rather than independently reporting ministry events",
+        "source": "https://www.earlychristianwritings.com/gospeljudas.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Gospel of Philip",
+        "who": "Anonymous compiler; probably Valentinian Christian readers",
+        "what": "Collection of reflections on sacraments, names, and spiritual union",
+        "when": "Likely third century CE in extant form; earlier material possible",
+        "where": "Unknown; Syrian origin sometimes proposed; Egyptian copy not proof",
+        "why": "Transmit sacramental and theological teaching",
+        "role": "Witness to diversity, not early biography",
+        "source": "https://www.earlychristianwritings.com/gospelphilip.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Gospel of Truth",
+        "who": "Anonymous writer, often associated with Valentinian circles; attribution to Valentinus disputed",
+        "what": "Meditation on ignorance, revelation and redemption",
+        "when": "Probably middle or later second century CE",
+        "where": "Unknown",
+        "why": "Teach salvation through knowledge of the Father",
+        "role": "Evidence of early theological diversity, not a life of Jesus",
+        "source": "https://www.earlychristianwritings.com/gospeltruth.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Infancy Gospel of Thomas",
+        "who": "Anonymous writer, attributed to Thomas in later tradition; Christian readers",
+        "what": "Miracle stories about Jesus as a child",
+        "when": "Core often dated to second century CE; variant versions and surviving copies later",
+        "where": "Unknown",
+        "why": "Fill narrative gaps about Jesus' childhood and portray his power",
+        "role": "Clay-birds narrative has a Qur'anic parallel; no independent childhood evidence",
+        "source": "https://www.earlychristianwritings.com/infancythomas.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Protoevangelium of James",
+        "who": "Anonymous writer using James's name; Christian readers",
+        "what": "Accounts of Mary's birth, upbringing, and Jesus' nativity",
+        "when": "Probably mid-to-late second century CE",
+        "where": "Unknown",
+        "why": "Give narrative support to Mary's holiness and virginity",
+        "role": "Influential source for Marian tradition, not firsthand testimony",
+        "source": "https://www.earlychristianwritings.com/infancyjames.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "Didache",
+        "who": "Anonymous, probably composite church manual; local church communities and their teachers",
+        "what": "Two Ways ethics, baptism, fasting, Eucharist, leadership",
+        "when": "Late first to early second century CE generally proposed; layers debated",
+        "where": "Unknown; Syria often proposed",
+        "why": "Guide initiation, worship and governance",
+        "role": "Documents early church practice and textual reception",
+        "source": "https://www.earlychristianwritings.com/didache.html",
+        "source_label": "earlychristianwritings.com"
+      },
+      {
+        "title": "1 Clement",
+        "who": "Roman church collectively to Corinth; traditional attribution to Clement not stated in letter",
+        "what": "Appeal to restore deposed elders, with Peter and Paul as examples",
+        "when": "Usually late first century CE; often around 96",
+        "where": "From Rome to Corinth",
+        "why": "Restore order and unity",
+        "role": "Early evidence for traditions of Peter's and Paul's suffering, not detailed recantation scenarios",
+        "source": "https://www.newadvent.org/fathers/1010.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Shepherd of Hermas",
+        "who": "Hermas as narrator, author's exact identity debated; Christians in Rome",
+        "what": "Visions, commandments and parables on repentance",
+        "when": "Probably early-to-mid second century CE in final form",
+        "where": "Rome likely",
+        "why": "Urge repentance and reform after baptism",
+        "role": "Witness to early Christian practice and varying bounds of scripture",
+        "source": "https://www.newadvent.org/fathers/0201.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Epistle of Barnabas",
+        "who": "Anonymous; not securely the companion of Paul; Christian readers",
+        "what": "Argues for Christian readings of Israel's scriptures and teaches the Two Ways",
+        "when": "Late first or early second century CE",
+        "where": "Unknown; Alexandria sometimes suggested",
+        "why": "Define Christian identity and give ethical instruction",
+        "role": "Witness to varying bounds of early Christian reading and canon",
+        "source": "https://www.newadvent.org/fathers/0124.htm",
+        "source_label": "newadvent.org"
+      }
+    ]
+  },
+  {
+    "label": "Ancient historical witnesses and Christian writers",
+    "rows": [
+      {
+        "title": "Jewish Antiquities",
+        "who": "Flavius Josephus; Greek-reading Roman imperial public, including the named Epaphroditus",
+        "what": "Jewish history from remote origins through the first century CE",
+        "when": "93–94 CE",
+        "where": "Rome",
+        "why": "Set out Jewish antiquity, laws and history for a Greco-Roman readership",
+        "role": "20.200 independently mentions James and Jesus; 18.63–64 has disputed Christian alteration",
+        "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0146",
+        "source_label": "perseus.tufts.edu"
+      },
+      {
+        "title": "Jewish War",
+        "who": "Flavius Josephus; Greek-reading Roman imperial public",
+        "what": "History of revolt against Rome; earlier non-Greek version reported by author",
+        "when": "Greek edition usually dated 70s CE",
+        "where": "Rome likely for Greek edition",
+        "why": "Record and interpret the revolt and defeat; partly justify the author's perspective",
+        "role": "4.317 reports Jewish burial practice for executed people; not proof of Jesus' own burial circumstances",
+        "source": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0148",
+        "source_label": "perseus.tufts.edu"
+      },
+      {
+        "title": "Annals",
+        "who": "Tacitus, Roman senator; educated Roman readership",
+        "what": "History of the early empire, including Nero's response to the fire of Rome",
+        "when": "Early second century CE, often around 115–120",
+        "where": "Probably Rome",
+        "why": "Examine imperial power and record events after Augustus",
+        "role": "15.44 reports Christ's execution under Pilate and Nero's persecution",
+        "source": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/15B*.html",
+        "source_label": "penelope.uchicago.edu"
+      },
+      {
+        "title": "Letters 10.96–97",
+        "who": "Pliny the Younger, governor, and Emperor Trajan; official correspondence with each other",
+        "what": "Asks and answers how to handle accused Christians",
+        "when": "Around 112 CE",
+        "where": "Pliny in Bithynia-Pontus, Trajan's exact writing location unknown",
+        "why": "Seek and give imperial guidance",
+        "role": "Documents a Christian community's worship and administrative treatment, not an eyewitness life of Jesus",
+        "source": "https://www.tertullian.org/fathers/pliny_letters_10book10.htm",
+        "source_label": "tertullian.org"
+      },
+      {
+        "title": "Church History",
+        "who": "Eusebius of Caesarea; Christian readers",
+        "what": "History of Christian communities, disputes, succession and persecution, quoting earlier texts",
+        "when": "Early fourth century CE; revised through approximately 325",
+        "where": "Caesarea in Palestine likely",
+        "why": "Preserve the church's past and trace institutional and doctrinal continuity",
+        "role": "3.39 preserves Papias's statements about Mark and Matthew; identification of the latter's work remains disputed",
+        "source": "https://www.newadvent.org/fathers/250103.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Expositions of the Sayings of the Lord (fragments)",
+        "who": "Papias of Hierapolis; audience unknown; fragments preserved in later writers",
+        "what": "Lost collection of traditions about Jesus and early Christian teachers",
+        "when": "Early second century CE typically proposed",
+        "where": "Hierapolis in Phrygia likely",
+        "why": "Record and expound traditions, preferring testimony of living transmitters when available",
+        "role": "Quoted indirectly in Eusebius 3.39; illustrates early Gospel attribution claims and their limits",
+        "source": "https://www.newadvent.org/fathers/250103.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Against Heresies",
+        "who": "Irenaeus, bishop of Lyon; Christian readership and an unnamed addressee",
+        "what": "Defends public apostolic teaching and argues against rival groups",
+        "when": "Around 180 CE",
+        "where": "Probably Lyon",
+        "why": "Expose rival teachings and defend what he takes to be the apostolic faith",
+        "role": "Names four Gospels, attests mainstream continuity and proposes moral growth through hardship; continuity does not establish truth",
+        "source": "https://www.newadvent.org/fathers/0103.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Letter to the Smyrnaeans",
+        "who": "Ignatius of Antioch; church at Smyrna",
+        "what": "Letter on unity, bishops, Christ's flesh and Eucharist",
+        "when": "Early second century CE, date disputed",
+        "where": "Probably Troas, during Ignatius's journey under guard",
+        "why": "Resist teachings that deny Christ's real suffering and strengthen church unity",
+        "role": "Chapters 6–7 witness early real-presence beliefs and dissent",
+        "source": "https://www.newadvent.org/fathers/0109.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "First Apology",
+        "who": "Justin Martyr; addressed to Antoninus Pius and associated imperial authorities, also read more broadly",
+        "what": "Defense of Christianity including teaching and worship",
+        "when": "Mid-second century, around 150–155 CE",
+        "where": "Rome likely",
+        "why": "Contest unfair treatment and explain Christian beliefs and rites",
+        "role": "65–67 describe baptism, prayer and Eucharist; historical evidence of ancient belief rather than proof of transformation",
+        "source": "https://www.newadvent.org/fathers/0126.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Second Apology",
+        "who": "Justin Martyr; addresses Roman governing audience",
+        "what": "Short continuation or related defense referring to recent proceedings",
+        "when": "Mid-second century CE, likely near First Apology",
+        "where": "Rome likely",
+        "why": "Contest unjust prosecutions and defend Christian ethics and reason",
+        "role": "Illustrates early apologetics, not independent confirmation of miracle claims",
+        "source": "https://www.newadvent.org/fathers/0127.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Apology",
+        "who": "Tertullian; addresses Roman provincial authorities and wider educated readers",
+        "what": "Legal and moral defense of Christians",
+        "when": "Around 197 CE",
+        "where": "Carthage likely",
+        "why": "Refute accusations and challenge discriminatory prosecution",
+        "role": "Early apologetic reasoning, not independent evidence of doctrine's truth",
+        "source": "https://www.newadvent.org/fathers/0301.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Prescription against Heretics",
+        "who": "Tertullian; Christian readers confronting rival schools",
+        "what": "Argues for apostolic churches' authority to interpret scripture",
+        "when": "Around 200 CE, uncertain",
+        "where": "Carthage likely",
+        "why": "Challenge rivals' standing to appeal to Christian scripture",
+        "role": "Patristic appeal to continuity and authority",
+        "source": "https://www.newadvent.org/fathers/0311.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "On the Flesh of Christ",
+        "who": "Tertullian; Christian readers and theological opponents",
+        "what": "Defends Christ's real human flesh against rival accounts",
+        "when": "Early third century CE",
+        "where": "Carthage likely",
+        "why": "Defend bodily incarnation",
+        "role": "An argument and witness to doctrinal disputes, not new historical evidence",
+        "source": "https://www.newadvent.org/fathers/0315.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Against Celsus",
+        "who": "Origen; commissioned by Ambrose; Christian and educated non-Christian readers",
+        "what": "Detailed answer to Celsus's critique; much of Celsus survives through quotations",
+        "when": "Around 248 CE",
+        "where": "Caesarea in Palestine likely",
+        "why": "Respond to objections to Christian teaching and its sources",
+        "role": "Evidence of ancient criticism and Christian apologetics; Celsus preserved indirectly",
+        "source": "https://www.newadvent.org/fathers/0416.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "On First Principles",
+        "who": "Origen; educated Christian readers",
+        "what": "Systematic investigation of God, creation, freedom and scripture",
+        "when": "Around the 220s CE",
+        "where": "Alexandria likely",
+        "why": "Set out principles for theological inquiry",
+        "role": "Philosophical arguments from early Christianity, not independent miracle evidence",
+        "source": "https://www.newadvent.org/fathers/0412.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "On the Incarnation",
+        "who": "Athanasius; addressed to Macarius, whose exact identity is uncertain, and wider Christian readers",
+        "what": "Explains incarnation, death and resurrection as restoration of humanity",
+        "when": "Fourth century CE, exact dating disputed",
+        "where": "Egypt likely; precise place uncertain",
+        "why": "Defend the purpose and coherence of incarnation",
+        "role": "Theological rationale rather than independent testimony to events",
+        "source": "https://www.newadvent.org/fathers/2802.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Hexaemeron",
+        "who": "Basil of Caesarea; congregation hearing homilies",
+        "what": "Nine sermons on the six days of creation",
+        "when": "Fourth century CE, commonly placed in the 370s",
+        "where": "Caesarea in Cappadocia likely",
+        "why": "Explain Genesis and read nature as creation",
+        "role": "Historical example of a Christian synthesis of scripture and natural knowledge",
+        "source": "https://www.newadvent.org/fathers/3201.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Oration 28",
+        "who": "Gregory of Nazianzus; congregation and theological disputants",
+        "what": "Second theological oration, on the limits of knowing God",
+        "when": "Around 380 CE",
+        "where": "Constantinople",
+        "why": "Discuss what can be said of God and curb overconfident theological claims",
+        "role": "A developed early account of limited knowledge of divine nature",
+        "source": "https://www.newadvent.org/fathers/310228.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Against Eunomius",
+        "who": "Gregory of Nyssa; Christian readers engaged in theological controversy",
+        "what": "Refutation of Eunomius on God's nature and the Son",
+        "when": "Early-to-mid 380s CE",
+        "where": "Eastern Roman Empire; exact place uncertain",
+        "why": "Defend Nicene theology and challenge claims to know God's essence",
+        "role": "Relates arguments about divine nature and human knowledge",
+        "source": "https://www.newadvent.org/fathers/2901.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Confessions",
+        "who": "Augustine of Hippo; framed as prayer to God, written for readers",
+        "what": "Narrates Augustine's conversion and reflects on memory, time and Genesis",
+        "when": "Around 397–401 CE",
+        "where": "Hippo in Roman North Africa likely",
+        "why": "Confess, praise, and interpret conversion and creation",
+        "role": "Philosophical material on time and creation; not public proof from private experience",
+        "source": "https://www.newadvent.org/fathers/1101.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "City of God",
+        "who": "Augustine of Hippo; Christian and pagan readers",
+        "what": "Contrasts two communities defined by their loves and traces sacred and Roman history",
+        "when": "413–426/427 CE",
+        "where": "Roman North Africa, primarily Hippo",
+        "why": "Respond to blame laid on Christianity after Rome's sack and place history in theological perspective",
+        "role": "Argues for a Christian understanding of history; not new independent historical evidence about Jesus",
+        "source": "https://www.newadvent.org/fathers/1201.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "On Free Choice of the Will",
+        "who": "Augustine, in dialogue with Evodius; Christian readers",
+        "what": "Freedom, evil, responsibility and divine foreknowledge",
+        "when": "Begun around 388 CE and completed in the 390s",
+        "where": "Begun in Rome, completed in North Africa",
+        "why": "Address how evil originates without making God its author",
+        "role": "Patristic defense concerning moral evil and freedom",
+        "source": "https://www.augustinus.it/latino/libero_arbitrio/index.htm",
+        "source_label": "augustinus.it"
+      },
+      {
+        "title": "The Literal Meaning of Genesis",
+        "who": "Augustine; readers seeking Christian interpretation of Genesis",
+        "what": "Extended commentary on creation, time and the relation of scripture to knowledge",
+        "when": "Early fifth century CE, usually 401–415",
+        "where": "Hippo likely",
+        "why": "Interpret what Genesis affirms without making all imagery crude description",
+        "role": "Patristic precedent for caution when interpreting cosmological texts",
+        "source": "https://www.augustinus.it/latino/genesi_lettera/index.htm",
+        "source_label": "augustinus.it"
+      },
+      {
+        "title": "An Exact Exposition of the Orthodox Faith",
+        "who": "John of Damascus; Christian theological readers",
+        "what": "Systematic exposition of God, creation, incarnation and church teaching",
+        "when": "First half of eighth century CE",
+        "where": "Palestine likely; traditionally associated with Mar Saba, precise composition site uncertain",
+        "why": "Collect and organize orthodox teaching",
+        "role": "Late patristic synthesis of theological reasoning, not testimony about first-century events",
+        "source": "https://www.newadvent.org/fathers/3304.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "On Heresies",
+        "who": "John of Damascus, with textual history and attribution of some material disputed; Christian readers",
+        "what": "Catalogue and critique of movements judged heretical including a chapter on Islam",
+        "when": "Eighth century CE",
+        "where": "Probably Palestine",
+        "why": "Identify and oppose teachings at odds with his orthodoxy",
+        "role": "Documents early Christian polemic about Islam; distinguish polemic from neutral documentation",
+        "source": "https://www.newadvent.org/fathers/",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Consolation of Philosophy",
+        "who": "Boethius; narrates dialogue with personified Philosophy for educated readers",
+        "what": "Prose-and-verse philosophical reflection on fortune, providence and freedom",
+        "when": "Around 524 CE",
+        "where": "Written in confinement in Italy; exact site debated",
+        "why": "Seek consolation under disgrace and reconcile providence with freedom",
+        "role": "Philosophical source, especially for providence and foreknowledge",
+        "source": "https://www.gutenberg.org/ebooks/14328",
+        "source_label": "gutenberg.org"
+      },
+      {
+        "title": "On the Anger of God",
+        "who": "Lactantius; addresses Donatus and wider readers",
+        "what": "Defends divine anger against philosophical objections",
+        "when": "Early fourth century CE; exact date uncertain",
+        "where": "Unknown",
+        "why": "Defend providence and the compatibility of divine goodness with judgment",
+        "role": "Patristic philosophical defense, not evidence of specific supernatural events",
+        "source": "https://www.newadvent.org/fathers/0703.htm",
+        "source_label": "newadvent.org"
+      }
+    ]
+  },
+  {
+    "label": "Islamic and postbiblical Jewish sources",
+    "rows": [
+      {
+        "title": "Qur’an",
+        "who": "Revelations proclaimed by Muhammad according to Muslim tradition; first addressed to Meccan and Medinan audiences; early transmission and official standardization are distinct",
+        "what": "Arabic recitations in 114 suras",
+        "when": "Proclaimed c. 610–632 CE; standardization traditionally mid-seventh century",
+        "where": "Mecca and Medina; textual transmission followed across the early caliphate",
+        "why": "Proclaims monotheism and judgment, teaches worship and communal obligations",
+        "role": "Islamic revelation, Jesus and crucifixion (4:157–158), relations with earlier scripture, and reading variants",
+        "source": "https://corpuscoranicum.de/",
+        "source_label": "corpuscoranicum.de"
+      },
+      {
+        "title": "Ṣaḥīḥ al-Bukhārī",
+        "who": "Muḥammad ibn Ismāʿīl al-Bukhārī collected reports attributed to Muhammad and early transmitters; scholars and wider Sunni community",
+        "what": "Thematically arranged hadith with chains of transmission",
+        "when": "Mid-ninth century CE",
+        "where": "Compiler traveled across the Islamic world; single place of compilation uncertain",
+        "why": "Collect reports meeting his standards for authenticity, useful for law and devotion",
+        "role": "Reports about transmission, including the collection of the Qur’an under Abu Bakr and standardization under Uthman, not contemporary records of those events",
+        "source": "https://sunnah.com/bukhari:4986",
+        "source_label": "sunnah.com"
+      },
+      {
+        "title": "Ṣaḥīḥ Muslim",
+        "who": "Muslim ibn al-Ḥajjāj; scholars and transmitters",
+        "what": "Hadith collection often presenting multiple chains and versions side by side",
+        "when": "Ninth century CE",
+        "where": "Associated with Nishapur and travel across the eastern Islamic world",
+        "why": "Preserve and organize reports meeting the compiler’s criteria",
+        "role": "Sunni hadith transmission and assessment; collection date is distinct from events narrated",
+        "source": "https://sunnah.com/muslim",
+        "source_label": "sunnah.com"
+      },
+      {
+        "title": "Jāmiʿ al-Tirmidhī",
+        "who": "Al-Tirmidhī; religious scholars and students",
+        "what": "Thematic hadith collection with evaluative and juristic comments",
+        "when": "Ninth century CE",
+        "where": "Compiler associated with Tirmidh in Central Asia; precise compilation location uncertain",
+        "why": "Preserve, evaluate, and relate reports to legal practice",
+        "role": "Differentiating later Sunni collections and their use as historical evidence",
+        "source": "https://sunnah.com/tirmidhi",
+        "source_label": "sunnah.com"
+      },
+      {
+        "title": "Sīra of Ibn Isḥāq, as edited by Ibn Hishām",
+        "who": "Ibn Isḥāq compiled reports; Ibn Hishām edited a later recension; readers of prophetic biography",
+        "what": "Life of Muhammad and formation of the first Muslim community",
+        "when": "Ibn Isḥāq eighth century; Ibn Hishām early ninth",
+        "where": "Sources include Medina; Ibn Hishām associated with Egypt; locations of individual strata vary",
+        "why": "Preserve communal memory and present the life of the Prophet",
+        "role": "Historical reconstruction and preservation of the Constitution of Medina; recension is not a seventh-century original",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Kitāb al-Amwāl",
+        "who": "Abū ʿUbayd al-Qāsim ibn Sallām; jurists and administrators",
+        "what": "Taxation, public revenue and governance, with transmitted reports and documents",
+        "when": "Early ninth century CE",
+        "where": "Abbasid scholarly milieu; exact site uncertain",
+        "why": "Set out legal and precedential foundations for public finance and government",
+        "role": "Preserves another textual witness to the Medina compact distinct from Ibn Hishām’s recension",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Constitution of Medina (Ṣaḥīfat al-Madīna)",
+        "who": "Attributed to Muhammad’s leadership; addressed to groups in early Medina; wording and unity debated",
+        "what": "Pact governing defense, obligations, dispute and relations among signatory groups",
+        "when": "Traditionally early Medinan, after 622; surviving versions in considerably later sources",
+        "where": "Medina, if early dating is correct",
+        "why": "Organize alliances and obligations across the emerging polity",
+        "role": "Evidence for early communal structures and alliances, with caution about later preservation",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Al-Ṭabarī’s Jāmiʿ al-bayān",
+        "who": "Muḥammad ibn Jarīr al-Ṭabarī; exegetes and wider scholarly readers",
+        "what": "Verse-by-verse Qur’an commentary collecting earlier explanations and making judgments",
+        "when": "Late ninth to early tenth century CE",
+        "where": "Baghdad scholarly milieu",
+        "why": "Explain language, readings and inherited interpretations",
+        "role": "Shows the range of classical explanations, including 4:157; interpretation is not independent evidence of the events",
+        "source": "https://tafsir.app/tabari/4/157",
+        "source_label": "tafsir.app"
+      },
+      {
+        "title": "Ibn Kathīr’s Tafsīr al-Qurʾān al-ʿAẓīm",
+        "who": "Ismāʿīl ibn Kathīr; students and Muslim readers",
+        "what": "Qur’an commentary drawing heavily on Qur’an, hadith and earlier interpretation",
+        "when": "Fourteenth century CE",
+        "where": "Damascus",
+        "why": "Explain verses through scripture and transmitted reports",
+        "role": "Shows influential later accounts of 4:157, including substitution interpretations",
+        "source": "https://tafsir.app/ibn-katheer/4/157",
+        "source_label": "tafsir.app"
+      },
+      {
+        "title": "Tafhīm al-Qurʾān",
+        "who": "Abū al-Aʿlā Mawdūdī; general Urdu-reading Muslims",
+        "what": "Urdu translation and commentary with extensive contextual explanation",
+        "when": "1942–1972 CE",
+        "where": "Began in British India, continued in Pakistan",
+        "why": "Make the Qur’an intelligible and applicable to modern readers",
+        "role": "A modern interpretive witness, not a source for first-century events or seventh-century textual formation",
+        "source": "https://www.islamicstudies.info/tafheem.php",
+        "source_label": "islamicstudies.info"
+      },
+      {
+        "title": "Ibn Mujāhid’s Kitāb al-Sabʿa fī al-qirāʾāt",
+        "who": "Ibn Mujāhid; reciters and reading specialists",
+        "what": "Selects and documents seven transmitted Qur’anic reading traditions",
+        "when": "Early tenth century CE",
+        "where": "Baghdad",
+        "why": "Organize recognized recitational traditions",
+        "role": "Evidence for later codification of multiple readings; not the date that all these readings originated",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Zuhayr inscription",
+        "who": "Writer names himself Zuhayr; otherwise unknown; likely a public graffito",
+        "what": "Dated Arabic graffito mentioning the death of ʿUmar",
+        "when": "24 AH (644–645 CE)",
+        "where": "Northwestern Arabia",
+        "why": "Records a name and chronological marker; precise motive unknown",
+        "role": "An early dated Arabic witness, narrower in scope than later narrative sources",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Ḥanẓala inscription",
+        "who": "Inscriber identified from text; intended reader and fuller identity uncertain",
+        "what": "Early dated Arabic inscription/graffito",
+        "when": "Book’s exact artifact identifier and date should be confirmed before publication",
+        "where": "Provenance should be checked against the edition",
+        "why": "An individual inscription, not a narrative biography",
+        "role": "Early material evidence; do not infer a specific event or doctrine without checking the exact inscription",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Dome of the Rock inscriptions",
+        "who": "Commissioned under Umayyad caliph ʿAbd al-Malik; public religious and political audience",
+        "what": "Monumental Arabic program affirming divine oneness, Muhammad and statements about Jesus",
+        "when": "72 AH (691–692 CE)",
+        "where": "Jerusalem",
+        "why": "Dedication and public proclamation of Islamic claims",
+        "role": "Dated material witness to Islamic confessional language; not evidence by itself of the whole canon",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Umayyad gold dinar (79 AH)",
+        "who": "Issued under ʿAbd al-Malik; currency users",
+        "what": "Epigraphic coin bearing Islamic formulas",
+        "when": "79 AH (698–699 CE)",
+        "where": "Umayyad caliphate; only identify mint if the specimen establishes it",
+        "why": "Currency and public expression of official identity",
+        "role": "Evidence for public formulas at the time, not independent proof of the revelations",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Mishnah",
+        "who": "Traditionally edited under Judah ha-Nasi; tannaitic teachings for students and legal authorities",
+        "what": "Six orders of laws and disputes",
+        "when": "Around 200 CE; many traditions older",
+        "where": "Roman Palestine; exact editorial location uncertain",
+        "why": "Organize and transmit rabbinic oral law",
+        "role": "Rabbinic transmission, law and communal practice; Avot 1:1 reports a chain of Torah transmission, not direct evidence for each link",
+        "source": "https://www.sefaria.org/Pirkei_Avot.1.1",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Jerusalem Talmud (Yerushalmi)",
+        "who": "Generations of Palestinian rabbis and anonymous editors; students and jurists",
+        "what": "Rabbinic discussion of the Mishnah and related traditions",
+        "when": "Late fourth to early fifth century CE, approximate",
+        "where": "Roman Palestine, especially Galilean scholarly settings; title does not establish composition in Jerusalem",
+        "why": "Preserve and develop legal discussion",
+        "role": "Palestinian rabbinic witness; compilation is distinct from the dates of material it transmits",
+        "source": "https://www.sefaria.org/texts/Talmud/Yerushalmi",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Babylonian Talmud (Bavli)",
+        "who": "Babylonian rabbinic generations and later anonymous editors; students and jurists",
+        "what": "Legal debates, stories and scriptural readings arranged by tractate",
+        "when": "Main formation c. fifth–sixth centuries CE; later editing disputed",
+        "where": "Sasanian Babylonia and successor milieu",
+        "why": "Preserve disputes and work out law and interpretation",
+        "role": "Bava Batra 14b–15a on scriptural authorship; Sanhedrin 43a’s Yeshu tradition is late and its historical identification disputed",
+        "source": "https://www.sefaria.org/Bava_Batra.14b ; https://www.sefaria.org/Sanhedrin.43a",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Maimonides’ Commentary on the Mishnah",
+        "who": "Moses Maimonides; Jewish students and readers",
+        "what": "Judeo-Arabic Mishnah commentary, including principles of faith in the introduction to Sanhedrin chapter 10",
+        "when": "Completed c. 1168 CE",
+        "where": "Work begun during migration and completed in Egypt",
+        "why": "Clarify Mishnah and articulate doctrinal commitments",
+        "role": "Medieval philosophical account of Jewish doctrines; not evidence that all Jews have held an identical creed",
+        "source": "https://www.sefaria.org/Rambam_on_Mishnah_Sanhedrin.10.1",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Mishneh Torah",
+        "who": "Moses Maimonides; intended for a broad Jewish readership",
+        "what": "Systematic Hebrew code of rabbinic law",
+        "when": "Late twelfth century CE, substantially complete by c. 1180",
+        "where": "Egypt",
+        "why": "Make the body of Jewish law accessible and systematically organized",
+        "role": "Medieval normative formulation of Judaism, not a report of biblical events",
+        "source": "https://www.sefaria.org/texts/Halakhah/Mishneh%20Torah",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Guide of the Perplexed",
+        "who": "Moses Maimonides; framed for his student Joseph ben Judah and philosophically trained readers",
+        "what": "Judeo-Arabic discussion of divine attributes, scriptural interpretation, creation and providence",
+        "when": "Late twelfth century CE, c. 1190",
+        "where": "Egypt",
+        "why": "Address tensions between philosophical reasoning and scripture",
+        "role": "Classical Jewish philosophy and limits of literal or positive predication about God",
+        "source": "https://www.sefaria.org/Guide_for_the_Perplexed",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Book of Beliefs and Opinions",
+        "who": "Saadia Gaon; educated Jewish readers",
+        "what": "Judeo-Arabic defense of creation, revelation and core Jewish beliefs using reason and scripture",
+        "when": "c. 933 CE",
+        "where": "Abbasid Iraq",
+        "why": "Resolve doubt and articulate rational grounds for Jewish faith",
+        "role": "A medieval Jewish model of reason and revelation, distinct from the ancient evidence it interprets",
+        "source": "https://www.sefaria.org/Emunot_VeDeot",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Kuzari",
+        "who": "Judah Halevi; Jewish readers in interreligious debate",
+        "what": "Judeo-Arabic dialogue in which a Khazar king questions representatives of competing worldviews",
+        "when": "First half of twelfth century CE, c. 1140",
+        "where": "Iberian intellectual milieu; precise final composition site uncertain",
+        "why": "Defend Judaism, especially tradition and public revelation",
+        "role": "Influential articulation of the Sinai collective-witness argument; literary dialogue, not an ancient firsthand report",
+        "source": "https://www.sefaria.org/Kuzari",
+        "source_label": "sefaria.org"
+      },
+      {
+        "title": "Merneptah Stele",
+        "who": "Issued in the name of Egyptian pharaoh Merneptah; public and court audience",
+        "what": "Victory inscription that names Israel among defeated groups",
+        "when": "c. 1208 BCE",
+        "where": "Thebes, Egypt; refers to Canaan",
+        "why": "Celebrate military success and royal power",
+        "role": "Early external attestation of a group called Israel; not evidence by itself for Exodus or Sinai",
+        "source": "",
+        "source_label": ""
+      },
+      {
+        "title": "Mesha Stele",
+        "who": "Commissioned by King Mesha of Moab; audience subjects and posterity under the god Chemosh",
+        "what": "Moabite royal inscription on war, rebuilding and relations with Israel",
+        "when": "Mid-ninth century BCE, approximately",
+        "where": "Dhiban, ancient Dibon, Jordan",
+        "why": "Commemorate Moabite victories and building works",
+        "role": "An external witness to Moab and Israel; compare 2 Kings 3 without presuming the two texts offer matching accounts",
+        "source": "https://collections.louvre.fr/en/ark:/53355/cl010120339",
+        "source_label": "collections.louvre.fr"
+      }
+    ]
+  },
+  {
+    "label": "South and East Asian sources",
+    "rows": [
+      {
+        "title": "Ṛgveda",
+        "who": "Multiple Vedic poet-priest lineages; ritual communities and patrons",
+        "what": "Hymns to deities, including competing creation images and uncertainty in 10.129",
+        "when": "Second millennium BCE, later compilation",
+        "where": "Northwestern South Asia",
+        "why": "Praise, invoke, and reflect in ritual settings",
+        "role": "Vedic oral transmission and religious diversity; creation is not a uniform Vedic doctrine",
+        "source": "https://global.oup.com/academic/product/the-rigveda-9780199370184",
+        "source_label": "global.oup.com"
+      },
+      {
+        "title": "Bṛhadāraṇyaka Upaniṣad",
+        "who": "Anonymous compilers; Vedic teachers and pupils, with named interlocutors including Yājñavalkya",
+        "what": "Dialogues on self, ultimate reality, rebirth and liberation",
+        "when": "First millennium BCE, early Upaniṣadic stratum; precise dates disputed",
+        "where": "Northern South Asia; precise location unknown",
+        "why": "Teach through debate and reinterpret ritual knowledge",
+        "role": "Evidence for Hindu philosophical developments rather than a single simple creator thesis",
+        "source": "https://global.oup.com/academic/product/the-early-upanisads-9780195124354",
+        "source_label": "global.oup.com"
+      },
+      {
+        "title": "Chāndogya Upaniṣad",
+        "who": "Anonymous Sāmaveda school compilers; ritual students and philosophical pupils",
+        "what": "Ritual reflections and instruction on self and being, including Uddālaka and Śvetaketu",
+        "when": "First millennium BCE, early Upaniṣadic stratum; precise dates disputed",
+        "where": "Northern South Asia; precise location unknown",
+        "why": "Interpret Vedic practice and impart knowledge of reality and self",
+        "role": "Supports the treatment of Upaniṣadic alternatives to simple creator theism",
+        "source": "https://global.oup.com/academic/product/the-early-upanisads-9780195124354",
+        "source_label": "global.oup.com"
+      },
+      {
+        "title": "Bhagavad Gītā",
+        "who": "Anonymous author or redactors; traditionally within Vyāsa’s epic; epic audience; Krishna addresses Arjuna",
+        "what": "Dialogue on action, duty, knowledge, devotion and liberation",
+        "when": "Late centuries BCE or early centuries CE; disputed",
+        "where": "South Asia; narrated in Kurukṣetra, not securely its place of composition",
+        "why": "Reconcile action and spiritual liberation amid Arjuna’s moral crisis",
+        "role": "Theism and ethics within Hindu traditions; 5.18, 4.13, and 18.47 complicate equality and role-based duty",
+        "source": "https://www.gitasupersite.iitk.ac.in/",
+        "source_label": "gitasupersite.iitk.ac.in"
+      },
+      {
+        "title": "Mahābhārata",
+        "who": "Multiple transmitters and redactors, traditionally Vyāsa; audiences of Sanskrit epic and instruction",
+        "what": "Dynastic conflict and extensive instruction on dharma",
+        "when": "Compiled over centuries; broadly late first millennium BCE to early first millennium CE",
+        "where": "South Asia; no single place secure",
+        "why": "Transmit epic traditions and explore duties and moral conflict",
+        "role": "13.113.8 supplies a reciprocity formulation for cross-tradition comparison",
+        "source": "https://sanskritdocuments.org/mirrors/mahabharata/mahabharata.html",
+        "source_label": "sanskritdocuments.org"
+      },
+      {
+        "title": "Manusmṛti",
+        "who": "Anonymous author or redactors speaking through Manu; Brahmanical learned readers",
+        "what": "Normative Sanskrit treatise on social, ritual and legal duties",
+        "when": "Around the beginning of the Common Era; dating disputed",
+        "where": "South Asia; exact origin uncertain",
+        "why": "Set out idealized norms rather than report uniform practice",
+        "role": "8.270 and 5.148 are evidence about hierarchy in one influential text, not how all Hindus behaved or what all traditions teach",
+        "source": "https://global.oup.com/academic/product/manus-code-of-law-9780195171464",
+        "source_label": "global.oup.com"
+      },
+      {
+        "title": "Nyāyakusumāñjali",
+        "who": "Udayana; Sanskrit philosophical peers and opponents",
+        "what": "Nyāya arguments defending Īśvara",
+        "when": "Around the 10th–11th centuries CE",
+        "where": "South Asia; exact composition site uncertain",
+        "why": "Give reasoned defenses of theism against competing schools",
+        "role": "Shows that reasoned creator theism exists within Hindu philosophy without exhausting it",
+        "source": "https://www.wisdomlib.org/hinduism/book/nyayakusumanjali-of-udayana",
+        "source_label": "wisdomlib.org"
+      },
+      {
+        "title": "Sāmaññaphala Sutta (DN 2)",
+        "who": "Buddha as attributed speaker; Ajātasattu as narrated listener; preserved by monastic reciters",
+        "what": "Fruits of contemplative life and summaries of rival teachers",
+        "when": "Early Buddhist oral material; individual wording and redaction not precisely dated",
+        "where": "Northern India; narrative at Rājagaha; Pāli transmission later elsewhere",
+        "why": "Contrast rival teachings and explain the gains of renunciation",
+        "role": "Evidence of a contested intellectual environment and the text’s treatment of alternatives",
+        "source": "https://suttacentral.net/dn2",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Kevaṭṭa Sutta (DN 11)",
+        "who": "Buddha as attributed speaker; addressed to Kevaṭṭa; monastic transmission",
+        "what": "Miracles and a story about Brahmā’s limited knowledge",
+        "when": "Early Buddhist oral material; exact redaction unknown",
+        "where": "Northern India; narrative at Nāḷandā",
+        "why": "Value instruction over displays and question claims of divine authority",
+        "role": "Shows Buddhist criticism of creator-like Brahmā’s supposed omniscience",
+        "source": "https://suttacentral.net/dn11",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Sigālovāda Sutta (DN 31)",
+        "who": "Buddha as attributed speaker; Sigālaka as narrated listener; transmitted by monastics",
+        "what": "Duties across household and social relationships",
+        "when": "Early Buddhist oral material; exact date unknown",
+        "where": "Northern India; narrative at Rājagaha",
+        "why": "Reinterpret ritual directions as ethical relationships",
+        "role": "Supplies evidence for early Buddhist lay ethics rather than merely monastic discipline",
+        "source": "https://suttacentral.net/dn31",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Kakacūpama Sutta (MN 21)",
+        "who": "Buddha as attributed speaker; monastic audience",
+        "what": "Patience, goodwill, and non-retaliation under severe abuse",
+        "when": "Early Buddhist oral material; exact date unknown",
+        "where": "Northern India; narrative at Sāvatthī",
+        "why": "Train disciples in goodwill even when harmed",
+        "role": "Contrasts Buddhist non-retaliation with other moral traditions",
+        "source": "https://suttacentral.net/mn21",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Cūḷakammavibhaṅga Sutta (MN 135)",
+        "who": "Buddha as attributed speaker; Subha as narrated listener",
+        "what": "Consequences of action and explanations for differences between lives",
+        "when": "Early Buddhist oral material; exact date unknown",
+        "where": "Northern India; narrative at Sāvatthī",
+        "why": "Explain ethical causation and rebirth",
+        "role": "Shows scope of karmic explanation, read beside the refusal to ascribe all feeling to past action in SN 36.21",
+        "source": "https://suttacentral.net/mn135",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Sīvaka Sutta (SN 36.21)",
+        "who": "Buddha as attributed speaker; Moḷiyasīvaka as narrated listener",
+        "what": "Multiple causes of feeling, not all reducible to prior action",
+        "when": "Early Buddhist oral material; exact date unknown",
+        "where": "Northern India; narrative at Rājagaha",
+        "why": "Correct a single-cause doctrine about experiences",
+        "role": "Qualifies blanket presentations of Buddhist karma or suffering",
+        "source": "https://suttacentral.net/sn36.21",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Dāna Sutta (AN 7.49)",
+        "who": "Buddha as attributed speaker; lay and monastic listeners in transmission",
+        "what": "Motives for giving and their consequences",
+        "when": "Early Buddhist oral material; exact date unknown",
+        "where": "Northern India; exact origin uncertain",
+        "why": "Distinguish morally different motives for giving",
+        "role": "Shows how Buddhist ethical appraisal concerns intention, not just outward behavior",
+        "source": "https://www.accesstoinsight.org/tipitaka/an/an07/an07.049.than.html",
+        "source_label": "accesstoinsight.org"
+      },
+      {
+        "title": "Dhammapada",
+        "who": "Anonymous anthology of verses traditionally attributed to the Buddha; monastics and laity",
+        "what": "Verses on mind, wrongdoing, non-hatred, and liberation",
+        "when": "Early Buddhist verses assembled at an uncertain date; versions differ",
+        "where": "South Asian Buddhist transmission; exact origin unknown",
+        "why": "Preserve memorable instruction for practice",
+        "role": "Offers concise primary evidence for moral teachings, including non-retaliation",
+        "source": "https://suttacentral.net/dhp",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Vinaya, Cullavagga 10.1",
+        "who": "Anonymous monastic compilers; speeches attributed to the Buddha, audience the monastic community",
+        "what": "Narrative of women’s ordination and contested rules for nuns",
+        "when": "Layered Vinaya; precise date and historical status disputed",
+        "where": "Northern Indian settings; transmitted by different schools",
+        "why": "Record or authorize institutional rules",
+        "role": "Shows tension between an opening to ordination and institutional hierarchy; not straightforward historical reportage",
+        "source": "https://suttacentral.net/pli-tv-kd20",
+        "source_label": "suttacentral.net"
+      },
+      {
+        "title": "Prajñāpāramitā (Perfection of Wisdom texts)",
+        "who": "Multiple anonymous Mahāyāna transmitters; bodhisattva practitioners",
+        "what": "Sūtra family developing perfection of wisdom and emptiness",
+        "when": "Early strata around turn of Common Era; expansions span centuries",
+        "where": "South Asia, then translated widely; precise origins vary",
+        "why": "Teach non-grasping wisdom in the bodhisattva path",
+        "role": "Evidence for later Mahāyāna developments and the context for Madhyamaka",
+        "source": "https://read.84000.co/translation/toh12.html",
+        "source_label": "read.84000.co"
+      },
+      {
+        "title": "Lotus Sūtra",
+        "who": "Anonymous Mahāyāna compilers; practitioners and preachers; Buddha as attributed speaker",
+        "what": "One vehicle, skillful means, and expansive accounts of the Buddha",
+        "when": "Around turn of Common Era and following centuries; layers disputed",
+        "where": "South Asia; specific origin uncertain",
+        "why": "Legitimate and teach a Mahāyāna path",
+        "role": "Shows doctrinal and textual development; traditionally attributed speech is not equivalent to eyewitness proof",
+        "source": "https://www.bdkamerica.org/product/the-lotus-sutra/",
+        "source_label": "bdkamerica.org"
+      },
+      {
+        "title": "Mūlamadhyamakakārikā",
+        "who": "Nāgārjuna; Buddhist philosophers and interlocutors",
+        "what": "Verses on dependent arising, emptiness, and mistaken claims of inherent nature",
+        "when": "Approximately 2nd–3rd centuries CE",
+        "where": "South Asia; exact site insecure",
+        "why": "Dismantle claims that things have self-sufficient intrinsic existence",
+        "role": "Core evidence for the Madhyamaka test: rejecting the demand for an ultimate foundation is not just proposing another foundation",
+        "source": "https://global.oup.com/academic/product/the-fundamental-wisdom-of-the-middle-way-9780195103175",
+        "source_label": "global.oup.com"
+      },
+      {
+        "title": "Viṃśatikā (Twenty Verses)",
+        "who": "Vasubandhu; Buddhist scholastic opponents and students",
+        "what": "Arguments concerning experience, representation, and external objects",
+        "when": "Around 4th–5th centuries CE; chronology disputed",
+        "where": "South Asian Buddhist scholastic milieu; precise location insecure",
+        "why": "Defend a Yogācāra account against realist objections",
+        "role": "Shows an alternative analysis of mind and world, not a single uniform Buddhist metaphysics",
+        "source": "https://www.bdkamerica.org/product/three-texts-on-consciousness-only/",
+        "source_label": "bdkamerica.org"
+      },
+      {
+        "title": "Ācārāṅga Sūtra",
+        "who": "Anonymous Śvetāmbara Jain transmitters; teaching ascribed to Mahāvīra and successors; ascetics",
+        "what": "Ascetic conduct, care for living beings, and non-injury",
+        "when": "Early Jain core with later layers; exact dates disputed",
+        "where": "Northern South Asian Jain transmission; exact origin unknown",
+        "why": "Guide the conduct of renunciants",
+        "role": "1.4.1 supports explicit treatment of Jain ahiṃsā in the moral comparison",
+        "source": "https://www.sacred-texts.com/jai/sbe22/index.htm",
+        "source_label": "sacred-texts.com"
+      },
+      {
+        "title": "Daodejing",
+        "who": "Traditionally Laozi; anonymous composite text; audiences include rulers and cultivators",
+        "what": "Dao, noncoercive action, simplicity and government",
+        "when": "Warring States, layered composition; earliest surviving manuscript evidence around 300 BCE",
+        "where": "Ancient China; precise origin uncertain",
+        "why": "Give guidance for cultivation and rule",
+        "role": "A non-personal Way is not straightforwardly equivalent to a creator or revealed lawgiver",
+        "source": "https://ctext.org/dao-de-jing",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Zhuangzi",
+        "who": "Inner chapters conventionally linked to Zhuang Zhou; later voices and editors; philosophical readers",
+        "what": "Stories and arguments about perspective, spontaneity, and distinctions",
+        "when": "Warring States and later layers; received recension later still",
+        "where": "Ancient China; no single secure place",
+        "why": "Unsettle fixed judgments and explore ways of living",
+        "role": "Provides a distinctive Chinese skeptical strand and cautions against forcing all traditions into one metaphysical question",
+        "source": "https://ctext.org/zhuangzi",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Analects",
+        "who": "Attributed sayings of Kongzi and disciples; anonymous generations of transmitters; students and officials",
+        "what": "Short exchanges on moral formation, ritual, and government",
+        "when": "Compiled after Confucius’s death, with Warring States layers",
+        "where": "Ancient China; Confucius associated with Lu, compilation site uncertain",
+        "why": "Preserve and teach moral and political exemplars",
+        "role": "Shows in particular the Confucian ethical focus and the ambiguity of interpreting Heaven as a creator",
+        "source": "https://ctext.org/analects",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Mencius",
+        "who": "Mengzi and disciples or later editors; narrated audiences include rulers and debate opponents",
+        "what": "Dialogues on humane government and moral cultivation",
+        "when": "Late Warring States; exact editorial history disputed",
+        "where": "Ancient China; discussions span multiple states",
+        "why": "Teach and defend a Confucian account of morality and government",
+        "role": "Shows diversity of Confucian accounts and the use of Heaven in moral language",
+        "source": "https://ctext.org/mengzi",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Xunzi",
+        "who": "Xun Kuang and a transmitted corpus; scholars, other schools, and rulers",
+        "what": "Essays on ritual, human dispositions, and the regularities of Heaven",
+        "when": "Late Warring States, with later editorial transmission",
+        "where": "Ancient China; exact origins of individual chapters uncertain",
+        "why": "Defend learning and ritual and dispute rival theories",
+        "role": "Distinguishes a more regular, non-interventionist account of Heaven from alternatives",
+        "source": "https://ctext.org/xunzi",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Zhu Xi, Collected Commentary on the Analects (Lunyu jizhu)",
+        "who": "Zhu Xi; students of the Confucian classics",
+        "what": "Commentary interpreting the Analects in a Song Confucian framework",
+        "when": "12th century CE",
+        "where": "Southern Song China",
+        "why": "Explain the classic as a program of learning and cultivation",
+        "role": "A later interpretive witness, not evidence that early Confucians held identical metaphysics",
+        "source": "https://ctext.org/si-shu-zhang-ju-ji-zhu/lun-yu-ji-zhu",
+        "source_label": "ctext.org"
+      },
+      {
+        "title": "Kojiki",
+        "who": "Ō no Yasumaro compiled a court text from traditions associated with Hieda no Are; imperial court",
+        "what": "Myths, genealogies and early imperial narratives",
+        "when": "Presented in 712 CE",
+        "where": "Nara-period Japan, court milieu",
+        "why": "Preserve court traditions and imperial genealogy",
+        "role": "Evidence for Japanese creation traditions and historicized imperial legitimation, not independent verification of origins",
+        "source": "https://kotenseki.nijl.ac.jp/",
+        "source_label": "kotenseki.nijl.ac.jp"
+      },
+      {
+        "title": "Nihon shoki",
+        "who": "Imperial commission traditionally associated with Prince Toneri and court compilers; court readership",
+        "what": "Chronicle of origins and imperial history preserving variant versions",
+        "when": "Completed 720 CE",
+        "where": "Nara-period Japan",
+        "why": "Provide an official court chronicle and genealogy",
+        "role": "The variants illustrate plurality within Japanese origins traditions rather than a single uncontested doctrine",
+        "source": "https://kotenseki.nijl.ac.jp/",
+        "source_label": "kotenseki.nijl.ac.jp"
+      }
+    ]
+  },
+  {
+    "label": "Other traditions and philosophical sources",
+    "rows": [
+      {
+        "title": "Guru Granth Sahib (Ādi Granth)",
+        "who": "Guru Arjan compiled hymns from Sikh Gurus and other saints for the Sikh community; Guru Gobind Singh is traditionally associated with the final recension",
+        "what": "Liturgical hymns on divine unity, devotion and liberation",
+        "when": "First compilation 1604; final recension early 18th c.",
+        "where": "Amritsar, Punjab, for the 1604 compilation",
+        "why": "Collect and preserve hymns for worship and instruction",
+        "role": "Sikh testimony to divine oneness and a religious path; not independent verification of revelation",
+        "source": "https://www.britannica.com/topic/Adi-Granth",
+        "source_label": "britannica.com"
+      },
+      {
+        "title": "Kitáb-i-Íqán (Book of Certitude; contextual only)",
+        "who": "Bahá’u’lláh, responding to questions from a maternal uncle of the Báb; subsequently a wider audience",
+        "what": "Interprets scripture and presents continuity of revelation",
+        "when": "1861–62",
+        "where": "Baghdad",
+        "why": "Explain fulfillment and recognition of successive messengers",
+        "role": "Context for §7.7.10; that section names no Bahá’í scripture, so this is not an additional item of evidence",
+        "source": "https://www.bahai.org/library/authoritative-texts/bahaullah/kitab-i-iqan/",
+        "source_label": "bahai.org"
+      },
+      {
+        "title": "Book of Mormon",
+        "who": "Traditionally ancient writers and editors Mormon and Moroni, translated by Joseph Smith; historical composition contested; addressed to later readers",
+        "what": "Narrative and teachings of ancient peoples, including the risen Jesus’s appearance",
+        "when": "Published 1830; 1820s dictation documented; ancient narrative dates are claims of text",
+        "where": "Dictated in New York and Pennsylvania; printed in Palmyra, New York",
+        "why": "Proclaim Jesus and the restoration, per its stated purpose",
+        "role": "Test case for modern claimed revelation and its connection to reported witnesses, not independent corroboration of the narrative",
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/title-page",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Testimonies of Three and Eight Witnesses",
+        "who": "Statements in names of three and eight men, addressed to readers",
+        "what": "Three describe angel and plates; Eight describe seeing and handling plates",
+        "when": "1829 attestations; published 1830",
+        "where": "Western New York traditionally associated with the Three; precise setting of Eight disputed",
+        "why": "Attest to the plates",
+        "role": "Distinguishes what is attested from the book’s truth or ancient provenance; grouped attestations not eleven independent surviving reports",
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/bofm/three",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Book of Abraham",
+        "who": "Traditionally Abraham, published through Joseph Smith; historical authorship contested; LDS readers",
+        "what": "Patriarchal narrative and cosmology",
+        "when": "Published 1842; papyri acquired 1835",
+        "where": "Published Nauvoo, Illinois; papyri from Egypt",
+        "why": "Present patriarchal revelation and teaching",
+        "role": "Tests a restoration/translation claim against externally inspectable Egyptian material; distinguish literal translation from catalyst readings",
+        "source": "https://www.churchofjesuschrist.org/study/manual/gospel-topics-essays/translation-and-historicity-of-the-book-of-abraham",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Avesta and Gāthās (Yasna 28–34, 43–51, 53)",
+        "who": "Gāthās attributed to Zarathustra; other Avestan texts multiple, mostly anonymous; transmitted by priestly communities",
+        "what": "Liturgical collection; oldest hymns address Ahura Mazda, right order and moral choice",
+        "when": "Old Avestan composition uncertain, often placed in late second or early first millennium BCE; later written transmission",
+        "where": "Eastern Iranian/Central Asian cultural setting tentatively; exact origin unknown",
+        "why": "Worship and moral instruction",
+        "role": "Zoroastrian moral dualism and divine goodness; do not equate Gāthās with later developed dualism",
+        "source": "https://www.iranicaonline.org/articles/gathas/",
+        "source_label": "iranicaonline.org"
+      },
+      {
+        "title": "Aristotle, Metaphysics Λ",
+        "who": "Aristotelian treatise associated with teaching and philosophical readers",
+        "what": "Substance, actuality, and unmoved mover",
+        "when": "4th c. BCE; compositional history disputed",
+        "where": "Greek philosophical milieu; specific composition location uncertain",
+        "why": "Investigate first principles",
+        "role": "Unmoved mover as classical background, distinct from biblical creator or a direct inference to a particular religion",
+        "source": "Manuscript’s cited edition; Book XII",
+        "source_label": ""
+      },
+      {
+        "title": "Augustine, Confessions XI",
+        "who": "Augustine addressing God rhetorically and Christian readers",
+        "what": "Creation, time, and the problem of “before” creation",
+        "when": "Late 390s CE",
+        "where": "Hippo Regius, Roman North Africa, probable",
+        "why": "Reflect on creation and time in an exegetical and confessional work",
+        "role": "Precedent that creation is not an event preceded by ordinary time",
+        "source": "https://www.newadvent.org/fathers/110111.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Anselm, Proslogion",
+        "who": "Anselm; monastic and philosophical readers, framed as prayer",
+        "what": "Meditation on God and ontological argument",
+        "when": "c. 1077–78",
+        "where": "Bec, Normandy",
+        "why": "Seek understanding of faith through a single line of thought",
+        "role": "Background for distinguishing an a priori case from the book’s comparative evidence",
+        "source": "Manuscript’s cited edition; chs. 2–3",
+        "source_label": ""
+      },
+      {
+        "title": "Aquinas, Summa Theologiae",
+        "who": "Thomas Aquinas; beginners in sacred doctrine, stated in prologue",
+        "what": "Systematic theology; Five Ways in I q.2 a.3",
+        "when": "1260s–1273, unfinished",
+        "where": "Written across several Italian/French postings; avoid assigning all to one city",
+        "why": "Teach sacred doctrine methodically",
+        "role": "Classical cosmological and teleological arguments; first cause does not itself identify a confessional worldview",
+        "source": "https://www.newadvent.org/summa/1002.htm",
+        "source_label": "newadvent.org"
+      },
+      {
+        "title": "Descartes, Meditations on First Philosophy",
+        "who": "René Descartes; philosophical/theological learned audience, with dedication to Paris theology faculty",
+        "what": "Methodic doubt, certainty, mind, God, and material world",
+        "when": "Latin first edition 1641",
+        "where": "Written chiefly in Dutch Republic; first published Paris",
+        "why": "Establish secure metaphysical foundations",
+        "role": "Background to skepticism and mind–body distinction; not proof of modern simulation claims",
+        "source": "Manuscript’s cited edition; Meditations I, II and VI",
+        "source_label": ""
+      },
+      {
+        "title": "Leibniz, Principles of Nature and Grace, Based on Reason",
+        "who": "Gottfried Wilhelm Leibniz; associated with Prince Eugene of Savoy; original address not wholly secure",
+        "what": "Sufficient reason and why there is something rather than nothing",
+        "when": "1714, published posthumously",
+        "where": "Late Leibniz’s Vienna-period context; precise place of composition not firm",
+        "why": "Concise account of his metaphysics",
+        "role": "Source of the sufficient-reason question used in the contingency discussion",
+        "source": "Manuscript’s cited edition; §§7–8",
+        "source_label": ""
+      },
+      {
+        "title": "Hume, Dialogues Concerning Natural Religion",
+        "who": "David Hume; philosophical reading public; interlocutors are literary voices",
+        "what": "Competing arguments about design and what causes can be inferred from effects",
+        "when": "Developed over years; posthumously published 1779",
+        "where": "Scottish/British Enlightenment; exact writing location varies",
+        "why": "Examine strengths and limits of natural theology",
+        "role": "Design inference may fail to establish uniqueness, perfection or ultimate divinity",
+        "source": "https://www.gutenberg.org/ebooks/4583",
+        "source_label": "gutenberg.org"
+      },
+      {
+        "title": "Hume, An Enquiry Concerning Human Understanding §X",
+        "who": "David Hume; philosophical reading public",
+        "what": "Testimony and assessment of miracle reports",
+        "when": "First published 1748",
+        "where": "British publication setting, London imprint",
+        "why": "Clarify evidential reasoning about testimony and extraordinary claims",
+        "role": "Contrast strength of witness reports with prior and rival explanations; not a categorical ban on miracle evidence",
+        "source": "https://www.gutenberg.org/ebooks/9662",
+        "source_label": "gutenberg.org"
+      },
+      {
+        "title": "Kant, Critique of Pure Reason",
+        "who": "Immanuel Kant; philosophical readers",
+        "what": "Limits of speculative reason; critiques traditional proofs of God",
+        "when": "1781; revised 1787",
+        "where": "Königsberg composition setting; Riga publication",
+        "why": "Determine the scope and limits of human knowledge",
+        "role": "Background for limits on inference from appearances to ultimate foundation",
+        "source": "Manuscript’s cited edition; Transcendental Dialectic",
+        "source_label": ""
+      },
+      {
+        "title": "Paley, Natural Theology",
+        "who": "William Paley; educated public and readers of natural theology",
+        "what": "Watch analogy and organismal design arguments",
+        "when": "1802",
+        "where": "England; published London",
+        "why": "Infer divine attributes from nature",
+        "role": "Classical design comparator for biological explanation; predates Darwin",
+        "source": "https://www.gutenberg.org/ebooks/50055",
+        "source_label": "gutenberg.org"
+      },
+      {
+        "title": "Darwin, On the Origin of Species",
+        "who": "Charles Darwin; scientific and educated public",
+        "what": "Common descent and natural selection",
+        "when": "1859 first edition",
+        "where": "England; published London",
+        "why": "Present evidence and a mechanism for diversification",
+        "role": "Natural explanation for adaptive complexity; does not by itself settle ultimate purpose",
+        "source": "https://darwin-online.org.uk/converted/published/1859_Origin_F373/1859_Origin_F373.html",
+        "source_label": "darwin-online.org.uk"
+      },
+      {
+        "title": "Pascal, Pensées",
+        "who": "Blaise Pascal; prospective apologetic readers; assembled posthumously",
+        "what": "Fragments on faith, hiddenness and wagering under uncertainty",
+        "when": "Written chiefly late 1650s–1662; first edited publication 1670",
+        "where": "France; first publication Paris",
+        "why": "Materials for an unfinished Christian apology",
+        "role": "Wager illustrates decision under uncertainty rather than raising a truth probability",
+        "source": "Manuscript’s cited edition; verify fragment numbering against that edition",
+        "source_label": ""
+      }
+    ]
+  },
+  {
+    "label": "Other documentary witnesses and arguments",
+    "rows": [
+      {
+        "title": "Septuagint",
+        "who": "Several translators and editors; Greek-speaking Jewish readers, later also Christians.",
+        "what": "Greek translations of Hebrew scriptures and associated writings.",
+        "when": "The Pentateuch began in the third century BCE; other books followed.",
+        "where": "Egypt is traditionally associated with the Pentateuch translation; provenance varies elsewhere.",
+        "why": "Make Jewish scriptures available for Greek reading and study.",
+        "role": "Appendix F.5 uses it as evidence of early textual forms, not a single fixed canonical list.",
+        "source": "Metzger and Ehrman, The Text of the New Testament, as cited",
+        "source_label": ""
+      },
+      {
+        "title": "Dead Sea Scrolls and the Great Isaiah Scroll",
+        "who": "Many ancient scribes; audiences vary by document.",
+        "what": "Biblical copies, community texts and other Jewish works.",
+        "when": "Mostly third century BCE to first century CE.",
+        "where": "Qumran caves are findspots; origins of individual pieces vary.",
+        "why": "Copy scripture and transmit different bodies of religious literature.",
+        "role": "Appendix F.5 uses the scrolls for both antiquity and variation in Jewish texts.",
+        "source": "https://dss.collections.imj.org.il/isaiah",
+        "source_label": "dss.collections.imj.org.il"
+      },
+      {
+        "title": "Aleppo Codex",
+        "who": "Shlomo ben Buya'a is associated with its copying, and Aaron ben Asher with its Masoretic annotations.",
+        "what": "An important, now incomplete manuscript of the Masoretic text.",
+        "when": "About 930 CE.",
+        "where": "Tiberias; later preserved in Aleppo.",
+        "why": "Preserve the Hebrew text with traditional reading notes.",
+        "role": "Appendix F.5 uses it as a medieval witness, not as a date for the books themselves.",
+        "source": "https://www.aleppocodex.org/",
+        "source_label": "aleppocodex.org"
+      },
+      {
+        "title": "Leningrad Codex",
+        "who": "The colophon names Samuel ben Jacob; it was made for readers of the Hebrew Bible.",
+        "what": "Complete dated manuscript of the Masoretic Hebrew Bible.",
+        "when": "1008 or 1009 CE.",
+        "where": "Probably Cairo; the common name refers to the library where it is kept.",
+        "why": "Transmit the Hebrew text with Masoretic vocalization and notes.",
+        "role": "Appendix F.5 uses it as a principal witness to the received Hebrew text.",
+        "source": "Metzger and Ehrman 2005, manuscript bibliography",
+        "source_label": ""
+      },
+      {
+        "title": "Papyrus 46",
+        "who": "Unknown scribe and commissioner.",
+        "what": "An early Greek manuscript containing a collection of Paul's letters; incomplete.",
+        "when": "Around the end of the second or beginning of the third century CE; debated.",
+        "where": "Acquired in Egypt; copying site unknown.",
+        "why": "Collect and transmit Pauline correspondence; exact original use unclear.",
+        "role": "Appendix F.5 distinguishes the age of this surviving copy from the earlier composition of the letters.",
+        "source": "Metzger and Ehrman 2005, manuscript bibliography",
+        "source_label": ""
+      },
+      {
+        "title": "Codex Sinaiticus",
+        "who": "Several ancient scribes and correctors; original commissioner unknown.",
+        "what": "Greek Bible codex with a complete New Testament and other early Christian writings.",
+        "when": "Fourth century CE.",
+        "where": "Copying place disputed; preservation at Sinai does not establish production there.",
+        "why": "Transmit a collection of texts for Christian use.",
+        "role": "Appendix F.5 compares collection boundaries and witnesses to the shorter ending of Mark.",
+        "source": "https://www.codexsinaiticus.org/en/",
+        "source_label": "codexsinaiticus.org"
+      },
+      {
+        "title": "Codex Vaticanus",
+        "who": "Ancient scribes and later correctors; original commissioner unknown.",
+        "what": "Greek Bible manuscript with an incomplete surviving New Testament.",
+        "when": "Fourth century CE.",
+        "where": "Copying place uncertain; now in the Vatican Library.",
+        "why": "Copy a collection of biblical texts; exact commission unknown.",
+        "role": "Appendix F.5 uses it alongside Sinaiticus when discussing particular readings.",
+        "source": "https://digi.vatlib.it/view/MSS_Vat.gr.1209",
+        "source_label": "digi.vatlib.it"
+      },
+      {
+        "title": "Textus Receptus",
+        "who": "Erasmus and later editors; readers of the printed Greek New Testament.",
+        "what": "A family of printed editions, not a single ancient manuscript.",
+        "when": "Erasmus's first edition appeared in 1516; the name is later.",
+        "where": "First printed in Basel; later editions appeared elsewhere.",
+        "why": "Make the Greek text available in print for study and translation.",
+        "role": "Appendix F.5 uses it to trace the tradition behind the King James Version and its later readings.",
+        "source": "Metzger and Ehrman 2005, manuscript bibliography",
+        "source_label": ""
+      },
+      {
+        "title": "Zafarnama",
+        "who": "Persian verse letter attributed to Guru Gobind Singh, addressed to Aurangzeb.",
+        "what": "A challenge over broken assurances and a defense of resistance.",
+        "when": "Usually dated 1705–06.",
+        "where": "Punjab region; exact drafting site uncertain.",
+        "why": "Challenge the emperor's conduct and justify resistance.",
+        "role": "§8.12.5 reads verse 22 in its context of last-resort resistance.",
+        "source": "Fenech 2013, The Sikh Zafar-namah of Guru Gobind Singh",
+        "source_label": ""
+      },
+      {
+        "title": "Sikh Rehat Maryada",
+        "who": "Institutional code developed and adopted by the Shiromani Gurdwara Parbandhak Committee for Sikh communities.",
+        "what": "Rules for worship, initiation, and conduct.",
+        "when": "Twentieth-century compilation and approval in stages.",
+        "where": "Amritsar, Punjab, for institutional adoption.",
+        "why": "Set common standards for personal and collective practice.",
+        "role": "§8.12 uses it when discussing duties, discipline, and service.",
+        "source": "https://sgpc.net/wp-content/uploads/2025/06/Sikh-Rehat-Maryada-English-n.pdf",
+        "source_label": "sgpc.net"
+      },
+      {
+        "title": "Black Elk Speaks",
+        "who": "Oglala Lakota holy man Black Elk, as told through interpretation to John G. Neihardt, who shaped the book for a public readership.",
+        "what": "Edited account of visions, rituals, and personal and communal history.",
+        "when": "Principal interviews in 1931; publication in 1932.",
+        "where": "Interviews at Pine Ridge, South Dakota.",
+        "why": "Preserve and present Black Elk's account to readers.",
+        "role": "§7.7 distinguishes Black Elk's testimony, Neihardt's framing, and the fuller interview record.",
+        "source": "https://www.nebraskapress.unl.edu/bison-books/9780803265646/the-sixth-grandfather/",
+        "source_label": "nebraskapress.unl.edu"
+      },
+      {
+        "title": "Ifá verse corpus",
+        "who": "Generations of Yoruba diviners; audiences include apprentices and ritual clients.",
+        "what": "An oral corpus of verses and accounts used in divination.",
+        "when": "Individual origins generally undatable; modern collections document earlier practice.",
+        "where": "Yoruba cultural regions, including present-day Nigeria and Benin.",
+        "why": "Train practitioners and provide inherited counsel in consultations.",
+        "role": "§7.7 distinguishes documented oral discipline from independently tested predictive accuracy.",
+        "source": "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+        "source_label": "ich.unesco.org"
+      },
+      {
+        "title": "Imperial Rescript of 1 January 1946",
+        "who": "Emperor Shōwa, Hirohito, speaking to the Japanese public.",
+        "what": "A postwar rescript rejecting a stated conception of imperial divinity and superiority.",
+        "when": "1 January 1946.",
+        "where": "Tokyo, occupied Japan.",
+        "why": "Reframe emperor and people’s relationship after defeat.",
+        "role": "§7.7 does not read its wording as an explicit renunciation of descent from Amaterasu.",
+        "source": "https://www.ndl.go.jp/constitution/e/shiryo/03/056shoshi.html",
+        "source_label": "ndl.go.jp"
+      },
+      {
+        "title": "Doctrine and Covenants",
+        "who": "Mainly early revelations attributed to Joseph Smith, with later LDS documents; audiences differ.",
+        "what": "Collection on doctrine, church organization, and practice.",
+        "when": "Early material principally 1820s–1840s; first collection under this title in 1835.",
+        "where": "Revelations from several locations; the 1835 volume was published in Kirtland, Ohio.",
+        "why": "Guide the new church and its members.",
+        "role": "§7.7 identifies it as LDS canon without scoring every document independently.",
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/dc-testament/introduction?lang=eng",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Pearl of Great Price",
+        "who": "Franklin D. Richards compiled writings attributed to Joseph Smith for LDS readers.",
+        "what": "Includes the Book of Abraham, Joseph Smith's history, and other writings.",
+        "when": "First compiled 1851; canonized 1880.",
+        "where": "The first edition was issued in Liverpool; the texts themselves have different origins.",
+        "why": "Make selected materials available to church members.",
+        "role": "§7.7 identifies it as LDS canon and separately evaluates the Book of Abraham.",
+        "source": "https://www.churchofjesuschrist.org/study/scriptures/pgp/introduction?lang=eng",
+        "source_label": "churchofjesuschrist.org"
+      },
+      {
+        "title": "Lucretius, On the Nature of Things",
+        "who": "Lucretius addresses Memmius and a Roman readership.",
+        "what": "Epicurean poem on atoms, life, death, and fear.",
+        "when": "First century BCE.",
+        "where": "Late Republican Roman world; exact writing site uncertain.",
+        "why": "Teach Epicurean philosophy and dispel fears.",
+        "role": "§8.10 distinguishes ancient atomism from experimentally tested modern science.",
+        "source": "Lucretius, cited translation, book 5",
+        "source_label": ""
+      },
+      {
+        "title": "Spinoza, Ethics",
+        "who": "Baruch Spinoza; philosophical readers.",
+        "what": "Geometrically arranged discussion of substance, God or Nature, mind, and freedom.",
+        "when": "Published posthumously in 1677.",
+        "where": "Dutch Republic.",
+        "why": "Explain mind and action within a unified account of nature.",
+        "role": "§7.9 uses it to distinguish pantheism from belief in a personal designer.",
+        "source": "Spinoza 1677/1985, Curley edition",
+        "source_label": ""
+      }
+    ]
+  }
+]
