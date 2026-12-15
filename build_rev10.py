@@ -2095,6 +2095,8 @@ def build():
     apply_context_moral_revisions(body)
     apply_rev12_fixes(body)
     add_robustness_section(body)
+    from divine_profiles import insert_profiles
+    insert_profiles(body, make_para)
     from source_context import docx_parts as _source_context_parts, add_relationships as _source_context_links
     context_paras, context_links = _source_context_parts(make_para, make_heading2, make_heading3, make_run)
     context_at = find_idx("APPENDIX G")

@@ -28,7 +28,7 @@ By **Jack Broda**. The cover retains “Eleventh Revision”; the current book a
 
 - **Appendix F.6:** 213 primary-source profiles and 33 cross-tradition authority notes. The profiles cover all 66 books in the Protestant canon, the additional Catholic and Orthodox books and additions listed in Appendix F, and primary sources used across the other traditions. Each profile distinguishes author and audience, content, date, place, purpose, and evidential use. The timeline separates Nicaea’s doctrinal role from the gradual reception of biblical books and asks comparable questions of other traditions without assuming they each had councils or a closed canon.
 - **New philosophical context:** §7.6.5 gives the Madhyamaka challenge to an independent foundation and the contingency reply; §8.5.5 uses a language-model analogy to illustrate the limits of understanding. §1.2 explains why the book invites fair comparison rather than conversion or abandonment of belief. The additions do not change the scores; the separate ethics rubric (§8.12) also remains illustrative.
-- **Editions:** the [phone reader](https://darthsalad465.github.io/weighing-worldviews/reader/) and [full web book](https://darthsalad465.github.io/weighing-worldviews/) include the source guide, as do the [Word manuscript](Weighing_Worldviews_X.docx) and [417-page PDF](Weighing_Worldviews_X.pdf). The [Essential Guide](https://darthsalad465.github.io/weighing-worldviews/guide.html) is an abridgment, not a copy of the appendix. The [atlas](https://darthsalad465.github.io/weighing-worldviews/atlas.html) is a visual companion.
+- **Editions:** the [phone reader](https://darthsalad465.github.io/weighing-worldviews/reader/) and [full web book](https://darthsalad465.github.io/weighing-worldviews/) include the source guide, as do the [Word manuscript](Weighing_Worldviews_X.docx) and [PDF](Weighing_Worldviews_X.pdf). The [Essential Guide](https://darthsalad465.github.io/weighing-worldviews/guide.html) is an abridgment, not a copy of the appendix. The [atlas](https://darthsalad465.github.io/weighing-worldviews/atlas.html) is a visual companion.
 - **Reader tools:** bookmarks or reading position where supported, browser-local highlights and notes, custom colors, focus mode, and optional machine translation of headings and prose. If a whole passage cannot be translated, the reader keeps it in English and reports incomplete translation. The [audio manifest](docs/reader/audio/manifest.json) lists sections with prerecorded English narration; other sections use available device voices. Highlighting for recorded speech uses estimated timing. See the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ---
@@ -110,6 +110,8 @@ python build_essential_guide.py
 python atlas/build_atlas.py
 node reader/test_translation.cjs
 ~~~
+
+Chapters 5–7 include 16 concise profiles of God or ultimate reality. Each describes a tradition on its own terms before evaluating its claims; the profiles do not change the model or its scores. The text is maintained in [divine_profiles.json](divine_profiles.json).
 
 Appendix F.6 reads from [source_context.json](source_context.json); [source_context.py](source_context.py) builds its Word section. See [third-party notices](THIRD_PARTY_NOTICES.md) for narration provenance and provider limits.
 
