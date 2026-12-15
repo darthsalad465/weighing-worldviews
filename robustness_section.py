@@ -551,6 +551,106 @@ def section_f(H):
     ]
 
 
+def _largest_pct(row):
+    """Share of the largest particular religion in one division of Table 65h."""
+    if "largest_religion_pct" in row[1]:
+        return row[1]["largest_religion_pct"]
+    return float(row[2].rsplit(" ", 1)[1].rstrip("%"))
+
+
+def summary_rows():
+    """Table 65p: each headline result checked against Stages A-D."""
+    a, b, c, d = rm.stage_a(), rm.stage_b(), rm.stage_c(), rm.stage_d()
+    dep = [v for k, v in a.items()]
+    carv = carvings(b)
+    nd, nc = len(dep), len(carv)
+    computed = [r for r in carv if not r[2].startswith("not ")]
+    rel_keys = ("buddhism", "judaism", "nicene", "islam", "vedanta")
+    tests = [
+        ("Naturalism ahead of perfect theism",
+         lambda r: r["naturalism"] > r["perfect_theism"], c["Naturalism against perfect theism"]["points"],
+         d["share_naturalism_leads_perfect_theism"], None),
+        ("Naturalism ahead of the purposive family",
+         lambda r: r["naturalism"] > r["purposive"], c["Naturalism against the purposive family"]["points"],
+         d["share_naturalism_leads_purposive"], None),
+        ("Naturalism below one half", lambda r: r["naturalism"] < 50, None,
+         1 - d["share_above_half"]["naturalism"], None),
+        ("Some deity (Q3) below one half", lambda r: r["any_deity_q3"] < 50,
+         c["No deity against some deity (Q3)"]["points"], 1 - d["share_above_half"]["any_deity_q3"], None),
+        ("Traditional Buddhism the largest particular religion",
+         lambda r: max(rel_keys, key=lambda k: r[k]) == "buddhism", c["Buddhism against Judaism"]["points"],
+         d["share_largest_religion"]["buddhism"],
+         sum(1 for r in computed if "Buddhism" in r[2])),
+        ("Every particular religion under 10%", None, None, 1.0 if d["max_religion"] < 10 else 0.0,
+         sum(1 for r in computed if _largest_pct(r) < 10)),
+    ]
+    rows = []
+    for label, fn, prior_pts, draws_share, div_override in tests:
+        if label.startswith("Every particular"):
+            dep_ok = sum(1 for v in dep if max(v[k] for k in rel_keys) < 10)
+        else:
+            dep_ok = sum(1 for v in dep if fn(v))
+        if div_override is not None:
+            div_ok, div_n = div_override, len(computed)
+        else:
+            div_ok, div_n = sum(1 for r in carv if fn(r[1])), nc
+        if dep_ok == nd and div_ok >= div_n - 1 and draws_share >= 0.95:
+            status = "Firm"
+        elif draws_share >= 0.75 and div_ok * 2 >= div_n:
+            status = "Leans this way"
+        else:
+            status = "Open"
+        rows.append([label, f"{dep_ok} of {nd}", f"{div_ok} of {div_n}",
+                     "not tested" if prior_pts is None else f"{prior_pts:.2f} points",
+                     f"{draws_share * 100:.1f}%", status])
+    return rows
+
+
+def section_g(H):
+    rows = summary_rows()
+    return [
+        H.make_heading3("9.24.6 What the tests show together"),
+        H.make_para(
+            "Table 65p puts the four tests side by side. For each headline result it shows how many of the dependence settings "
+            "of Table 65g and of the divisions of Table 65h keep it, the smallest prior change that reverses it (Table 65j), and "
+            "the share of the joint likelihood draws of Table 65m in which it holds. The reference figures themselves are "
+            "unchanged from Revision X."),
+        H.make_caption_title("TABLE  65p     /     Which headline results survive the robustness tests"),
+        H.make_table(["Result", "Dependence settings", "Divisions", "Prior change to reverse", "Likelihood draws",
+                      "Status"], rows, [2603, 1250, 1100, 1550, 1300, 1500]),
+        H.make_how_to_read(
+            "Firm means the result holds in every dependence setting, in all but at most one division and in at least 95% of "
+            "likelihood draws. Leans this way means it holds in at least three quarters of draws and at least half the divisions. "
+            "Open means neither. For the two rows about particular religions, divisions count only those in which the "
+            "religions are computed separately. Dependence settings include the reference. Computed by robustness_section.py from robustness_model.py."),
+        H.make_callout(
+            "Finding.",
+            "Two results are firm: naturalism ahead of perfect theism, and every particular religion far below one in ten. "
+            "Naturalism’s lead over the purposive family, and the conclusion that neither naturalism nor some deity reaches "
+            "one half, lean the same way under most tests but can be reversed by reasonable choices. Which particular religion "
+            "comes first is open."),
+    ]
+
+
+# Chapter 11: a paragraph after the one that starts with this text.
+CH11_AFTER = "Theism, deism and a limited creator together receive about 36%"
+
+
+def ch11_paragraph(H):
+    d = rm.stage_d()
+    c = rm.stage_c()
+    pts = c["Naturalism against the purposive family"]["points"]
+    lo, hi = int(pts), int(pts) + 1
+    return H.make_para(
+        "Revision XII tested these results against four internal objections (§9.24, Table 65p). Naturalism’s lead over perfect "
+        "theism held in every test except an equal prior for every named branch. Its lead over the purposive family held in "
+        f"about {d['share_naturalism_leads_purposive'] * 100:.0f}% of joint likelihood draws and in six of ten ways of dividing "
+        f"the worldviews, and moving between {lo} and {hi} points of prior reverses it. The order of the particular religions "
+        "rests on prior differences of less than half a point and on historical judgments whose ranges overlap, so this study "
+        "does not rank them against one another with any confidence. Sections 10.5.3 to 10.5.5 explain what numbers of this "
+        "kind can and cannot claim.")
+
+
 def build(H):
     els = [
         H.make_heading2("9.24 Robustness tests added in Revision XII", page_break=True),
@@ -566,4 +666,5 @@ def build(H):
     els += section_c(H)
     els += section_d(H)
     els += section_e(H)
+    els += section_g(H)
     return els

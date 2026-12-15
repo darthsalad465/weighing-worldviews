@@ -8,7 +8,8 @@ reports how the posteriors move when one contestable modelling choice changes:
   B. Alternative partitions of the hypothesis space.
   C. Prior rationale and the smallest prior change that flips each headline result.
   D. Low / central / high ranges for the main likelihood ratios.
-  E. Reconstruction of Revision IX sensitivity rows from published inputs.
+
+The Revision IX figures are rebuilt separately by rev9_reproduce.py (Stage E).
 
 Run:  python robustness_model.py   (writes outputs/robustness.json)
 """
@@ -344,10 +345,14 @@ def stage_d(draws=20000, seed=12):
         return round(v[int(p * (len(v) - 1))] * 100, 2)
 
     joint = {k: {"p5": q(v, 0.05), "p50": q(v, 0.5), "p95": q(v, 0.95)} for k, v in samples.items()}
+    share_above_half = {k: round(sum(x > 0.5 for x in samples[k]) / draws, 3)
+                        for k in ("naturalism", "perfect_theism", "any_deity_q3")}
     return {"one_at_a_time": one_at_a_time, "joint": joint, "draws": draws, "seed": seed,
             "share_naturalism_leads_purposive": round(nat_lead_purp / draws, 3),
             "share_naturalism_leads_perfect_theism": round(nat_lead_pt / draws, 3),
-            "share_largest_religion": {k: round(v / draws, 3) for k, v in largest.items()}}
+            "share_largest_religion": {k: round(v / draws, 3) for k, v in largest.items()},
+            "share_above_half": share_above_half,
+            "max_religion": max(max(samples[k]) for k in RELIGION_KEYS) * 100}
 
 
 def main():

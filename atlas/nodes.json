@@ -1605,6 +1605,42 @@
         "ai_panel",
         "unconceived"
       ]
+    },
+    {
+      "id": "robustness",
+      "group": "math",
+      "x": -310,
+      "y": 465,
+      "r": 26,
+      "metric": "2 firm · 3 lean · 1 open",
+      "section": "§9.24 · Table 65p",
+      "title": {
+        "en": "Robustness Tests (Rev. XII)",
+        "es": "Pruebas de robustez",
+        "fr": "Tests de robustesse",
+        "de": "Robustheitstests",
+        "pt": "Testes de robustez",
+        "it": "Test di robustezza",
+        "zh": "稳健性检验",
+        "ar": "اختبارات المتانة"
+      },
+      "summary": {
+        "en": "Revision XII tests dependence between evidence, ten ways of dividing the worldviews, the prior change that reverses each result, and a range for each likelihood ratio. Naturalism stays ahead of perfect theism; its lead over the purposive family holds in ~85% of draws; the order of the religions is open.",
+        "es": "La Revisión XII prueba la dependencia entre evidencias, diez formas de dividir las cosmovisiones, el cambio de previo que invierte cada resultado y un rango para cada razón de verosimilitud. El naturalismo sigue por delante del teísmo perfecto; su ventaja sobre la familia con propósito se mantiene en ~85% de las simulaciones; el orden de las religiones queda abierto.",
+        "fr": "La Révision XII teste la dépendance entre les preuves, dix découpages des visions du monde, le changement de prior qui inverse chaque résultat et une plage pour chaque rapport de vraisemblance. Le naturalisme reste devant le théisme parfait ; son avance sur la famille finaliste tient dans ~85 % des tirages ; l’ordre des religions reste ouvert.",
+        "de": "Revision XII prüft Abhängigkeiten zwischen Belegen, zehn Einteilungen der Weltanschauungen, die Prior-Änderung, die jedes Ergebnis umkehrt, und eine Spanne für jedes Likelihood-Verhältnis. Der Naturalismus bleibt vor dem perfekten Theismus; sein Vorsprung vor der zweckgerichteten Familie hält in ~85 % der Ziehungen; die Reihenfolge der Religionen bleibt offen.",
+        "pt": "A Revisão XII testa a dependência entre evidências, dez formas de dividir as cosmovisões, a mudança de prior que inverte cada resultado e uma faixa para cada razão de verossimilhança. O naturalismo continua à frente do teísmo perfeito; sua vantagem sobre a família com propósito se mantém em ~85% das simulações; a ordem das religiões fica em aberto.",
+        "it": "La Revisione XII verifica la dipendenza tra le prove, dieci modi di suddividere le visioni del mondo, la variazione del prior che inverte ogni risultato e un intervallo per ogni rapporto di verosimiglianza. Il naturalismo resta davanti al teismo perfetto; il suo vantaggio sulla famiglia finalistica regge nel ~85% delle estrazioni; l’ordine delle religioni resta aperto.",
+        "zh": "第十二修订版检验了证据之间的相关性、十种世界观划分方式、足以逆转各结论的先验变化，以及每个似然比的取值范围。自然主义始终领先完美有神论；其对目的论家族的领先在约85%的抽样中成立；各宗教之间的排序仍无定论。",
+        "ar": "تختبر المراجعة الثانية عشرة الاعتماد بين الأدلة، وعشر طرق لتقسيم الرؤى الكونية، وتغيّر الاحتمال المسبق الذي يقلب كل نتيجة، ونطاقًا لكل نسبة أرجحية. تبقى الطبيعانية متقدمة على الألوهية الكاملة؛ ويصمد تقدمها على العائلة الهادفة في نحو 85% من السحبات؛ ويبقى ترتيب الأديان مفتوحًا."
+      },
+      "detail": "Table 65p: firm = naturalism ahead of perfect theism, and every particular religion far below 10%. Leaning = naturalism ahead of the purposive family (3.48 prior points reverse it), naturalism below one half, some deity below one half. Open = which religion comes first (0.17 prior points swap Buddhism and Judaism). All 483 printed Revision IX figures were recomputed by rev9_reproduce.py and match.",
+      "connections": [
+        "hub",
+        "equal5",
+        "montecarlo",
+        "permissiveness"
+      ]
     }
   ]
 }

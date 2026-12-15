@@ -630,6 +630,12 @@
       "judaism": 0.226,
       "buddhism": 0.701,
       "vedanta": 0.0
-    }
+    },
+    "share_above_half": {
+      "naturalism": 0.054,
+      "perfect_theism": 0.0,
+      "any_deity_q3": 0.028
+    },
+    "max_religion": 3.6286011405976613
   }
 }

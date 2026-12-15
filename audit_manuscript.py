@@ -308,6 +308,26 @@ def main():
         assert "Agreement among AI reviewers is not independent confirmation." in full_text
         print("[PASS] Revision XII fixes present: briefs agree, wager not duplicated, Patch Debt removed, 0.661 and 3.21 explained.")
 
+        # 5f. Revision XII robustness tests: §9.24 and §§10.5.3-10.5.5 present, the Revision IX
+        #     rebuild reproduces every figure it checks, and the summaries quote the computed values.
+        for head in ["9.24 Robustness tests added in Revision XII", "9.24.1 ", "9.24.2 ", "9.24.3 ", "9.24.4 ", "9.24.5 ",
+                     "9.24.6 ", "10.5.3 ", "10.5.4 ", "10.5.5 "]:
+            assert sum(1 for t in texts if t.startswith(head)) == 1, f"Heading {head!r} missing or repeated"
+        for tab in "ghijklmnop":
+            assert table_after(f"TABLE  65{tab} "), f"Table 65{tab} missing"
+        r9 = json.load(open(os.path.join(BASE_DIR, "outputs", "rev9_reproduction.json"), encoding="utf-8"))
+        assert r9["reproduced"] == r9["checked"] and not r9["not_reproduced"], "Revision IX rebuild has unreproduced figures"
+        assert f"All {r9['checked']} printed figures reproduce" in full_text
+        assert f"All {r9['checked']} printed Revision IX figures were recomputed" in full_text
+        rob = json.load(open(os.path.join(BASE_DIR, "outputs", "robustness.json"), encoding="utf-8"))
+        share = round(rob["D_likelihood_ranges"]["share_naturalism_leads_purposive"] * 100)
+        assert f"holds in about {share}% of joint likelihood draws" in full_text, "Abstract lead share differs from robustness.json"
+        assert f"held in about {share}% of joint likelihood draws" in full_text, "Chapter 11 lead share differs from robustness.json"
+        sec = full_text[full_text.index("9.24 Robustness tests added in Revision XII"):full_text.index("CHAPTER  10")]
+        assert "—" not in sec, "§9.24 contains an em-dash"
+        print(f"[PASS] Revision XII robustness tests present (§9.24, Tables 65g–65p, §§10.5.3–10.5.5); "
+              f"{r9['checked']} of {r9['checked']} Revision IX figures reproduce; summaries match the computed values.")
+
         # 6. Check doubled consecutive words in all Revision X sections
         rev10_markers = ["4.27 The simulation hypothesis", "9.22 Incorporating simulated existence", "9.23 Shannon log-odds", "10.15 Structural fairness audit", "11.12 Revision X synthesis"]
         doubled = []

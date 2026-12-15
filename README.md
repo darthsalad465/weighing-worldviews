@@ -39,6 +39,7 @@ Headline figures here and in the book's Abstract and Chapter 11 are rounded to w
 
 ### Key Methodological Findings
 - **How big is naturalism's lead? Slight.** Naturalism (about 43%) leads the purposive family (about 36%) by about 7 points. By the book's own standard (§3.2.6) that is a slight lead, because reasonable changes reverse it: doubling the theistic prior (Table 45), a cell of the §9.8.3 grid, five equal macro-families (§10.15), or a suffering factor of 0.70 instead of 0.50 in the engine (purposive about 41% to naturalism 39%). Other reasonable changes widen it, such as a suffering factor of 0.25 (about 50% to 27%). Across the eight simulation scenarios of §9.22, naturalism stays between about 40% and 45%.
+- **Revision XII robustness tests (§9.24, Table 65p):** The model is tested for dependence between evidence columns, ten ways of dividing the worldviews, the prior change that would reverse each result, and a low, central and high value for each likelihood ratio. Two results are firm: naturalism ahead of perfect theism (every test but an equal prior for each named branch; 13 points of prior to reverse) and every particular religion far below 10%. Naturalism's lead over the purposive family holds in about 85% of joint likelihood draws and 6 of 10 divisions, and between 3 and 4 points of prior reverse it. The order of the particular religions is open: adjacent pairs swap with under half a point of prior. §§10.5.3–10.5.5 explain what numbers of this kind can and cannot claim.
 - **Simulation separates Q1 from Q2 (§4.27, §9.22):** Under higher Bostromian demographic priors (10%–20%), **Q1** crosses 50% (reaching **about 60%** at 20% prior) while **Q2** remains near **40–43%**, demonstrating numerically that our observable universe could be intentionally created even if ultimate reality is naturalistic.
 - **Shannon Log-Odds Bit-Ledger & Epistemic Pareto Frontier (§9.23):** Only **3 of the 10** mutually exclusive metaphysical families sit on the baseline Epistemic Pareto Frontier (**Perfect theism**, **Unsimulated physicalism**, and **Russellian naturalism**). Naturalism and purposive ultimate reality are separated by only **0.25 bits** (a quarter of a coin flip), whereas Perfect theism and Nicene Christianity are separated by **3.93 bits** (~15:1).
 - **Structural Fairness Audit (§10.15):** The ranking depends on how the starting priors are grouped. With **five equal macro-families**, Naturalism falls from about 43% to **about 20%** and Purposive ultimate reality leads at **about 34%** (Q1 about 39%, Q2 about 37%). With **three equal macro-families**, Naturalism keeps the lead at **about 34%** to **26%** (Q1 about 31%, Q2 about 28%). Under an **Equal-9-Families** test, Naturalism stands at **about 32%** right beside Purposive ultimate reality at **about 30%** (Q3* about 52%).
@@ -52,8 +53,12 @@ Headline figures here and in the book's Abstract and Chapter 11 are rounded to w
 Requires **Python 3.9+** with `numpy`, `matplotlib`, `Pillow`, and `pymupdf` (for PDF verification):
 
 ```bash
-# 1. Reproduce the Revision IX baseline figures (not the Rev. IX grids; see "Not included" below) and compute the Rev. X/XI 23-branch sensitivities
+# 1. Reproduce the Revision IX baseline figures and compute the Rev. X/XI 23-branch sensitivities
 python simulation_model.py
+
+# 1b. Revision XII: rebuild all 483 printed Revision IX figures, and run the robustness tests of §9.24
+python rev9_reproduce.py
+python robustness_model.py
 
 # 2. Compute Shannon log-odds bit-ledger, 2D Epistemic Pareto Frontier, and Equal-Family Fairness Audit
 python mdl_model.py
@@ -85,7 +90,7 @@ python audit_manuscript.py
 
 The Contents page is an automatic table of contents. A plain LibreOffice export leaves its page numbers blank; either run step 8, or in LibreOffice choose **Tools > Update > Update All** before **File > Export as PDF** (that route gives dotted leader lines instead of the book's plain style).
 
-**Not included:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote, which produced the Revision IX sensitivity grids in §§9.8–9.21 and Appendix H.7–H.8. The book says so where it cites them. `simulation_model.py` reproduces the Revision IX headline values (naturalism 43.90%, perfect theism 18.62%, purposive 35.59%, Nicene 1.23%, any deity 42.39%, biological split 44.27%), but not the deity, biology and joint grids, most rows of Table 45 or the §4.14 existence checks.
+**Not published:** the earlier scripts `model.py`, `deity.py`, `joint.py` and `biology.py`, and the CSV files they wrote. Revision XII replaces them with `rev9_reproduce.py`, which rebuilds every printed Revision IX figure (Table 45, the deity, biology and joint grids, Tables 48–65 and the §§4.14–4.17 checks) from the published inputs. All 483 match the text; the results are in `outputs/rev9_reproduction.json`. Only the fifth-revision column of Table 52 cannot be recomputed, because the fifth-revision inputs were not kept.
 
 ---
 
