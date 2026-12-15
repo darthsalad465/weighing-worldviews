@@ -152,36 +152,74 @@
     if (el) el.classList.remove('open');
   }
 
-  async function translateChunk(text, targetLang) {
-    const cacheKey = 'wwtr:' + targetLang + ':' + text.slice(0, 40) + ':' + text.length;
-    try {
-      const hit = sessionStorage.getItem(cacheKey);
-      if (hit) return hit;
-    } catch (e) {}
+  function translationCacheKey(text, lang) {
+    return 'wwtr:v2:' + lang + ':' + text;
+  }
+
+  async function translatePrimary(text, targetLang) {
     try {
       const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' +
         encodeURIComponent(targetLang) + '&dt=t&q=' + encodeURIComponent(text);
       const r = await fetch(url);
-      if (r.ok) {
-        const d = await r.json();
-        const out = (d[0] || []).map(x => x[0] || '').join('');
-        if (out) {
-          try { sessionStorage.setItem(cacheKey, out); } catch (e) {}
-          return out;
+      if (!r.ok) return null;
+      const data = await r.json();
+      const out = (data[0] || []).map(x => x[0] || '').join('').trim();
+      return out || null;
+    } catch (e) { return null; }
+  }
+
+  // MyMemory limits q to 500 UTF-8 bytes. Split losslessly at word boundaries
+  // where possible; keep the original paragraph if any part cannot be translated.
+  function splitForFallback(text) {
+    const encoder = new TextEncoder();
+    const parts = [];
+    let part = '', bytes = 0;
+    for (const word of text.match(/\S+\s*|\s+/gu) || []) {
+      const size = encoder.encode(word).length;
+      if (size > 480) {
+        if (part) parts.push(part);
+        part = ''; bytes = 0;
+        for (const ch of word) {
+          const n = encoder.encode(ch).length;
+          if (bytes + n > 480) { parts.push(part); part = ''; bytes = 0; }
+          part += ch; bytes += n;
         }
+      } else {
+        if (part && bytes + size > 480) { parts.push(part); part = ''; bytes = 0; }
+        part += word; bytes += size;
       }
-    } catch (e) {}
-    // Fallback: MyMemory free public API
+    }
+    if (part) parts.push(part);
+    return parts;
+  }
+
+  async function translateChunk(text, targetLang, tryPrimary = true) {
+    const cacheKey = translationCacheKey(text, targetLang);
     try {
-      const r2 = await fetch('https://api.mymemory.translated.net/get?q=' +
-        encodeURIComponent(text.slice(0, 480)) + '&langpair=en|' + encodeURIComponent(targetLang));
-      if (r2.ok) {
-        const d2 = await r2.json();
-        const out2 = d2.responseData && d2.responseData.translatedText;
-        if (out2) return out2;
-      }
+      const hit = sessionStorage.getItem(cacheKey);
+      if (hit) return hit;
     } catch (e) {}
-    return text;
+    let result = tryPrimary ? await translatePrimary(text, targetLang) : null;
+    if (!result) {
+      const translated = [];
+      try {
+        for (const part of splitForFallback(text)) {
+          if (!part.trim()) continue;
+          const r = await fetch('https://api.mymemory.translated.net/get?q=' +
+            encodeURIComponent(part.trim()) + '&langpair=en|' + encodeURIComponent(targetLang));
+          if (!r.ok) return null;
+          const response = await r.json();
+          const out = response.responseData?.translatedText?.trim();
+          if (Number(response.responseStatus) !== 200 || !out) return null;
+          translated.push(out);
+        }
+        result = translated.join(' ').trim() || null;
+      } catch (e) { return null; }
+    }
+    if (result) {
+      try { sessionStorage.setItem(cacheKey, result); } catch (e) {}
+    }
+    return result;
   }
 
   async function translateRoot(lang) {
@@ -232,6 +270,7 @@
 
     const SEP = '\n[[[WWSEP]]]\n';
     let done = 0;
+    let failed = 0;
     let i = 0;
     while (i < toDo.length) {
       if (myRun !== translateAbort) return;
@@ -246,10 +285,10 @@
         i++;
       }
       const joined = batch.map(b => b.plain).join(SEP);
-      const translated = await translateChunk(joined, currentLang);
+      const translated = batch.length > 1 ? await translatePrimary(joined, currentLang) : null;
       if (myRun !== translateAbort) return;
-      const parts = translated.split(/\s*\[\[\[WWSEP\]\]\]\s*/);
-      if (parts.length === batch.length) {
+      const parts = translated?.split(/\s*\[\[\[WWSEP\]\]\]\s*/);
+      if (parts?.length === batch.length && parts.every(part => part.trim())) {
         for (let k = 0; k < batch.length; k++) {
           batch[k].el.textContent = parts[k].trim();
           batch[k].el.dataset.wwTrLang = currentLang;
@@ -257,8 +296,16 @@
       } else {
         for (const b of batch) {
           if (myRun !== translateAbort) return;
-          b.el.textContent = await translateChunk(b.plain, currentLang);
-          b.el.dataset.wwTrLang = currentLang;
+          const part = await translateChunk(b.plain, currentLang);
+          if (myRun !== translateAbort) return;
+          if (part === null) {
+            b.el.innerHTML = b.el.dataset.wwOrig;
+            delete b.el.dataset.wwTrLang;
+            failed++;
+          } else {
+            b.el.textContent = part;
+            b.el.dataset.wwTrLang = currentLang;
+          }
         }
       }
       done += batch.length;
@@ -266,7 +313,8 @@
     }
     if (myRun === translateAbort) {
       reapplyHighlights();
-      toast('Translated to ' + meta[1], 1800);
+      if (failed) toast('Translation incomplete: ' + failed + ' text blocks stayed in English.', 6500);
+      else toast('Translated to ' + meta[1], 1800);
     }
   }
 
@@ -537,7 +585,7 @@
             <select id="ww-lang-sel" style="width:100%;height:38px;border-radius:9px;border:1px solid var(--line,#cbd5e1);background:var(--panel,#f8fafc);color:var(--ink,#1c2631);padding:0 10px;font-size:14px">
               ${LANGS.map(([code, name]) => `<option value="${code}">${name}</option>`).join('')}
             </select>
-            <div style="font-size:11.5px;opacity:.72;margin-top:5px">Translates headings, text, and spoken audio live. Arabic switches to right-to-left automatically.</div>
+            <div style="font-size:11.5px;opacity:.72;margin-top:5px">Machine-translates headings and prose when available; tables and formulas stay in the original language. Arabic uses right-to-left. Recorded audio is available in selected English sections only; elsewhere, read-aloud uses a device voice. Recorded word highlighting is approximate.</div>
           </div>
           <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin:14px 0 6px">🎨 Customize Every Color</div>
           <div class="ww-color-row"><span>Page Background</span><input type="color" data-ck="bg" value="#ffffff"></div>
