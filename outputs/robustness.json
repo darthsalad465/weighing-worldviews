@@ -239,5 +239,397 @@
       "new_prior_b": 0.513
     },
     "any_deity_to_half_odds_factor": 1.321
+  },
+  "D_likelihood_ranges": {
+    "one_at_a_time": {
+      "order": {
+        "label": "Order and fine-tuning (perfect theism)",
+        "central": 1.38,
+        "low": 1.1,
+        "high": 2.0,
+        "at_low": {
+          "naturalism": 46.6,
+          "purposive": 32.6,
+          "perfect_theism": 16.3,
+          "any_deity_q3": 39.43,
+          "nicene": 1.07,
+          "islam": 1.04,
+          "judaism": 1.54,
+          "buddhism": 2.23,
+          "vedanta": 1.04,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 37.28,
+          "purposive": 42.29,
+          "perfect_theism": 23.71,
+          "any_deity_q3": 49.35,
+          "nicene": 1.56,
+          "islam": 1.51,
+          "judaism": 2.24,
+          "buddhism": 1.78,
+          "vedanta": 1.51,
+          "largest": "judaism"
+        }
+      },
+      "mind": {
+        "label": "Mind and value (perfect theism)",
+        "central": 1.6,
+        "low": 1.25,
+        "high": 2.0,
+        "at_low": {
+          "naturalism": 46.64,
+          "purposive": 33.17,
+          "perfect_theism": 16.57,
+          "any_deity_q3": 40.0,
+          "nicene": 1.09,
+          "islam": 1.06,
+          "judaism": 1.57,
+          "buddhism": 2.2,
+          "vedanta": 1.06,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 39.98,
+          "purposive": 38.91,
+          "perfect_theism": 21.14,
+          "any_deity_q3": 45.88,
+          "nicene": 1.39,
+          "islam": 1.35,
+          "judaism": 2.0,
+          "buddhism": 1.93,
+          "vedanta": 1.35,
+          "largest": "judaism"
+        }
+      },
+      "pain": {
+        "label": "Suffering (perfect theism)",
+        "central": 0.5,
+        "low": 0.25,
+        "high": 0.7,
+        "at_low": {
+          "naturalism": 51.06,
+          "purposive": 28.05,
+          "perfect_theism": 11.2,
+          "any_deity_q3": 34.78,
+          "nicene": 0.74,
+          "islam": 0.72,
+          "judaism": 1.06,
+          "buddhism": 2.44,
+          "vedanta": 0.72,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 38.66,
+          "purposive": 40.73,
+          "perfect_theism": 23.75,
+          "any_deity_q3": 47.75,
+          "nicene": 1.56,
+          "islam": 1.52,
+          "judaism": 2.25,
+          "buddhism": 1.85,
+          "vedanta": 1.52,
+          "largest": "judaism"
+        }
+      },
+      "hidden": {
+        "label": "Unequal access (prophetic rows)",
+        "central": 0.6,
+        "low": 0.4,
+        "high": 0.8,
+        "at_low": {
+          "naturalism": 45.35,
+          "purposive": 33.35,
+          "perfect_theism": 15.94,
+          "any_deity_q3": 40.15,
+          "nicene": 0.87,
+          "islam": 0.85,
+          "judaism": 1.58,
+          "buddhism": 2.17,
+          "vedanta": 1.01,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 41.37,
+          "purposive": 38.41,
+          "perfect_theism": 21.35,
+          "any_deity_q3": 45.41,
+          "nicene": 1.59,
+          "islam": 1.55,
+          "judaism": 1.95,
+          "buddhism": 1.98,
+          "vedanta": 1.36,
+          "largest": "buddhism"
+        }
+      },
+      "mech": {
+        "label": "Mechanisms and embodiment (perfect theism)",
+        "central": 0.82,
+        "low": 0.67,
+        "high": 0.91,
+        "at_low": {
+          "naturalism": 46.93,
+          "purposive": 33.31,
+          "perfect_theism": 16.82,
+          "any_deity_q3": 40.23,
+          "nicene": 1.11,
+          "islam": 1.07,
+          "judaism": 1.59,
+          "buddhism": 2.24,
+          "vedanta": 1.07,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 41.12,
+          "purposive": 37.63,
+          "perfect_theism": 20.02,
+          "any_deity_q3": 44.53,
+          "nicene": 1.32,
+          "islam": 1.28,
+          "judaism": 1.89,
+          "buddhism": 1.97,
+          "vedanta": 1.28,
+          "largest": "buddhism"
+        }
+      },
+      "jesus": {
+        "label": "Jesus line history (Nicene base)",
+        "central": 1.6,
+        "low": 1.0,
+        "high": 3.2,
+        "at_low": {
+          "naturalism": 43.43,
+          "purposive": 35.8,
+          "perfect_theism": 18.42,
+          "any_deity_q3": 42.7,
+          "nicene": 0.78,
+          "islam": 1.22,
+          "judaism": 1.8,
+          "buddhism": 2.08,
+          "vedanta": 1.22,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 41.55,
+          "purposive": 38.19,
+          "perfect_theism": 21.57,
+          "any_deity_q3": 45.18,
+          "nicene": 2.4,
+          "islam": 1.16,
+          "judaism": 1.72,
+          "buddhism": 1.99,
+          "vedanta": 1.16,
+          "largest": "nicene"
+        }
+      },
+      "islam": {
+        "label": "Islam history (Q 4:157)",
+        "central": 0.6,
+        "low": 0.3,
+        "high": 1.2,
+        "at_low": {
+          "naturalism": 43.42,
+          "purposive": 35.81,
+          "perfect_theism": 18.44,
+          "any_deity_q3": 42.71,
+          "nicene": 1.25,
+          "islam": 0.61,
+          "judaism": 1.8,
+          "buddhism": 2.08,
+          "vedanta": 1.22,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 42.56,
+          "purposive": 36.9,
+          "perfect_theism": 19.87,
+          "any_deity_q3": 43.84,
+          "nicene": 1.23,
+          "islam": 2.38,
+          "judaism": 1.77,
+          "buddhism": 2.04,
+          "vedanta": 1.19,
+          "largest": "islam"
+        }
+      },
+      "judaism": {
+        "label": "Judaism history (classical row)",
+        "central": 0.5,
+        "low": 0.25,
+        "high": 0.9,
+        "at_low": {
+          "naturalism": 43.36,
+          "purposive": 35.88,
+          "perfect_theism": 18.53,
+          "any_deity_q3": 42.78,
+          "nicene": 1.25,
+          "islam": 1.21,
+          "judaism": 1.3,
+          "buddhism": 2.07,
+          "vedanta": 1.21,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 42.79,
+          "purposive": 36.61,
+          "perfect_theism": 19.49,
+          "any_deity_q3": 43.54,
+          "nicene": 1.24,
+          "islam": 1.2,
+          "judaism": 2.49,
+          "buddhism": 2.05,
+          "vedanta": 1.2,
+          "largest": "judaism"
+        }
+      },
+      "rebirth": {
+        "label": "Rebirth evidence (Jain and Sikh rows)",
+        "central": 0.8,
+        "low": 0.67,
+        "high": 0.91,
+        "at_low": {
+          "naturalism": 43.58,
+          "purposive": 36.25,
+          "perfect_theism": 18.81,
+          "any_deity_q3": 42.75,
+          "nicene": 1.26,
+          "islam": 1.22,
+          "judaism": 1.81,
+          "buddhism": 1.83,
+          "vedanta": 1.02,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 42.77,
+          "purposive": 36.13,
+          "perfect_theism": 19.02,
+          "any_deity_q3": 43.38,
+          "nicene": 1.24,
+          "islam": 1.2,
+          "judaism": 1.77,
+          "buddhism": 2.25,
+          "vedanta": 1.36,
+          "largest": "buddhism"
+        }
+      },
+      "lds": {
+        "label": "Latter-day Saints history",
+        "central": 0.1,
+        "low": 0.01,
+        "high": 0.25,
+        "at_low": {
+          "naturalism": 43.16,
+          "purposive": 36.14,
+          "perfect_theism": 18.87,
+          "any_deity_q3": 43.05,
+          "nicene": 1.25,
+          "islam": 1.21,
+          "judaism": 1.79,
+          "buddhism": 2.06,
+          "vedanta": 1.21,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 43.08,
+          "purposive": 36.24,
+          "perfect_theism": 19.0,
+          "any_deity_q3": 43.15,
+          "nicene": 1.24,
+          "islam": 1.21,
+          "judaism": 1.79,
+          "buddhism": 2.06,
+          "vedanta": 1.21,
+          "largest": "buddhism"
+        }
+      },
+      "bahai": {
+        "label": "Bahá’í history",
+        "central": 1.0,
+        "low": 0.8,
+        "high": 1.25,
+        "at_low": {
+          "naturalism": 43.19,
+          "purposive": 36.1,
+          "perfect_theism": 18.82,
+          "any_deity_q3": 43.01,
+          "nicene": 1.25,
+          "islam": 1.21,
+          "judaism": 1.79,
+          "buddhism": 2.07,
+          "vedanta": 1.21,
+          "largest": "buddhism"
+        },
+        "at_high": {
+          "naturalism": 43.05,
+          "purposive": 36.28,
+          "perfect_theism": 19.06,
+          "any_deity_q3": 43.2,
+          "nicene": 1.24,
+          "islam": 1.21,
+          "judaism": 1.79,
+          "buddhism": 2.06,
+          "vedanta": 1.21,
+          "largest": "buddhism"
+        }
+      }
+    },
+    "joint": {
+      "naturalism": {
+        "p5": 37.51,
+        "p50": 43.59,
+        "p95": 50.11
+      },
+      "purposive": {
+        "p5": 29.38,
+        "p50": 35.81,
+        "p95": 41.98
+      },
+      "perfect_theism": {
+        "p5": 12.79,
+        "p50": 18.64,
+        "p95": 24.38
+      },
+      "any_deity_q3": {
+        "p5": 36.11,
+        "p50": 42.71,
+        "p95": 49.04
+      },
+      "nicene": {
+        "p5": 0.72,
+        "p50": 1.21,
+        "p95": 2.04
+      },
+      "islam": {
+        "p5": 0.63,
+        "p50": 1.14,
+        "p95": 2.0
+      },
+      "judaism": {
+        "p5": 1.13,
+        "p50": 1.71,
+        "p95": 2.44
+      },
+      "buddhism": {
+        "p5": 1.76,
+        "p50": 2.07,
+        "p95": 2.41
+      },
+      "vedanta": {
+        "p5": 0.78,
+        "p50": 1.15,
+        "p95": 1.53
+      }
+    },
+    "draws": 20000,
+    "seed": 12,
+    "share_naturalism_leads_purposive": 0.848,
+    "share_naturalism_leads_perfect_theism": 1.0,
+    "share_largest_religion": {
+      "nicene": 0.041,
+      "islam": 0.032,
+      "judaism": 0.226,
+      "buddhism": 0.701,
+      "vedanta": 0.0
+    }
   }
 }

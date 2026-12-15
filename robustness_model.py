@@ -229,9 +229,130 @@ def stage_c():
     return out
 
 
+# ---------------------------------------------------------------- D. likelihood-ratio ranges
+SIM = "Naturalistic simulation"
+JESUS_ROWS = {"Vindication only", "Prophetic, non-Nicene", "Nicene, no stronger text claim",
+              "Inspired, fallible Nicene", "Strict inerrancy, Nicene"}
+REBIRTH = {"Traditional Buddhism": 1.0, "Jainism": 1.0, "Sikhism": 1.0, "Idealism incl. Advaita": 1.0}
+
+
+def _interp(u, lo, mid, hi):
+    """Log-linear interpolation: u=-1 gives lo, 0 gives mid, +1 gives hi."""
+    end = lo if u < 0 else hi
+    return math.exp(math.log(mid) + abs(u) * (math.log(end) - math.log(mid)))
+
+
+def _column_power(col, ref_value):
+    def apply(rows, value):
+        lam = math.log(value) / math.log(ref_value)
+        return [r if r["name"] == SIM else dict(r, **{col: r[col] ** lam}) for r in rows]
+    return apply
+
+
+def _jesus(rows, value):
+    # value is the history factor of the Nicene base row (central 1.6 = testimony 2 x end-time mixture 0.8).
+    # Below 1.6 the end-time expectation weakens it (vindication without that expectation is untouched);
+    # above 1.6 the early testimony strengthens every Jesus-line row in proportion.
+    out = []
+    for r in rows:
+        if r["name"] in JESUS_ROWS:
+            if value >= 1.6 or r["name"] == "Vindication only":
+                k = value / 1.6 if value >= 1.6 else 1.0
+            else:
+                k = value / 1.6
+            out.append(dict(r, hist=r["hist"] * k))
+        else:
+            out.append(r)
+    return out
+
+
+def _single(name):
+    def apply(rows, value):
+        return [dict(r, hist=value) if r["name"] == name else r for r in rows]
+    return apply
+
+
+def _judaism(rows, value):
+    lam = math.log(value) / math.log(0.5)
+    return [dict(r, hist=r["hist"] ** lam) if r["name"] in JUDAISM else r for r in rows]
+
+
+def _rebirth(rows, value):
+    lam = math.log(value) / math.log(0.8)
+    out = []
+    for r in rows:
+        if r["name"] in REBIRTH:
+            out.append(dict(r, hist=r["hist"] ** lam))
+        elif r["name"] == "Theistic Vedānta":
+            out.append(dict(r, hist=(0.8 ** lam) * 0.9))
+        else:
+            out.append(r)
+    return out
+
+
+# id, label, central, low end, high end, function
+LR_JUDGMENTS = [
+    ("order", "Order and fine-tuning (perfect theism)", 1.38, 1.10, 2.00, _column_power("order", 1.38)),
+    ("mind", "Mind and value (perfect theism)", 1.60, 1.25, 2.00, _column_power("mind", 1.60)),
+    ("pain", "Suffering (perfect theism)", 0.50, 0.25, 0.70, _column_power("pain", 0.50)),
+    ("hidden", "Unequal access (prophetic rows)", 0.60, 0.40, 0.80, _column_power("hidden", 0.60)),
+    ("mech", "Mechanisms and embodiment (perfect theism)", 0.82, 0.67, 0.91, _column_power("mech", 0.82)),
+    ("jesus", "Jesus line history (Nicene base)", 1.60, 1.00, 3.20, _jesus),
+    ("islam", "Islam history (Q 4:157)", 0.60, 0.30, 1.20, _single("Islam")),
+    ("judaism", "Judaism history (classical row)", 0.50, 0.25, 0.90, _judaism),
+    ("rebirth", "Rebirth evidence (Jain and Sikh rows)", 0.80, 0.67, 0.91, _rebirth),
+    ("lds", "Latter-day Saints history", 0.10, 0.01, 0.25, _single("Latter-day Saints")),
+    ("bahai", "Bahá’í history", 1.00, 0.80, 1.25, _single("Bahá’í Faith")),
+]
+
+RELIGION_KEYS = ["nicene", "islam", "judaism", "buddhism", "vedanta"]
+
+
+def _snap(res):
+    keys = ["naturalism", "purposive", "perfect_theism", "any_deity_q3"] + RELIGION_KEYS
+    out = {k: round(res[k] * 100, 2) for k in keys}
+    out["largest"] = max(RELIGION_KEYS, key=lambda k: res[k])
+    return out
+
+
+def stage_d(draws=20000, seed=12):
+    import random
+    ref = reference_rows()
+    one_at_a_time = {}
+    for jid, label, mid, lo, hi, fn in LR_JUDGMENTS:
+        one_at_a_time[jid] = {"label": label, "central": mid, "low": lo, "high": hi,
+                              "at_low": _snap(evaluate(fn(ref, lo))), "at_high": _snap(evaluate(fn(ref, hi)))}
+    rng = random.Random(seed)
+    keys = ["naturalism", "purposive", "perfect_theism", "any_deity_q3"] + RELIGION_KEYS
+    samples = {k: [] for k in keys}
+    nat_lead_purp = nat_lead_pt = 0
+    largest = {k: 0 for k in RELIGION_KEYS}
+    for _ in range(draws):
+        rows = ref
+        for jid, label, mid, lo, hi, fn in LR_JUDGMENTS:
+            u = rng.triangular(-1.0, 1.0, 0.0)
+            rows = fn(rows, _interp(u, lo, mid, hi))
+        res = evaluate(rows)
+        for k in keys:
+            samples[k].append(res[k])
+        nat_lead_purp += res["naturalism"] > res["purposive"]
+        nat_lead_pt += res["naturalism"] > res["perfect_theism"]
+        largest[max(RELIGION_KEYS, key=lambda k: res[k])] += 1
+
+    def q(v, p):
+        v = sorted(v)
+        return round(v[int(p * (len(v) - 1))] * 100, 2)
+
+    joint = {k: {"p5": q(v, 0.05), "p50": q(v, 0.5), "p95": q(v, 0.95)} for k, v in samples.items()}
+    return {"one_at_a_time": one_at_a_time, "joint": joint, "draws": draws, "seed": seed,
+            "share_naturalism_leads_purposive": round(nat_lead_purp / draws, 3),
+            "share_naturalism_leads_perfect_theism": round(nat_lead_pt / draws, 3),
+            "share_largest_religion": {k: round(v / draws, 3) for k, v in largest.items()}}
+
+
 def main():
     os.makedirs("outputs", exist_ok=True)
-    result = {"A_dependence": stage_a(), "B_partition": stage_b(), "C_prior_flips": stage_c()}
+    result = {"A_dependence": stage_a(), "B_partition": stage_b(), "C_prior_flips": stage_c(), "D_likelihood_ranges": stage_d()}
     with open(os.path.join("outputs", "robustness.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
     for stage, block in result.items():

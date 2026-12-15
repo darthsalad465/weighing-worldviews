@@ -275,6 +275,106 @@ def section_c(H):
     return els
 
 
+LR_SOURCES = {
+    "order": ("Collins 2009; Barnes 2020", "Friederich 2026; Adams 2019"),
+    "mind": ("Chalmers 1995; Goff 2017", "Papineau 2020; Oppy 2006"),
+    "pain": ("Stump 2010; Perrine 2023", "Draper 1989; Tooley 2015"),
+    "hidden": ("Napier 2023; Howard-Snyder and Green 2022", "Schellenberg 2015"),
+    "mech": ("Plantinga 2011", "Lowder 2012"),
+    "jesus": ("Licona 2010; Wright 2002", "Ehrman 1999; Ehrman 2014"),
+    "islam": ("Reynolds 2009; Mourad 2011", "Fatoohi 2023"),
+    "judaism": ("Hendel 2001; Faust 2015", "Dever 2003; Killebrew 2020"),
+    "rebirth": ("Stevenson 1974; Tucker 2008", "Edwards 1996; Angel 2015"),
+    "lds": ("Bushman 2005", "Coe 1973"),
+    "bahai": ("none examined", "none examined"),
+}
+SHORT_REL = {"nicene": "Nicene", "islam": "Islam", "judaism": "Judaism", "buddhism": "Buddhism", "vedanta": "Vedānta"}
+
+
+def _num(v):
+    return f"{v:.2f}"
+
+
+def section_d(H):
+    d = rm.stage_d()
+    one, joint = d["one_at_a_time"], d["joint"]
+    order = sorted(one, key=lambda k: -abs(one[k]["at_low"]["naturalism"] - one[k]["at_high"]["naturalism"]))
+    defense_rows = [[one[k]["label"], _num(one[k]["central"]), f"{_num(one[k]['low'])} to {_num(one[k]['high'])}",
+                     LR_SOURCES[k][0], LR_SOURCES[k][1]] for k in [j[0] for j in rm.LR_JUDGMENTS]]
+
+    def span(k, key):
+        return f"{pct(one[k]['at_low'][key])} to {pct(one[k]['at_high'][key])}"
+
+    effect_rows = [[one[k]["label"], span(k, "naturalism"), span(k, "purposive"), span(k, "perfect_theism"),
+                    f"{SHORT_REL[one[k]['at_low']['largest']]}, {SHORT_REL[one[k]['at_high']['largest']]}"] for k in order]
+    joint_rows = [[label, pct(joint[key]["p5"]), pct(joint[key]["p50"]), pct(joint[key]["p95"])] for label, key in [
+        ("Naturalism (all three)", "naturalism"), ("Purposive family", "purposive"), ("Perfect theism", "perfect_theism"),
+        ("Any deity (Q3)", "any_deity_q3"), ("Traditional Buddhism", "buddhism"), ("Judaism together", "judaism"),
+        ("Nicene Christianity", "nicene"), ("Islam", "islam"), ("Theistic Vedānta", "vedanta")]]
+    pain = one["pain"]
+    lead = d["share_naturalism_leads_purposive"]
+    big = d["share_largest_religion"]
+    els = [
+        H.make_heading3("9.24.4 A range for each likelihood ratio"),
+        H.make_para(
+            "Table 50 holds 132 numbers, but they come from eleven judgments. Five set a column for every purposive view at once: "
+            "how strongly order, mind, suffering, unequal access and ordinary mechanisms bear on a perfect creator, with the other "
+            "purposive and mind-first views moving in proportion. Six set the historical record of particular traditions. Table 65k "
+            "gives each judgment its central value, a low and a high value, and the specialist work that most strongly pushes it "
+            "each way. Every source named is already in the book’s bibliography."),
+        H.make_caption_title("TABLE  65k     /     The eleven likelihood judgments, their ranges and the strongest work on each side"),
+        H.make_table(["Judgment", "Central", "Range", "Pushes the ratio up", "Pushes the ratio down"],
+                     defense_rows, [2600, 900, 1300, 2300, 2203]),
+        H.make_how_to_read(
+            "Each judgment is stated as the ratio for the row in brackets. Ranges use the alternatives this book already tested "
+            "where they exist (order 2.0, mind 2.0, suffering 0.25 and 0.70, Q 4:157 at 0.3 and 1.2, a definite failed end-time "
+            "expectation, and the two LDS readings 0.01 and 0.25). Elsewhere they move one step on the verbal scale of §9.12.1. "
+            "A column judgment raises every purposive row’s factor in that column to the same power, so their ratios to one "
+            "another are kept. Bahá’í history has no specialist literature examined in §7.7.10, so its range is the scale step alone."),
+        H.make_caption_title("TABLE  65l     /     How far each judgment moves the headline shares"),
+        H.make_table(["Judgment, largest effect first", "Naturalism", "Purposive family", "Perfect theism", "Largest religion"],
+                     effect_rows, [2700, 1700, 1700, 1700, 1503]),
+        H.make_how_to_read(
+            "Each row moves one judgment from the low end of its range to the high end, with the other ten at their central "
+            "values. The last column names the largest particular religion at the low end, then at the high end."),
+        H.make_para(
+            f"The suffering ratio matters most. At 0.25 naturalism rises to {pct(pain['at_low']['naturalism'])}, the only single "
+            f"change in Table 65l that gives it more than half; at 0.70 it falls to {pct(pain['at_high']['naturalism'])} and the "
+            f"purposive family rises to {pct(pain['at_high']['purposive'])}. The order and mind ratios come next. The historical "
+            "judgments barely move the family totals, but those for the Jesus line, Islam and Judaism each change which particular religion is largest.",
+            lead_bold="One at a time. "),
+        H.make_para(
+            f"To test the ranges together, {d['draws']:,} sets of values were drawn, each judgment independently from a "
+            "triangular distribution on the logarithmic scale with its peak at the central value and its ends at the range. "
+            "Table 65m gives the middle 90% of the results.",
+            lead_bold="All together. "),
+        H.make_caption_title("TABLE  65m     /     Headline shares with all eleven judgments varied together"),
+        H.make_table(["View", "5th percentile", "Median", "95th percentile"], joint_rows, [3303, 2000, 2000, 2000]),
+        H.make_how_to_read(
+            f"Random seed {d['seed']}. Independence between the judgments is itself an assumption; §9.24.1 tests the main overlaps. "
+            "Computed by robustness_model.py."),
+        H.make_para(
+            f"Naturalism leads the purposive family in {lead * 100:.0f}% of draws and leads perfect theism in "
+            f"{d['share_naturalism_leads_perfect_theism'] * 100:.0f}%. Traditional Buddhism is the largest particular religion "
+            f"in {big['buddhism'] * 100:.0f}% of draws, Judaism in {big['judaism'] * 100:.0f}%, Nicene Christianity in "
+            f"{big['nicene'] * 100:.0f}% and Islam in {big['islam'] * 100:.0f}%. No particular religion passes "
+            f"{max(joint[k]['p95'] for k in rm.RELIGION_KEYS):.1f}% at the 95th percentile."),
+        H.make_para(
+            "Several numbers in Table 50 have no defense of their own here. The deism, limited-mind, idealism, axiarchism, "
+            "Russellian and non-theistic values move with their column rather than being argued separately. The simulation "
+            "factors are tested in Table 65d. The Nicene text-commitment factors of 0.8 and 0.2 and the 0.9 for Vedānta’s "
+            "avatāra claims are held at their central values. Each deserves its own range in a later revision.",
+            lead_bold="What remains. "),
+        H.make_callout(
+            "Finding.",
+            "Across the ranges, naturalism’s lead over perfect theism never fails, and its lead over the purposive family holds in "
+            f"about {round(lead * 100 / 5) * 5:.0f}% of draws. The single most consequential judgment in the book is how heavily "
+            "suffering counts against a perfect creator; at the harshest value tested, naturalism passes half. The order of the "
+            "particular religions depends on historical judgments whose ranges overlap."),
+    ]
+    return els
+
+
 def build(H):
     els = [
         H.make_heading2("9.24 Robustness tests added in Revision XII", page_break=True),
@@ -288,4 +388,5 @@ def build(H):
     els += section_a(H)
     els += section_b(H)
     els += section_c(H)
+    els += section_d(H)
     return els
