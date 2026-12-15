@@ -92,6 +92,45 @@ def make_run(text, font="Constantia", sz="22", color="202C38", bold=False, itali
     return r
 
 
+M_NS = NS_MAP["m"]
+
+
+def m(tag):
+    return qn(M_NS, tag)
+
+
+def make_math_run(text):
+    r = ET.Element(m("r"))
+    rPr = ET.SubElement(r, m("rPr"))
+    ET.SubElement(rPr, m("nor"))
+    t = ET.SubElement(r, m("t"))
+    t.set(qn(XML_NS, "space"), "preserve")
+    t.text = text
+    return r
+
+
+def make_omath(items):
+    """Inline Office Math. Each item is plain text, or ("sub"|"sup", base, script)."""
+    o = ET.Element(m("oMath"))
+    for item in items:
+        if isinstance(item, str):
+            o.append(make_math_run(item))
+            continue
+        kind, base, script = item
+        s = ET.SubElement(o, m("sSub" if kind == "sub" else "sSup"))
+        ET.SubElement(s, m("e")).append(make_math_run(base))
+        ET.SubElement(s, m(kind)).append(make_math_run(script))
+    return o
+
+
+def make_math_para(segments):
+    """Body paragraph mixing text (str) and inline math (list of make_omath items)."""
+    p = make_para(segments[0])
+    for seg in segments[1:]:
+        p.append(make_run(seg) if isinstance(seg, str) else make_omath(seg))
+    return p
+
+
 def make_heading2(text, page_break=False):
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
@@ -540,7 +579,7 @@ def build():
     replace_para_text(
         body[idx_abs],
         elem_text(body[idx_abs]),
-        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Most decisively, regrouping the starting priors into five equal macro-families (§10.15) reverses the headline ranking—dropping naturalism from 43.13% to 20.10% while purposive ultimate reality takes the lead at 33.81% (Q1 = 38.64%, Q2 = 37.15%)—demonstrating that changing how starting probabilities are grouped can flip which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
+        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. The ranking is sensitive to how the starting priors are grouped (§10.15): with five equal macro-families, naturalism falls from 43.13% to 20.10% and purposive ultimate reality leads at 33.81% (Q1 = 38.64%, Q2 = 37.15%), while with three equal macro-families naturalism keeps the lead at 33.76% to 25.62% (Q1 = 30.66%, Q2 = 28.16%). Changing how starting probabilities are grouped can therefore decide which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
     )
 
     # --- CHAPTER 1 (§1.8): AUTHOR'S PERSONAL STANDPOINT DISCLOSURE ---
@@ -1091,7 +1130,7 @@ def build():
     h9_elems = [
         make_heading2("H.9 Simulation hypothesis, MDL bit-scale, fairness audit and Revision X replication"),
         make_para(
-            "Revision X introduces five self-contained Python scripts in the Revision X replication directory: simulation_model.py, mdl_model.py, engine_analysis.py, rev10_figures.py and fig7_pareto_mdl.py, plus the interactive 8-tab browser application engine/index.html (built by engine/build_engine.py). Running python simulation_model.py verifies exact reproduction of Revision IX’s baseline (U = 0.9213822, Naturalism = 43.90%, Perfect theism = 18.62%, Any deity = 42.39%, biological central split = 44.27%), evaluates the 23-branch Revision X partition and all eight sensitivity scenarios, and writes outputs/rev10_branches.csv and outputs/rev10_summary.json. Running python mdl_model.py computes the exact Shannon–Bayes bit-ledger, the 2D Epistemic Pareto Frontier and the Equal-9-Families and Equal-3-Macro-Families fairness tests (§§9.23, 10.15). Running python engine_analysis.py extracts all 71 Appendix A propositions to engine/propositions.json, evaluates the Nine-Level Proposition Ladder, runs the 100,000-draw Monte Carlo simulation and generates Figure 8."
+            "Revision X introduces seven self-contained Python scripts in the Revision X replication directory: simulation_model.py, mdl_model.py, engine_analysis.py, rev10_figures.py, fig1e_human_scale.py, fig7_pareto_mdl.py and quantum_benchmark.py, plus the interactive 8-tab browser application engine/index.html (built by engine/build_engine.py). Running python simulation_model.py verifies exact reproduction of Revision IX’s baseline (U = 0.9213822, Naturalism = 43.90%, Perfect theism = 18.62%, Any deity = 42.39%, biological central split = 44.27%), evaluates the 23-branch Revision X partition and all eight sensitivity scenarios, and writes outputs/rev10_branches.csv and outputs/rev10_summary.json. Running python mdl_model.py computes the exact Shannon–Bayes bit-ledger, the 2D Epistemic Pareto Frontier and the Equal-9-Families, Equal-5-Macro-Families and Equal-3-Macro-Families fairness tests (§§9.23, 10.15). Running python engine_analysis.py extracts all 71 Appendix A propositions to engine/propositions.json, evaluates the Nine-Level Proposition Ladder, runs the 100,000-draw Monte Carlo simulation and generates Figure 8. Running python fig1e_human_scale.py generates Figure 1e, and running python quantum_benchmark.py reproduces the optional bonus demonstration in Appendix I.4 (Table 88 and Figure 9)."
         ),
         make_para(
             "Running python rev10_figures.py, python fig7_pareto_mdl.py and python engine_analysis.py generates all seven 300-DPI figures added in Revision X: fig1b_existence_cascade.png (Figure 1b), fig1c_pedigree_collapse.png (Figure 1c), fig1d_many_sites_and_targets.png (Figure 1d), fig5_three_questions.png (Figure 5), fig6_simulation_sensitivity.png (Figure 6), fig7_pareto_mdl.png (Figure 7) and fig8_monte_carlo_and_ladder.png (Figure 8). All twenty-one bibliographic entries added in Revision X were verified against primary publication records."
@@ -1223,7 +1262,7 @@ def build():
             "In §4.27.9 we noted that simulating an arbitrary quantum system by storing its full dense statevector on a classical computer runs into an exponential memory wall: representing a general N-qubit state explicitly uses 2ᴺ complex probability amplitudes, doubling every single time you add one more qubit. Rather than leaving that scaling as pure textbook arithmetic, we ran a live dense-statevector benchmark (quantum_benchmark.py) right on the author’s home PC to watch that particular method’s runtime cost arrive in real time."
         ),
         make_para(
-            "Experiment 1 (Dense Full-Statevector Scaling): For each system size from N = 4 up to N = 24 qubits, the script allocates a full dense double-precision complex statevector (calculated exact array size 16 × 2ᴺ bytes), initializes a Greenberger–Horne–Zeilinger (GHZ) state (Greenberger, Horne, and Zeilinger 1989), applies a global rotation gate across every pair of entries, and measures the live wall-clock gate time. An important technical clarification: the specific GHZ state used here actually has only two nonzero amplitudes, and specialized stabilizer, sparse or tensor-network simulators can represent GHZ states efficiently without storing all 2ᴺ zeros. What Table 88 illustrates is therefore the memory cost of one standard general-purpose simulation method—dense full-statevector storage, which is required for arbitrary non-Clifford, high-entanglement quantum states—not a universal lower bound on every quantum state or simulation algorithm. Up to 16 qubits, a home PC handles the 1 MB dense vector in 2.2 milliseconds. Adding just 8 more qubits (to N = 24) expands the dense array to 16,777,216 entries (256 MB) and 578 milliseconds for a single gate. Only 6 qubits further (N = 30) fills 16 GB of desktop RAM; N = 50 exhausts a 16-petabyte national supercomputer; at N ≈ 262 qubits the calculated byte count (~1.18 × 10⁸⁰ bytes) crosses the ~10⁸⁰ atoms in the observable universe; and at N ≈ 266 qubits the number of amplitudes itself (~1.19 × 10⁸⁰) crosses 10⁸⁰."
+            "Experiment 1 (Dense Full-Statevector Scaling): For each system size from N = 4 up to N = 24 qubits, the script allocates a full dense double-precision complex statevector (calculated exact array size 16 × 2ᴺ bytes), initializes a Greenberger–Horne–Zeilinger (GHZ) state (Greenberger, Horne, and Zeilinger 1989), applies a global rotation gate across every pair of entries, and measures the live wall-clock gate time. An important technical clarification: the specific GHZ state used here actually has only two nonzero amplitudes, and specialized stabilizer, sparse or tensor-network simulators can represent GHZ states efficiently without storing all 2ᴺ zeros. What Table 88 illustrates is therefore the memory cost of one standard general-purpose simulation method—dense full-statevector storage, which is required for arbitrary non-Clifford, high-entanglement quantum states—not a universal lower bound on every quantum state or simulation algorithm. Up to 16 qubits, a home PC handles the 1 MB dense vector in 2.2 milliseconds. Adding just 8 more qubits (to N = 24) expands the dense array to 16,777,216 entries (256 MB) and 578 milliseconds for a single gate. Only 6 qubits further (N = 30) fills 16 GB of desktop RAM; N = 50 exhausts a 16-petabyte national supercomputer; at N ≈ 262 qubits the calculated byte count (~1.19 × 10⁸⁰ bytes) crosses the ~10⁸⁰ atoms in the observable universe; and at N ≈ 266 qubits the number of amplitudes itself (~1.19 × 10⁸⁰) crosses 10⁸⁰."
         ),
         make_caption_title("TABLE  88     /     Bonus dense-statevector quantum benchmark on a home PC (quantum_benchmark.py — strictly extra)"),
         make_table(
@@ -1239,7 +1278,7 @@ def build():
                 ["24",  "16,777,216",    "256.00 MB", "578.30 ms", "Over half a second for one gate"],
                 ["30*", "1.07 × 10⁹",    "16 GB",     "Extrapolated", "Fills a standard home PC"],
                 ["50*", "1.13 × 10¹⁵",   "16 PB",     "Extrapolated", "Fills a national supercomputer"],
-                ["262*","7.4 × 10⁷⁸",    "1.18 × 10⁸⁰ B", "Extrapolated", "Bytes exceed ~10⁸⁰ observable-universe atoms"],
+                ["262*","7.4 × 10⁷⁸",    "1.19 × 10⁸⁰ B", "Extrapolated", "Bytes exceed ~10⁸⁰ observable-universe atoms"],
                 ["266*","1.19 × 10⁸⁰",   "1.90 × 10⁸¹ B", "Extrapolated", "Amplitudes themselves exceed 10⁸⁰"],
             ],
             [1150, 1650, 1750, 1400, 3353],
@@ -1247,9 +1286,13 @@ def build():
         make_how_to_read(
             "Array sizes are exact calculated dense-vector allocations (16 × 2ᴺ bytes); gate times for N = 4–24 are live wall-clock measurements from quantum_benchmark.py on the author’s PC; starred rows (30*, 50*, 262*, 266*) are exact extrapolations. Strictly an optional bonus illustration—not entered into Chapter 9."
         ),
-        make_para(
-            "Experiment 2 (2-Qubit Statevector CHSH Bell Test): To illustrate quantum non-locality directly from linear algebra, quantum_benchmark.py constructs the entangled 2-qubit Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2, rotates it explicitly using the 4 × 4 tensor-product unitary matrix R_y(−θ_A) ⊗ R_y(−θ_B) across the four optimal Clauser–Horne–Shimony–Holt (CHSH) detector angle pairs (Bell 1964; Clauser et al. 1969), computes exact Born probabilities |ψ_k|², and draws 100,000 random measurement shots per angle pair. The live simulation scores S = 2.825—decisively above the local hidden-variable ceiling (S = 2.000) and matching the quantum Tsirelson bound of 2√2 ≈ 2.828 (Tsirelson 1980). Figure 9 displays both results side by side. Notice carefully what this does and does not show about simulation theory: a centralized cosmic simulator with global memory access to both detectors can trivially exceed S = 2.000, so Bell violation does not rule out a simulator using global state sharing (nor a native quantum computer in base reality). What Bell’s theorem rules out is strictly a purely local independent-particle architecture—a local hidden-variable cellular automaton in which separated particles update from pre-agreed local rules alone without non-local state coupling."
-        ),
+        make_math_para([
+            "Experiment 2 (2-Qubit Statevector CHSH Bell Test): To illustrate quantum non-locality directly from linear algebra, quantum_benchmark.py constructs the entangled 2-qubit Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2, rotates it explicitly using the 4 × 4 tensor-product unitary matrix ",
+            [("sub", "R", "y"), "(−", ("sub", "θ", "A"), ") ⊗ ", ("sub", "R", "y"), "(−", ("sub", "θ", "B"), ")"],
+            " across the four optimal Clauser–Horne–Shimony–Holt (CHSH) detector angle pairs (Bell 1964; Clauser et al. 1969), computes exact Born probabilities ",
+            ["|", ("sub", "ψ", "k"), ("sup", "|", "2")],
+            ", and draws 100,000 random measurement shots per angle pair. The live simulation scores S = 2.825—decisively above the local hidden-variable ceiling (S = 2.000) and matching the quantum Tsirelson bound of 2√2 ≈ 2.828 (Tsirelson 1980). Figure 9 displays both results side by side. Notice carefully what this does and does not show about simulation theory: a centralized cosmic simulator with global memory access to both detectors can trivially exceed S = 2.000, so Bell violation does not rule out a simulator using global state sharing (nor a native quantum computer in base reality). What Bell’s theorem rules out is strictly a purely local independent-particle architecture—a local hidden-variable cellular automaton in which separated particles update from pre-agreed local rules alone without non-local state coupling.",
+        ]),
         make_image_para("rId109", 109, "fig9_quantum_wall.png", new_images[8][3]),
         make_caption_title("Figure 9   /   Bonus demonstration (extra): dense 2ᴺ statevector scaling and 100,000-shot 2-qubit CHSH Bell test"),
         make_how_to_read(

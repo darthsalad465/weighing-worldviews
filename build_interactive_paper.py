@@ -30,14 +30,36 @@ R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 
 
+# Private-use markers for Office Math subscripts/superscripts. They pass through
+# html.escape unchanged and become <sub>/<sup> tags once the page is assembled.
+SUB_OPEN, SUB_CLOSE, SUP_OPEN, SUP_CLOSE = "\ue000", "\ue001", "\ue002", "\ue003"
+MATH_MARKUP = {SUB_OPEN: "<sub>", SUB_CLOSE: "</sub>", SUP_OPEN: "<sup>", SUP_CLOSE: "</sup>"}
+
+
 def extract_text_with_math(elem):
     """Extract clean text including Office Math (m:t) and runs (w:t)."""
     parts = []
-    for node in elem.iter():
+
+    def walk(node):
+        if node.tag in (f"{M}sSub", f"{M}sSup"):
+            sub = node.tag == f"{M}sSub"
+            base = node.find(f"{M}e")
+            script = node.find(f"{M}sub" if sub else f"{M}sup")
+            if base is not None:
+                walk(base)
+            parts.append(SUB_OPEN if sub else SUP_OPEN)
+            if script is not None:
+                walk(script)
+            parts.append(SUB_CLOSE if sub else SUP_CLOSE)
+            return
         if node.tag in (f"{W}t", f"{M}t") and node.text:
             parts.append(node.text)
         elif node.tag == f"{W}br":
             parts.append("\n")
+        for child in node:
+            walk(child)
+
+    walk(elem)
     return "".join(parts)
 
 
@@ -188,6 +210,9 @@ def build_interactive_html():
         for lvl, hid, lbl in toc_items
     )
     content_html = "\n".join(html_blocks)
+    for marker, tag in MATH_MARKUP.items():
+        content_html = content_html.replace(marker, tag)
+        toc_html = toc_html.replace(marker, "")
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
