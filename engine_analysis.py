@@ -1,7 +1,7 @@
 """
 Worldview Probability Engine — Core Python Verification & 100,000-Run Monte Carlo Analysis.
 
-1. Extracts all 68 graded propositions from Appendix A (Table 67) of Weighing_Worldviews_X.docx
+1. Extracts all 71 graded propositions from Appendix A (Table 67) of Weighing_Worldviews_X.docx
    and classifies each into its domain cluster -> engine/propositions.json.
 2. Computes the exact 9-Level Proposition Ladder (Revision X reference + Equal-9-Families audit).
 3. Runs a 100,000-draw Monte Carlo sensitivity simulation over defensible log-normal / beta
@@ -335,7 +335,7 @@ def main():
     os.makedirs("engine", exist_ok=True)
     os.makedirs("outputs", exist_ok=True)
 
-    # 1. Extract 68 propositions
+    # 1. Extract 71 propositions
     props = extract_propositions()
     with open("engine/propositions.json", "w", encoding="utf-8") as f:
         json.dump(props, f, indent=2, ensure_ascii=False)
