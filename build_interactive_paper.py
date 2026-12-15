@@ -20,9 +20,10 @@ import re
 import zipfile
 import xml.etree.ElementTree as ET
 
-DOCX_PATH = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X.docx"
-ENGINE_HTML_PATH = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/engine/index.html"
-OUT_HTML = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X_Interactive.html"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DOCX_PATH = os.path.join(BASE_DIR, "Weighing_Worldviews_X.docx")
+ENGINE_HTML_PATH = os.path.join(BASE_DIR, "engine", "index.html")
+OUT_HTML = os.path.join(BASE_DIR, "Weighing_Worldviews_X_Interactive.html")
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"

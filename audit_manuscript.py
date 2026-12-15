@@ -10,11 +10,13 @@ Verifies:
 """
 
 import json
+import os
 import re
 import zipfile
 import xml.etree.ElementTree as ET
 
-DOCX = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X.docx"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DOCX = os.path.join(BASE_DIR, "Weighing_Worldviews_X.docx")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 
 
@@ -135,9 +137,9 @@ def main():
         print(f"[PASS] All {len(expected_bib_keys)} new bibliography entries present exactly once (zero duplicates).")
 
         # 5. Verify exact numerical consistency with JSON outputs
-        with open("outputs/rev10_summary.json", encoding="utf-8") as f:
+        with open(os.path.join(BASE_DIR, "outputs", "rev10_summary.json"), encoding="utf-8") as f:
             sim_data = json.load(f)
-        with open("outputs/mdl_and_fairness.json", encoding="utf-8") as f:
+        with open(os.path.join(BASE_DIR, "outputs", "mdl_and_fairness.json"), encoding="utf-8") as f:
             mdl_data = json.load(f)
 
         # Pull full body text including tables

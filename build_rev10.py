@@ -28,9 +28,10 @@ import zipfile
 import xml.etree.ElementTree as ET
 from PIL import Image
 
-SRC_DOCX = r"C:/Users/jwbro/.gemini/antigravity/brain/be506c3c-2079-410d-a950-27bd0321b85f/.user_uploaded/media_1797291280042_4f274550.docx"
-OUT_DOCX = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/Weighing_Worldviews_X.docx"
-FIG_DIR = r"c:/Users/jwbro/OfflineAssistant/Weighing_Worldviews_RevX/figures"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SRC_DOCX = os.path.join(BASE_DIR, "archive", "Weighing Worldviews IX.docx")
+OUT_DOCX = os.path.join(BASE_DIR, "Weighing_Worldviews_X.docx")
+FIG_DIR = os.path.join(BASE_DIR, "figures")
 
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 WP_NS = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
