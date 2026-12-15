@@ -50,7 +50,7 @@ Rather than conflating local cosmic creation, ultimate metaphysics, and divine i
 Requires **Python 3.9+** with `numpy`, `matplotlib`, `Pillow`, and `pymupdf` (for PDF verification):
 
 ```bash
-# 1. Verify Revision IX baseline and compute Revision X 23-branch simulation model & sensitivities
+# 1. Verify Revision IX baseline (superseding legacy Rev. IX scripts model.py, biology.py, deity.py, joint.py) and compute Rev. X/XI 23-branch sensitivities
 python simulation_model.py
 
 # 2. Compute Shannon log-odds bit-ledger, 2D Epistemic Pareto Frontier, and Equal-Family Fairness Audit
