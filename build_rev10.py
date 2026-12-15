@@ -1169,6 +1169,7 @@ def build():
         make_para(
             "Second, simulated existence exposes an architectural distinction between local cosmic creation and ultimate metaphysics. Even if decisive evidence tomorrow proved that our observable universe was deliberately programmed, that discovery would resolve Q1 (intentional creation of our universe) while leaving Q2 (whether ultimate base reality has an intelligent foundation) open. Separating Q1 (42.96%), Q2 (39.76%) and Q3 (43.09% excluding simulators; 46.30% including them) prevents a single percentage from concealing how much of the verdict depends on base-level metaphysics versus local cosmic engineering."
         ),
+        make_para("God bless you all. — Jack Broda"),
     ]
     for offset, el in enumerate(ch11_add):
         body.insert(idx_app_a + offset, el)
