@@ -285,7 +285,7 @@ def section_c(H):
 
 LR_SOURCES = {
     "order": ("Collins 2009; Barnes 2020", "Friederich 2026; Adams 2019"),
-    "mind": ("Chalmers 1995; Goff 2017", "Papineau 2020; Oppy 2006"),
+    "mind": ("Swinburne 2004, ch. 9; Adams 1999", "Papineau 2020; Oppy 2006"),
     "pain": ("Stump 2010; Perrine 2023", "Draper 1989; Tooley 2015"),
     "hidden": ("Napier 2023; Howard-Snyder and Green 2022", "Schellenberg 2015"),
     "mech": ("Plantinga 2011", "Lowder 2012"),
@@ -293,7 +293,7 @@ LR_SOURCES = {
     "islam": ("Reynolds 2009; Mourad 2011", "Fatoohi 2023"),
     "judaism": ("Hendel 2001; Faust 2015", "Dever 2003; Killebrew 2020"),
     "rebirth": ("Stevenson 1974; Tucker 2008", "Edwards 1996; Angel 2015"),
-    "lds": ("Bushman 2005", "Coe 1973"),
+    "lds": ("Bushman 2005 (the witness statements)", "Coe 1973"),
     "bahai": ("none examined", "none examined"),
 }
 SHORT_REL = {"nicene": "Nicene", "islam": "Islam", "judaism": "Judaism", "buddhism": "Buddhism", "vedanta": "Vedānta"}
@@ -328,9 +328,10 @@ def section_d(H):
             "Table 50 holds 132 numbers, but they come from eleven judgments. Five set a column for every purposive view at once: "
             "how strongly order, mind, suffering, unequal access and ordinary mechanisms bear on a perfect creator, with the other "
             "purposive and mind-first views moving in proportion. Six set the historical record of particular traditions. Table 65k "
-            "gives each judgment its central value, a low and a high value, and the specialist work that most strongly pushes it "
-            "each way. Every source named is already in the book’s bibliography."),
-        H.make_caption_title("TABLE  65k     /     The eleven likelihood judgments, their ranges and the strongest work on each side"),
+            "gives each judgment its central value, a low and a high value, and published work that pushes it each way. Most "
+            "entries argue the point themselves; the Stanford Encyclopedia entries and the handbook chapter by Killebrew are "
+            "surveys, cited for the case they set out on that side. Every source named is already in the book’s bibliography."),
+        H.make_caption_title("TABLE  65k     /     The eleven likelihood judgments, their ranges and the principal work on each side"),
         H.make_table(["Judgment", "Central", "Range", "Pushes the ratio up", "Pushes the ratio down"],
                      defense_rows, [2600, 900, 1300, 2300, 2203]),
         H.make_how_to_read(
