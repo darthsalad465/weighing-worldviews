@@ -82,8 +82,8 @@ def section_a(H):
     return els
 
 
-def section_b(H):
-    b = rm.stage_b()
+def carvings(b):
+    """The ten divisions of Table 65h, each as (label, results, largest religion)."""
     ref = b["reference"]
     dash = "not separate"
     ref_lr = f"Buddhism {pct(ref['largest_religion_pct'])}"
@@ -101,6 +101,14 @@ def section_b(H):
         ("Equal 5 macro families (Table 65f)", b["equal_5_macro"], "not computed"),
         ("Equal 3 macro families (Table 65f)", b["equal_3_macro"], "not computed"),
     ]
+    return rows
+
+
+def section_b(H):
+    b = rm.stage_b()
+    ref = b["reference"]
+    rows = carvings(b)
+    ref = b["reference"]
     nat = [r[1]["naturalism"] for r in rows]
     pt = [r[1]["perfect_theism"] for r in rows]
     q3 = [r[1]["any_deity_q3"] for r in rows]
@@ -462,6 +470,85 @@ def section_e(H):
             "figures without a rerun are the fifth-revision entries of Table 52, which record an earlier edition."),
     ]
     return els
+
+
+# ------------------------------------------------------------------ Stage F: method (Chapter 10)
+F_ANCHOR = "10.6 “Naturalism is the default”"
+
+F_BIB = [
+    ("Breen, John", "Bradley, Seamus. 2019. “Imprecise Probabilities.” In Stanford Encyclopedia of Philosophy. "
+     "https://plato.stanford.edu/entries/imprecise-probabilities/."),
+    ("Earman, John. 2000", "Earman, John. 1992. Bayes or Bust? A Critical Examination of Bayesian Confirmation Theory. "
+     "Cambridge, MA: MIT Press."),
+    ("Elledge, C. D.", "Elga, Adam. 2010. “Subjective Probabilities Should Be Sharp.” Philosophers’ Imprint 10 (5): 1–11."),
+    ("Kamali, Mohammad Hashim", "Joyce, James M. 2010. “A Defense of Imprecise Credences in Inference and Decision Making.” "
+     "Philosophical Perspectives 24: 281–323."),
+    ("Khalil, Mohammad Hassan. 2012", "Keynes, John Maynard. 1921. A Treatise on Probability. London: Macmillan."),
+    ("Licona, Michael R. 2010", "Levi, Isaac. 1974. “On Indeterminate Probabilities.” Journal of Philosophy 71 (13): 391–418."),
+    ("Walsh, Bryan", "Walley, Peter. 1991. Statistical Reasoning with Imprecise Probabilities. London: Chapman and Hall."),
+    ("Whitehead, Alfred North", "White, Roger. 2010. “Evidential Symmetry and Mushy Credence.” In Oxford Studies in "
+     "Epistemology, vol. 3, edited by Tamar Szabó Gendler and John Hawthorne, 161–186. Oxford: Oxford University Press."),
+]
+
+
+def section_f(H):
+    rows = carvings(rm.stage_b())
+    d = rm.stage_d()
+    n_carv = len(rows)
+    words = {6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+    carv_pt = words[sum(1 for r in rows if r[1]["naturalism"] > r[1]["perfect_theism"])]
+    carv_purp = words[sum(1 for r in rows if r[1]["naturalism"] > r[1]["purposive"])]
+    lead_purp = d["share_naturalism_leads_purposive"] * 100
+    lead_pt = d["share_naturalism_leads_perfect_theism"] * 100
+    return [
+        H.make_heading3("10.5.3 A sharper objection: the numbers themselves mean nothing"),
+        H.make_para(
+            "The objection has a stronger form. A prior of 0.38 for naturalism, or a likelihood ratio of 0.5 for suffering, claims a "
+            "precision that no one has. There is no frequency of universes to count, no market in which such bets settle and no "
+            "panel whose forecasts have been scored. John Maynard Keynes held that many probabilities cannot be given numbers, and that "
+            "some cannot even be ranked against each other (Keynes 1921). On this view, writing 0.38 where the honest report is “somewhat less likely than "
+            "not” invents knowledge, and every result computed from it inherits the invention."),
+        H.make_heading3("10.5.4 The reply: sets of values in place of single values"),
+        H.make_para(
+            "Work on imprecise probability gives a disciplined answer. Isaac Levi and Peter Walley argued that when evidence is "
+            "thin, belief is better represented by a set of probability functions than by one (Levi 1974; Walley 1991). James Joyce "
+            "defends this as the attitude that unspecific evidence supports (Joyce 2010), and Seamus Bradley surveys the theory and "
+            "its costs (Bradley 2019). The view has serious critics. Adam Elga argued that an agent with imprecise credences can be "
+            "led to refuse two bets that together guarantee a gain, so rational credences must be sharp (Elga 2010). Later work "
+            "found decision rules that avoid this result, and Elga acknowledged it in an erratum (Bradley 2019). Roger White showed "
+            "that an imprecise credence can widen on learning evidence that seems irrelevant, a result called dilation (White 2010). "
+            "The debate is open."),
+        H.make_para(
+            "This book reads its numbers in the spirit of the imprecise view, and it can do so without settling that debate. Each "
+            "prior and each likelihood ratio is one representative of a set of values that the evidence leaves open. Section 9.24 "
+            "states the sets: Table 65i gives the rule and reason for every prior, Table 65k gives a low, central and high value for "
+            "each likelihood ratio, and Tables 65h and 65m report the results across ten ways of dividing the worldviews and across "
+            "the ranges. A conclusion counts as firm only when it holds across the whole set."),
+        H.make_para(
+            f"Judged that way, naturalism’s lead over perfect theism holds in {lead_pt:.0f}% of the joint draws and in {carv_pt} of the "
+            f"{words[n_carv]} divisions. Naturalism’s lead over the purposive family holds in {lead_purp:.0f}% of draws and in {carv_purp} of the "
+            f"{words[n_carv]} divisions, so it is a lean the method cannot certify. The order of the particular religions is not settled "
+            "at all. John Earman showed that the theorems by which priors “wash out” need evidence that separates the rivals, often "
+            "in large amounts (Earman 1992). Much of the evidence here separates them only weakly, which is why the ranges matter "
+            "more than the central values.",
+            lead_bold="What survives. "),
+        H.make_heading3("10.5.5 What the numbers claim and what they do not"),
+        H.make_para(
+            "Given the stated judgments, the results follow by arithmetic that anyone can check. The numbers record the direction "
+            "and rough size of each judgment on the scale of §9.12.1 (factors near 1.1, 1.25, 1.5, 2 and 4 for very slight to strong "
+            "support), make the judgments comparable with one another, and show which of them a conclusion depends on.",
+            lead_bold="What they claim. "),
+        H.make_para(
+            "They are not measured frequencies. The second decimal place is there so that readers can reproduce the arithmetic, "
+            "and it carries no claim about the world. They do not record agreement among informed readers, and they do not bind "
+            "a reader who holds different values. Such a reader can enter those values in the engine (§H.9) and see which "
+            "conclusions change.",
+            lead_bold="What they do not claim. "),
+        H.make_para(
+            "Assessment. The objection is right that the central values are not measurements. It does not show that the comparison "
+            "is empty, because the conclusions this book calls firm hold across the ranges stated in §9.24, and the conclusions "
+            "that fail across those ranges are reported as open."),
+    ]
 
 
 def build(H):

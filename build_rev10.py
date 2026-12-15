@@ -1116,6 +1116,18 @@ def add_robustness_section(body):
         changed = sum(replace_across_runs(p, old_t, new_t) for p in paras)
         if changed != 1:
             raise ValueError(f"Robustness edit matched {changed} times: {old_t[:60]!r}")
+    f_hits = [i for i, el in enumerate(body) if el.tag == w("p") and elem_text(el).strip() == robustness_section.F_ANCHOR]
+    if len(f_hits) != 1:
+        raise ValueError(f"{robustness_section.F_ANCHOR!r} found {len(f_hits)} times")
+    for offset, el in enumerate(robustness_section.section_f(_sys.modules[__name__])):
+        body.insert(f_hits[0] + offset, el)
+    for before, entry in robustness_section.F_BIB:
+        if any(elem_text(el).startswith(entry[:40]) for el in body):
+            raise ValueError(f"Bibliography entry already present: {entry[:40]}")
+        nxt = [i for i, el in enumerate(body) if elem_text(el).startswith(before)]
+        if len(nxt) != 1:
+            raise ValueError(f"Bibliography anchor {before!r} found {len(nxt)} times")
+        body.insert(nxt[0], make_bib_para(entry))
 
 
 def build():
