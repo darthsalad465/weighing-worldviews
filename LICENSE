@@ -1,7 +1,11 @@
-DUAL LICENSE — WEIGHING WORLDVIEWS (REVISION X)
+DUAL LICENSE — WEIGHING WORLDVIEWS
 
-1. CODE LICENSE (MIT License)
-Applies to all Python scripts (*.py), HTML/JavaScript application files (engine/, docs/index.html, docs/engine.html), and CSV/JSON data outputs.
+1. MIT LICENSE — ORIGINAL SOFTWARE AND COMPUTATIONAL OUTPUTS
+
+Applies to original project software, including the build and replication
+scripts, reader and atlas application code, interactive calculator, and
+original computational CSV/JSON outputs under outputs/. Files with both code
+and editorial content are mixed: the MIT grant covers the code portions.
 
 Copyright (c) 2026 Jack Broda
 
@@ -23,11 +27,17 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
+2. CC BY 4.0 — ORIGINAL EDITORIAL CONTENT
 
-2. MANUSCRIPT & FIGURES LICENSE (CC BY 4.0)
-Applies to the dissertation text (Weighing_Worldviews_X.docx, Weighing_Worldviews_X.pdf,
-and prose content within Weighing_Worldviews_X_Interactive.html) and all figures (figures/*.png).
+Applies to original prose, tables, and figures, including their Word, PDF,
+web, and phone editions, and original Essential Guide, atlas, and Appendix F.6
+source context content. Applies only to rights the project can grant.
+License: https://creativecommons.org/licenses/by/4.0/legalcode.en
 
-Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
-To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/
+3. MATERIAL NOT COVERED BY THESE GRANTS
+
+Third-party excerpts, translations, fonts, trademarks, services, and material
+not controlled by the project keep their own applicable rights and terms.
+Prerecorded narration under docs/reader/audio/ is not offered under either
+repository license. See THIRD_PARTY_NOTICES.md for the audio provenance,
+outstanding redistribution question, and font and service notices.

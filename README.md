@@ -1,10 +1,10 @@
-# Weighing Worldviews (Eleventh Revision)
+# Weighing Worldviews
 
-**An Independent Comparative Monograph on Naturalism, Theism, Simulation, and the World’s Religions — with a Shannon Log-Odds Bit-Scale, Structural Fairness Audit, Round 3 Hostile Peer-Review Audit (Appendix H.10), and Interactive Worldview Probability Engine**
+**An Independent Comparative Monograph on Naturalism, Theism, Simulation, and the World’s Religions — with a Shannon Log-Odds Bit-Scale, Structural Fairness Audit, Round 3 Adversarial AI Review (Appendix H.10), and Interactive Worldview Probability Engine**
 
-By **Jack Broda** (Eleventh Revision, December 2026)
+By **Jack Broda**. The cover retains “Eleventh Revision”; the current book also includes the Revision XII robustness and replication work (§9.24).
 
-> **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Alongside its primary goal of weighing 23 worldviews fairly on public evidence, a second core aim of the project is an open experiment in **what frontier AI models actually say and how they rank worldviews** when asked to evaluate the publicly available evidence under explicit, auditable rules—complementing rather than replacing the philosophical inquiry. Every calculation, source, sensitivity grid, and interactive model is published openly for public scrutiny, criticism, and independent replication.
+> **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Alongside its primary goal of weighing 23 worldviews fairly on public evidence, a second core aim of the project is an open experiment in **what frontier AI models actually say and how they rank worldviews** when asked to evaluate the publicly available evidence under explicit, auditable rules—complementing rather than replacing the philosophical inquiry. The manuscript, current model and available replication outputs are open for scrutiny. The limitations of historical replication are noted below.
 >
 > **Reader Note on Existential Themes:** This monograph examines deep questions about existence, consciousness, suffering, cosmic scale, the simulation hypothesis (§4.27), and speculative decision-theoretic wagers (§10.16). If you are sensitive to existential anxiety or intrusive philosophical thoughts, please read at your own pace and feel free to skip any section that feels heavy.
 
@@ -21,6 +21,15 @@ By **Jack Broda** (Eleventh Revision, December 2026)
 - **Print / Typeset PDF Edition (distributed as a finished export; requires Windows/LibreOffice fonts to re-export):** `Weighing_Worldviews_X.pdf`
 - **Microsoft Word Manuscript (rebuildable from `archive/Weighing Worldviews IX.docx` via `python build_rev10.py`):** `Weighing_Worldviews_X.docx`
 **Read-aloud coverage:** The Essential Guide and the sections listed in the [audio manifest](docs/reader/audio/manifest.json) have prerecorded English neural narration. Other sections and translated text use the device voice when available. Recorded sentence and word highlighting use estimated timings.
+
+---
+
+## What’s in the current edition
+
+- **Appendix F.6:** 213 primary-source profiles and 33 cross-tradition authority notes. The profiles cover all 66 books in the Protestant canon, the additional Catholic and Orthodox books and additions listed in Appendix F, and primary sources used across the other traditions. Each profile distinguishes author and audience, content, date, place, purpose, and evidential use. The timeline separates Nicaea’s doctrinal role from the gradual reception of biblical books and asks comparable questions of other traditions without assuming they each had councils or a closed canon.
+- **New philosophical context:** §7.6.5 gives the Madhyamaka challenge to an independent foundation and the contingency reply; §8.5.5 uses a language-model analogy to illustrate the limits of understanding. §1.2 explains why the book invites fair comparison rather than conversion or abandonment of belief. The additions do not change the scores; the separate ethics rubric (§8.12) also remains illustrative.
+- **Editions:** the [phone reader](https://darthsalad465.github.io/weighing-worldviews/reader/) and [full web book](https://darthsalad465.github.io/weighing-worldviews/) include the source guide, as do the [Word manuscript](Weighing_Worldviews_X.docx) and [417-page PDF](Weighing_Worldviews_X.pdf). The [Essential Guide](https://darthsalad465.github.io/weighing-worldviews/guide.html) is an abridgment, not a copy of the appendix. The [atlas](https://darthsalad465.github.io/weighing-worldviews/atlas.html) is a visual companion.
+- **Reader tools:** bookmarks or reading position where supported, browser-local highlights and notes, custom colors, focus mode, and optional machine translation of headings and prose. If a whole passage cannot be translated, the reader keeps it in English and reports incomplete translation. The [audio manifest](docs/reader/audio/manifest.json) lists sections with prerecorded English narration; other sections use available device voices. Highlighting for recorded speech uses estimated timing. See the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ---
 
@@ -52,7 +61,7 @@ Headline figures here and in the book's Abstract and Chapter 11 are rounded to w
 
 ---
 
-## Reproducing Every Number, Table, and Figure
+## Reproducing the published analysis
 
 Requires **Python 3.9+** with `numpy`, `matplotlib`, `Pillow`, and `pymupdf` (for PDF verification):
 
@@ -83,7 +92,7 @@ python engine/build_engine.py
 python build_rev10.py
 python build_interactive_paper.py
 
-# 7. Run the forensic zero-mistake audit on Weighing_Worldviews_X.docx
+# 7. Run the manuscript and numerical spot-check audit on Weighing_Worldviews_X.docx
 python audit_manuscript.py
 
 # 8. Export the PDF with LibreOffice's own Python. This refreshes the automatic
@@ -91,6 +100,18 @@ python audit_manuscript.py
 #    Weighing_Worldviews_X.pdf (Windows path shown; see export_pdf.py for others)
 "C:\Program Files\LibreOffice\program\python.exe" export_pdf.py
 ```
+
+For the phone reader, guide, and atlas builds:
+
+~~~bash
+python reader/build.py Weighing_Worldviews_X.docx docs/reader
+python -X utf8 reader/verify.py Weighing_Worldviews_X.docx docs/reader
+python build_essential_guide.py
+python atlas/build_atlas.py
+node reader/test_translation.cjs
+~~~
+
+Appendix F.6 reads from [source_context.json](source_context.json); [source_context.py](source_context.py) builds its Word section. See [third-party notices](THIRD_PARTY_NOTICES.md) for narration provenance and provider limits.
 
 The Contents page is an automatic table of contents. A plain LibreOffice export leaves its page numbers blank; either run step 8, or in LibreOffice choose **Tools > Update > Update All** before **File > Export as PDF** (that route gives dotted leader lines instead of the book's plain style).
 
@@ -104,14 +125,17 @@ As stated in the monograph’s *Authorship and use of this work* section (p. 3) 
 
 | Contributor / Model | Role & Contributions |
 |---|---|
-| **Jack Broda** | **Project Architect, Director & Editor** — Conceived the adversarial six-brief adjudication structure, directed all eleven revisions, initiated the hostile peer reviews, identified the simulation & three-question framework, and made final editorial decisions. |
+| **Jack Broda** | **Project Architect, Director & Editor** — Conceived the adversarial six-brief adjudication structure, directed the revisions, initiated the adversarial AI critiques, identified the simulation & three-question framework, and made final editorial decisions. |
 | **ChatGPT 6.3 Astra (OpenAI Codex)** | **Core Adjudication & Revisions 6–9** — Produced the six-brief adjudication forming Chapters 3–6 and 8–10; added existence odds (§§4.14–4.15), biological design (§§4.16–4.26), joint sensitivity tests (§§9.13–9.21), conditional proof (§§11.10–11.11), the original Python replication suite, and book typesetting. |
 | **Claude Opus 5.5 (Anthropic)** | **Source Verification & Comparative Expansion** — Verified all 214 initial references against primary and publisher records (Appendix B), researched and wrote Chapter 7 (Judaism, Hinduism, and Buddhism), and expanded the adjudication into full monograph form. |
 | **Google Antigravity (Gemini 4 Neon)** | **Adversarial AI Critiques & Revision X/XI** — Conducted the adversarial AI critiques recorded in Appendix H; authored Revision X (Simulation Theory §§4.27 & 9.22, Q1/Q2/Q3 separation, Figures 1b–1e & 5–8, Global Metaphysical Mapping §7.9, Shannon Log-Odds Bit-Ledger & 2D Epistemic Pareto Frontier §9.23, Structural Fairness Audit §10.15, Pascal’s Wager §10.16, and Appendix I); built the 8-tab Interactive Worldview Probability Engine, Unified Interactive Monograph, and bonus quantum benchmark (§I.4, Figure 9). |
 
 ---
 
-## License
+## License and attribution
 
-- **Manuscript text, tables, and figures:** Creative Commons Attribution 4.0 International (**CC BY 4.0**).
-- **Python replication scripts and HTML/JS Worldview Probability Engine:** **MIT License**.
+- **Original project software and computational outputs:** [MIT](LICENSE).
+- **Original editorial prose, tables, and figures**, including the original material in the web/phone book, Essential Guide, atlas, and Appendix F.6: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), to the extent the project can grant those rights.
+- **Third-party materials and services:** see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Third-party excerpts, translations, fonts, voices, and recordings are not relicensed. In particular, the existing prerecorded tracks are not offered for redistribution under the repository licenses.
+
+Suggested attribution: **Weighing Worldviews, Jack Broda**, with the [source repository](https://github.com/darthsalad465/weighing-worldviews), license, and a note if you made changes.
