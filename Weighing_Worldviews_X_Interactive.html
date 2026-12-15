@@ -185,6 +185,29 @@
   }
   .modal-frame { flex: 1; width: 100%; border: none; }
   mark.hl { background: #FDE68A; color: #0F2437; padding: 0 2px; border-radius: 2px; }
+  .tts-s { border-radius: 4px; transition: background 0.16s ease, box-shadow 0.16s ease; }
+  .tts-s.speaking { background: rgba(226, 164, 91, 0.34); box-shadow: 0 0 0 3px rgba(226, 164, 91, 0.22); }
+  .bf { font-weight: 700; color: var(--heading); }
+  .audio-bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 420;
+    display: none; flex-wrap: wrap; align-items: center; gap: 7px;
+    background: #0F2437; color: #fff; padding: 9px 14px; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35); font-family: "Segoe UI", system-ui, sans-serif;
+    max-width: calc(100vw - 24px);
+  }
+  .audio-bar.open { display: flex; }
+  .audio-bar .ab {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px; padding: 5px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  }
+  .audio-bar .ab.pri { background: #B36E3B; border-color: #B36E3B; }
+  .audio-bar select {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 8px; padding: 4px 8px; font-size: 0.78rem; max-width: 175px;
+  }
+  .audio-bar select option { color: #0F2437; background: #fff; }
+  .audio-bar .astat { font-size: 0.76rem; color: #CBD5E1; margin-left: 4px; }
+  .tb-btn.on { background: #226E6A; border-color: #226E6A; color: #fff; }
 
   @media (max-width: 960px) {
     aside.sidebar { width: 250px; z-index: 200; }
@@ -207,9 +230,27 @@
   <div class="topbar-right">
     <input type="text" id="search-box" placeholder="Search 135k words (Enter)..." onkeydown="if(event.key==='Enter') runSearch()">
     <span id="search-count"></span>
+    <button class="tb-btn" id="btn-listen" onclick="toggleAudioBar()" title="Listen aloud with live sentence highlighting">🔊 Listen</button>
+    <button class="tb-btn" id="btn-focus" onclick="toggleFocusReading()" title="Optional bold-start Focus Reading aid (some ADHD readers find it helps visual tracking; research is mixed)"><b>B</b> Focus</button>
     <button class="tb-btn" onclick="cycleTheme()">Theme</button>
     <button class="tb-btn accent" onclick="openEngineModal()">⚡ Live Engine</button>
   </div>
+</div>
+
+<div class="audio-bar" id="audio-bar">
+  <button class="ab" onclick="stepSentence(-1)" title="Previous sentence">⏮</button>
+  <button class="ab pri" id="ab-play" onclick="toggleAudioPlay()">▶ Play</button>
+  <button class="ab" onclick="stepSentence(1)" title="Next sentence">⏭</button>
+  <select id="ab-rate" onchange="onAudioRateChange()" title="Reading speed">
+    <option value="0.85">0.85×</option>
+    <option value="1" selected>1.0×</option>
+    <option value="1.15">1.15×</option>
+    <option value="1.3">1.3×</option>
+    <option value="1.5">1.5×</option>
+  </select>
+  <select id="ab-voice" onchange="onAudioVoiceChange()" title="Voice"></select>
+  <span class="astat" id="ab-stat">Ready</span>
+  <button class="ab" onclick="closeAudioBar()" title="Close audio">✕</button>
 </div>
 
 <div class="layout">
@@ -4715,6 +4756,206 @@ function runSearch() {
   }
   hits[matchCursor].scrollIntoView({ behavior: 'smooth', block: 'center' });
   cnt.textContent = `${matchCursor + 1} / ${hits.length}`;
+}
+
+// --- OPTIONAL FOCUS READING (LAZY BOLD-START AID) ---
+let focusOn = false, focusIO = null;
+function applyFocusEl(el) {
+  if (!el || el.dataset.bfDone) return;
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const p = node.parentElement;
+      if (!p || !node.data.trim()) return NodeFilter.FILTER_REJECT;
+      if (p.closest('code,pre,script,style,.bf,button,.embedded-engine-box')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const tn of nodes) {
+    const parts = tn.data.split(/(\p{L}+)/u);
+    if (parts.length <= 1) continue;
+    const frag = document.createDocumentFragment();
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\p{L}+$/u.test(part)) {
+        const k = part.length <= 1 ? 1 : part.length <= 3 ? 1 : Math.ceil(part.length * 0.42);
+        const s = document.createElement('span'); s.className = 'bf'; s.textContent = part.slice(0, k);
+        frag.append(s);
+        if (k < part.length) frag.append(document.createTextNode(part.slice(k)));
+      } else frag.append(document.createTextNode(part));
+    }
+    tn.replaceWith(frag);
+  }
+  el.dataset.bfDone = '1';
+}
+function clearFocusAll() {
+  if (focusIO) { focusIO.disconnect(); focusIO = null; }
+  document.querySelectorAll('#monograph span.bf').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+  document.querySelectorAll('#monograph [data-bf-done]').forEach(el => { el.normalize(); delete el.dataset.bfDone; });
+}
+function toggleFocusReading() {
+  focusOn = !focusOn;
+  document.getElementById('btn-focus').classList.toggle('on', focusOn);
+  try { localStorage.setItem('ww-book-focus', focusOn ? '1' : '0'); } catch (e) {}
+  if (!focusOn) { clearFocusAll(); return; }
+  const targets = document.querySelectorAll('#monograph p, #monograph .callout, #monograph h2, #monograph h3');
+  focusIO = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { applyFocusEl(en.target); focusIO.unobserve(en.target); } });
+  }, { rootMargin: '800px 0px' });
+  targets.forEach(el => focusIO.observe(el));
+}
+if (localStorage.getItem('ww-book-focus') === '1') toggleFocusReading();
+
+// --- CLEAN READ-ALOUD AUDIO WITH LIVE SENTENCE HIGHLIGHTING ---
+let audioBlocks = [], blkIdx = 0, curSents = [], sentIdx = 0, curWrappedBlk = null;
+let audioPlaying = false, audioPaused = false, audioVoices = [], audioGen = 0;
+
+function rankVoice(v) {
+  const n = (v.name + ' ' + v.voiceURI).toLowerCase();
+  let sc = 0;
+  if (/^en[-_]/i.test(v.lang)) sc += 50;
+  if (/natural|neural|online|enhanced|premium|aria|jenny|guy|samantha|daniel|ava|allison|google us english/i.test(n)) sc += 40;
+  if (/en[-_]us/i.test(v.lang)) sc += 10;
+  if (/espeak|compact|robot/i.test(n)) sc -= 30;
+  return sc;
+}
+function populateVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const raw = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  if (!raw.length) return;
+  audioVoices = raw.sort((a, b) => rankVoice(b) - rankVoice(a));
+  const sel = document.getElementById('ab-voice');
+  const saved = localStorage.getItem('ww-book-voice') || '';
+  sel.innerHTML = audioVoices.slice(0, 20).map((v, i) =>
+    `<option value="${i}">${v.name.replace(/Microsoft |Google |Apple /g, '').slice(0, 26)}</option>`
+  ).join('');
+  const idx = saved ? audioVoices.findIndex(v => v.name === saved) : 0;
+  sel.value = String(idx >= 0 && idx < 20 ? idx : 0);
+}
+if ('speechSynthesis' in window) { populateVoices(); speechSynthesis.onvoiceschanged = populateVoices; }
+
+function unwrapCurrentBlock() {
+  if (!curWrappedBlk) return;
+  const hadFocus = !!curWrappedBlk.dataset.bfDone;
+  if (hadFocus) {
+    curWrappedBlk.querySelectorAll('span.bf').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+    delete curWrappedBlk.dataset.bfDone;
+  }
+  curWrappedBlk.querySelectorAll('span.tts-s').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+  curWrappedBlk.normalize();
+  if (focusOn) applyFocusEl(curWrappedBlk);
+  curWrappedBlk = null; curSents = [];
+}
+function wrapBlockSentences(el) {
+  unwrapCurrentBlock();
+  if (el.dataset.bfDone) {
+    el.querySelectorAll('span.bf').forEach(s => s.replaceWith(document.createTextNode(s.textContent)));
+    el.normalize(); delete el.dataset.bfDone;
+  }
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      if (!n.data.trim() || n.parentElement.closest('code,script,style,button')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  const tnodes = [];
+  while (walker.nextNode()) tnodes.push(walker.currentNode);
+  for (const tn of tnodes) {
+    const segs = tn.data.match(/[^.!?]+(?:[.!?]+["”’)\]]*|$)/g);
+    if (!segs) continue;
+    const merged = [];
+    for (const seg of segs) {
+      if (merged.length && /(?:§\d+|Dr|Mr|Mrs|Ms|St|Prof|vs|cf|e\.g|i\.e|al|Vol|No|Fig|Ch|App|\d)\.\s*$/i.test(merged[merged.length - 1])) {
+        merged[merged.length - 1] += seg;
+      } else merged.push(seg);
+    }
+    const frag = document.createDocumentFragment();
+    for (const s of merged) {
+      if (!s.trim()) { frag.append(document.createTextNode(s)); continue; }
+      const sp = document.createElement('span'); sp.className = 'tts-s'; sp.textContent = s;
+      frag.append(sp);
+    }
+    tn.replaceWith(frag);
+  }
+  curWrappedBlk = el;
+  curSents = Array.from(el.querySelectorAll('span.tts-s'));
+  if (focusOn) applyFocusEl(el);
+  return curSents;
+}
+function speakCurrent() {
+  if (!('speechSynthesis' in window)) { document.getElementById('ab-stat').textContent = 'No voice'; return; }
+  audioGen++;
+  const myGen = audioGen;
+  speechSynthesis.cancel();
+  while (blkIdx < audioBlocks.length && (!curSents.length || sentIdx >= curSents.length)) {
+    if (sentIdx >= curSents.length && curWrappedBlk) { blkIdx++; sentIdx = 0; }
+    if (blkIdx >= audioBlocks.length) {
+      unwrapCurrentBlock(); audioPlaying = false; audioPaused = false;
+      document.getElementById('ab-play').textContent = '▶ Play';
+      document.getElementById('ab-stat').textContent = 'Finished';
+      return;
+    }
+    wrapBlockSentences(audioBlocks[blkIdx]);
+    if (!curSents.length) blkIdx++;
+  }
+  curSents.forEach(s => s.classList.remove('speaking'));
+  const el = curSents[sentIdx];
+  if (!el) return;
+  audioPlaying = true; audioPaused = false;
+  el.classList.add('speaking');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('ab-play').textContent = '⏸ Pause';
+  document.getElementById('ab-stat').textContent = `Para ${blkIdx + 1} / ${audioBlocks.length}`;
+  const u = new SpeechSynthesisUtterance(el.textContent.replace(/\s+/g, ' ').trim());
+  const v = audioVoices[+document.getElementById('ab-voice').value || 0];
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : 'en-US';
+  u.rate = parseFloat(document.getElementById('ab-rate').value) || 1.0;
+  u.onend = () => { if (myGen === audioGen && audioPlaying) { sentIdx++; speakCurrent(); } };
+  u.onerror = () => { if (myGen === audioGen) { audioPlaying = false; document.getElementById('ab-play').textContent = '▶ Play'; } };
+  speechSynthesis.speak(u);
+}
+function toggleAudioBar() {
+  const bar = document.getElementById('audio-bar');
+  if (bar.classList.contains('open')) { closeAudioBar(); return; }
+  populateVoices();
+  audioBlocks = Array.from(document.querySelectorAll('#monograph h1, #monograph h2, #monograph h3, #monograph p, #monograph .callout'))
+    .filter(el => !el.closest('table,.embedded-engine-box') && el.textContent.trim().length > 2);
+  blkIdx = audioBlocks.findIndex(el => el.getBoundingClientRect().bottom > 70);
+  if (blkIdx < 0) blkIdx = 0;
+  sentIdx = 0; curSents = [];
+  bar.classList.add('open');
+  document.getElementById('btn-listen').classList.add('on');
+  speakCurrent();
+}
+function toggleAudioPlay() {
+  if (audioPlaying && !audioPaused) { speechSynthesis.pause(); audioPaused = true; document.getElementById('ab-play').textContent = '▶ Resume'; }
+  else if (audioPaused) { speechSynthesis.resume(); audioPaused = false; document.getElementById('ab-play').textContent = '⏸ Pause'; }
+  else speakCurrent();
+}
+function stepSentence(delta) {
+  if (!audioBlocks.length) return;
+  if (delta < 0) {
+    if (sentIdx > 0) { sentIdx--; speakCurrent(); }
+    else if (blkIdx > 0) { blkIdx--; wrapBlockSentences(audioBlocks[blkIdx]); sentIdx = Math.max(0, curSents.length - 1); speakCurrent(); }
+  } else {
+    sentIdx++; speakCurrent();
+  }
+}
+function onAudioRateChange() { if (audioPlaying) speakCurrent(); }
+function onAudioVoiceChange() {
+  const v = audioVoices[+document.getElementById('ab-voice').value || 0];
+  if (v) { try { localStorage.setItem('ww-book-voice', v.name); } catch (e) {} }
+  if (audioPlaying) speakCurrent();
+}
+function closeAudioBar() {
+  audioGen++; audioPlaying = false; audioPaused = false;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  unwrapCurrentBlock();
+  document.getElementById('audio-bar').classList.remove('open');
+  document.getElementById('btn-listen').classList.remove('on');
+  document.getElementById('ab-play').textContent = '▶ Play';
 }
 </script>
 </body>
