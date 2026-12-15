@@ -67,6 +67,7 @@ def main():
             "4.27", "4.27.1", "4.27.2", "4.27.3", "4.27.4", "4.27.5", "4.27.6", "4.27.7",
             "4.27.8", "4.27.9", "4.27.10", "4.27.11",
             "7.9", "7.9.1", "7.9.2",
+            "8.12.5",
             "9.22", "9.22.1", "9.22.2", "9.22.3",
             "9.23", "9.23.1", "9.23.2",
             "10.15", "10.16", "10.16.1", "10.16.2",
@@ -111,7 +112,7 @@ def main():
         print(f"[PASS] Zero duplicate table numbers across all {len(seen_tbl)} numbered tables.")
 
         assert "Appendix I. The Worldview Probability Engine" in full_text
-        assert "TABLE  39b" in full_text and "TABLE  83" in full_text and "TABLE  84" in full_text and "TABLE  85" in full_text and "TABLE  86" in full_text and "TABLE  87" in full_text and "TABLE  88" in full_text
+        assert "TABLE  39b" in full_text and "TABLE  41b" in full_text and "TABLE  83" in full_text and "TABLE  84" in full_text and "TABLE  85" in full_text and "TABLE  86" in full_text and "TABLE  87" in full_text and "TABLE  88" in full_text
         assert "Figure 8   /" in full_text and "Figure 9   /" in full_text
         print(f"[PASS] All {len(required_headings)} new headings + Appendix H.10/I (Tables 39b, 83–88, Figures 8–9) present.")
 
