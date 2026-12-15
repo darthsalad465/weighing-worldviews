@@ -4,7 +4,7 @@
 
 By **Jack Broda** (Eleventh Revision, December 2026)
 
-> **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Every calculation, source, sensitivity grid, and interactive model is published openly for public scrutiny, criticism, and independent replication.
+> **Scope & Status Note:** This is an **independent comparative monograph** written using academic conventions and open replication standards—not a university-examined doctoral dissertation. Alongside its primary goal of weighing 23 worldviews fairly on public evidence, a second core aim of the project is an open experiment in **what frontier AI models actually say and how they rank worldviews** when asked to evaluate the publicly available evidence under explicit, auditable rules—complementing rather than replacing the philosophical inquiry. Every calculation, source, sensitivity grid, and interactive model is published openly for public scrutiny, criticism, and independent replication.
 >
 > **Reader Note on Existential Themes:** This monograph examines deep questions about existence, consciousness, suffering, cosmic scale, the simulation hypothesis (§4.27), and speculative decision-theoretic wagers (§10.16). If you are sensitive to existential anxiety or intrusive philosophical thoughts, please read at your own pace and feel free to skip any section that feels heavy.
 
