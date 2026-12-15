@@ -524,7 +524,7 @@ def build():
     body.insert(
         idx_auth + 2,
         make_para(
-            "Following a Round 3 three-reviewer hostile peer-review audit of Revision X, the Eleventh Revision (December 2026) applied all nine objective mathematical, physical, structural and bibliographic corrections, added the Equal-5-Macro-Families fairness test (§10.15) and correlated 100,000-run Monte Carlo uncertainty analysis (Appendix I), synchronized Chapter 11 and the Table of Contents, and recorded the full Round 3 panel critique, independent recalculation and point-by-point response in Appendix H.10.",
+            "Following a Round 3 adversarial AI peer-review audit of Revision X (three AI reviewer personas playing specialist roles across philosophy of religion, physics/biology, and comparative religion), the Eleventh Revision (December 2026) applied all nine objective mathematical, physical, structural and bibliographic corrections, added the Equal-5-Macro-Families fairness test (§10.15) and correlated 100,000-run Monte Carlo uncertainty analysis (Appendix I), synchronized Chapter 11 and the Table of Contents, and recorded the full Round 3 panel critique, independent recalculation and point-by-point response in Appendix H.10.",
             lead_bold="Eleventh revision. ",
         ),
     )
@@ -540,7 +540,7 @@ def build():
     replace_para_text(
         body[idx_abs],
         elem_text(body[idx_abs]),
-        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Under an Equal-5-Macro-Families fairness audit (§10.15), naturalism stands at 20.10% beside purposive ultimate reality at 33.81% (Q1 = 38.64%, Q2 = 37.15%). Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
+        "In the unified Revision X distribution—which splits physicalist naturalism (31% prior) into unsimulated physicalism (27%) and naturalistic simulation (4%)—naturalism leads at 43.13% (29.79% unsimulated physicalism, 2.92% naturalistic simulation, 10.42% Russellian naturalism), perfect theism receives 18.92%, purposive ultimate views together 36.18%, Nicene Christianity 1.25%, Islam and theistic Vedānta 1.21% each, Judaism together 1.79%, and traditional Buddhism 2.06%. No complete worldview holds a majority. Most decisively, regrouping the starting priors into five equal macro-families (§10.15) reverses the headline ranking—dropping naturalism from 43.13% to 20.10% while purposive ultimate reality takes the lead at 33.81% (Q1 = 38.64%, Q2 = 37.15%)—demonstrating that changing how starting probabilities are grouped can flip which side leads. Separating three previously conflated questions under proportional residual allocation yields 42.96% for intentional creation of our observable universe (Q1; 44.85% with the biological central split), 39.76% for an intelligent foundation of ultimate reality (Q2; 41.75%), and 43.09% for at least one deity excluding simulators (Q3; 44.98%) or 46.30% (48.07%) if creator-simulators count as deities. On a Shannon log-odds bit-scale (§9.23), naturalism and purposive ultimate reality are separated by just 0.25 bits. Across 100,000 Monte Carlo draws (Appendix I), tight independent perturbations keep Q1–Q3 in the contested middle with 0.000% mass above 95% or below 5%, while realistic cross-parameter correlation (ρ = 0.55) widens the 10%–90% range to ~15%–87% with ~2.7%–2.9% mass above 95%. Throughout this study, these percentages do not claim to be accurate objective probabilities; they serve strictly as an explicit comparative scale summarizing what the adversarial AI adjudications argued over and decided under stated assumptions.",
     )
 
     # --- CHAPTER 1 (§1.8): AUTHOR'S PERSONAL STANDPOINT DISCLOSURE ---
@@ -1081,7 +1081,7 @@ def build():
     body.insert(
         idx_app_f + 1,
         make_para(
-            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 three-reviewer hostile peer-review panel (recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting Figure 1e’s 10,000-dot grid and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 79’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents.",
+            "The eleventh revision incorporates all nine objective corrections identified by the Round 3 adversarial AI peer-review panel (three AI reviewer personas playing specialist roles, recorded in full with the panel’s independent recalculation in Appendix H.10): renumbering duplicate §§7.8 and 10.14 cleanly to §§7.9, 10.15 and 10.16; removing all raw Markdown asterisks and double-numbering; correcting Figure 1e’s 10,000-dot grid and ~10³⁰× observable-universe scale; correcting §4.27.8–4.27.10 on Kipping (2020b), solar-mass Margolus–Levitin limits (~10⁸¹ ops/sec), reversible/quantum computing and CMB coarse-graining; reframing §9.23 honestly as a Shannon log-odds ledger; fixing Table 85’s subset memberships; adding the Equal-5-Macro-Families fairness test and realistic correlated 100,000-run Monte Carlo (ρ = 0.55); and synchronizing Chapter 11, Mills et al. (2025) and the Table of Contents.",
             lead_bold="Eleventh revision. ",
         ),
     )
@@ -1098,9 +1098,9 @@ def build():
         ),
         make_heading2("H.10 Round 3 hostile peer review: full panel critique, recalculation and Revision XI response"),
         make_para(
-            "After Revision X was compiled, it was subjected to a three-reviewer hostile-but-fair peer-review panel (Reviewer 1: analytic philosopher of religion and Bayesian epistemologist; Reviewer 2: theoretical physicist and evolutionary biologist; Reviewer 3: historian of ancient Christianity, early Islam and comparative global religions) auditing both the compiled PDF and the Python replication code. Table 78b records every major critique and the Revision XI disposition; Table 78c preserves the panel’s independent recalculation alongside the baseline."
+            "After Revision X was compiled, it was subjected to a Round 3 adversarial AI peer-review panel—three AI reviewer personas prompted to play hostile-but-fair specialist roles rather than three human referees (Reviewer 1 persona: analytic philosopher of religion and Bayesian epistemologist; Reviewer 2 persona: theoretical physicist and evolutionary biologist; Reviewer 3 persona: historian of ancient Christianity, early Islam and comparative global religions)—auditing both the compiled PDF and the Python replication code. Table 83 records every major critique and the Revision XI disposition; Table 84 preserves the AI panel’s independent recalculation alongside the baseline."
         ),
-        make_caption_title("TABLE  78b     /     Point-by-point response to the Round 3 hostile peer-review panel"),
+        make_caption_title("TABLE  83     /     Point-by-point response to the Round 3 adversarial AI peer-review panel"),
         make_table(
             ["Panel critique", "Disposition in Revision XI", "Where"],
             [
@@ -1108,18 +1108,18 @@ def build():
                 ["Figure 1e Panel A2 plotted 50×50 (2,500) dots for 1 in 10,000; Panel A3 off by 10⁵ (10³⁵× vs ~10³⁰×)", "Accepted in full. Upgraded Panel A2 to a true 100×100 (10,000-dot) grid and corrected Panel A3 to ~10³⁰× the observable universe.", "§4.14.8, Fig. 1e"],
                 ["§4.27.8–4.27.10 misstated Kipping (2020b), solar-mass Margolus–Levitin (~10⁸¹ ops/sec vs planetary 10³³–10⁴²), reversible compute and CMB coarse-graining", "Accepted in full. Rewrote §§4.27.8–4.27.10 with exact Kipping nulliparous-stack framing, ~10⁸¹ vs 10³³–10⁴² distinction, unitary/reversible compute and CMB caveat.", "§§4.27.8–4.27.10"],
                 ["§9.23 presented −log₂(π) as independent Kolmogorov/MDL complexity and hid Perfect theism’s 0.05-bit frontier sensitivity", "Accepted in full. Reframed §9.23 honestly as a Shannon log-odds representation of Table 65b, noted Patch Debt is qualitative, and disclosed the 0.05-bit frontier margin.", "§9.23"],
-                ["Table 79 misclassified Russellian naturalism, Buddhism and Jainism inside Level 1 and omitted Russellian naturalism from Mind-fundamental", "Accepted in full. Removed contingent/non-ground views from non-brute ground, added Russellian naturalism to Proposition 1, and reframed Table 79 as overlapping propositions.", "App. I, Table 79"],
+                ["Table 85 misclassified Russellian naturalism, Buddhism and Jainism inside Level 1 and omitted Russellian naturalism from Mind-fundamental", "Accepted in full. Removed contingent/non-ground views from non-brute ground, added Russellian naturalism to Proposition 1, and reframed Table 85 as overlapping propositions.", "App. I, Table 85"],
                 ["Equal-9-Families gave Naturalism 3 full slots (30.33%) vs 1 slot for Perfect theism; prose misstated 0.38 vs 0.42 prior direction", "Accepted in full. Added Equal-5-Macro-Families (1/5 each) as the clean symmetry test (Naturalism 20.10%, Purposive 33.81%) and corrected the prior-direction prose.", "§10.15, Table 65f"],
-                ["Tight independent Monte Carlo manufactured 0.000% tail probability above 95% or below 5%", "Accepted in full. Added realistic correlated wide-uncertainty 100,000-run Monte Carlo (ρ = 0.55, σ = 0.30–0.60) yielding ~2.7%–3.1% >95% tails alongside the tight baseline.", "App. I, Table 80, Fig. 8"],
-                ["Stale Revision IX numbers in Chapter 11 (§11.1), missing Mills et al. (2025) in Bibliography, and shifted TOC page numbers", "Accepted in full. Synchronized §11.1, added Mills et al. (2025) to the Bibliography (33 new verified entries), and resynced the Table of Contents.", "p. 2, §11.1, Bib."],
-                ["Panel preferred harsher Pain LR (0.25–0.35), 85/15 Q 4:157 weighting, Buddhism Mech = 0.75, and Russellian combination penalty", "Recorded as contested philosophical judgments. Baseline retained for continuity with Revisions VI–X; panel’s full independent recalculation preserved in Table 78c.", "App. H.10, Table 78c"],
+                ["Tight independent Monte Carlo manufactured 0.000% tail probability above 95% or below 5%", "Accepted in full. Added realistic correlated wide-uncertainty 100,000-run Monte Carlo (ρ = 0.55, σ = 0.30–0.60) yielding ~2.7%–3.1% >95% tails alongside the tight baseline.", "App. I, Table 86, Fig. 8"],
+                ["Stale Revision IX numbers in Chapter 11 (§11.1), missing Mills et al. (2025) in Bibliography, and shifted TOC page numbers", "Accepted in full. Synchronized §11.1, added Mills et al. (2025) to the Bibliography (38 new verified entries), and resynced the Table of Contents.", "p. 2, §11.1, Bib."],
+                ["Panel preferred harsher Pain LR (0.25–0.35), 85/15 Q 4:157 weighting, Buddhism Mech = 0.75, and Russellian combination penalty", "Recorded as contested philosophical judgments. Baseline retained for continuity with Revisions VI–X; panel’s full independent recalculation preserved in Table 84.", "App. H.10, Table 84"],
             ],
             [3300, 4400, 1603],
         ),
         make_how_to_read(
-            "Nine objective mathematical, physical, structural and bibliographic issues were fixed immediately; contested philosophical likelihood judgments are preserved transparently alongside the baseline in Table 78c."
+            "Nine objective mathematical, physical, structural and bibliographic issues were fixed immediately; contested philosophical likelihood judgments are preserved transparently alongside the baseline in Table 84."
         ),
-        make_caption_title("TABLE  78c     /     Revision XI baseline versus Round 3 hostile panel independent recalculation"),
+        make_caption_title("TABLE  84     /     Revision XI baseline versus Round 3 adversarial AI panel independent recalculation"),
         make_table(
             ["Metric / Proposition", "Revision XI Baseline", "Round 3 Panel Consensus", "Main drivers of divergence"],
             [
@@ -1142,9 +1142,9 @@ def build():
         ),
         make_heading3("I.1 Nine Overlapping Propositions"),
         make_para(
-            "Revision X’s three headline questions (Q1, Q2 and Q3 in §9.22) can be unpacked into nine overlapping metaphysical propositions—from whether consciousness is fundamental down to whether a specific revealed religion is true. Table 79 reports the exact comparative-scale share for each proposition under both the Revision X reference model and the Equal-9-Families test (note that these propositions overlap and are not strictly nested)."
+            "Revision X’s three headline questions (Q1, Q2 and Q3 in §9.22) can be unpacked into nine overlapping metaphysical propositions—from whether consciousness is fundamental down to whether a specific revealed religion is true. Table 85 reports the exact comparative-scale share for each proposition under both the Revision X reference model and the Equal-9-Families test (note that these propositions overlap and are not strictly nested)."
         ),
-        make_caption_title("TABLE  79     /     Nine Overlapping Propositions (Revision X vs. Equal-9-Families)"),
+        make_caption_title("TABLE  85     /     Nine Overlapping Propositions (Revision X vs. Equal-9-Families)"),
         make_table(
             ["#", "Proposition", "Rev. X Ref.", "Equal-9 Audit"],
             [
@@ -1165,9 +1165,9 @@ def build():
         ),
         make_heading3("I.2 100,000-Run Monte Carlo Uncertainty (Independent vs. Correlated) and Flip Thresholds"),
         make_para(
-            "Single point estimates can mislead readers into mistaking illustrative precision for objective measurement. The Worldview Probability Engine therefore runs two 100,000-draw Monte Carlo analyses (engine_analysis.py): (a) a tight independent perturbation around the Revision X baseline (σ = 0.18–0.35), which keeps Q1–Q3 inside a narrow 30%–63% middle band with 0.000% tail mass, and (b) a realistic correlated wide-uncertainty model (cross-parameter correlation ρ = 0.55, σ = 0.30–0.60, h ~ Uniform(0, 1)), capturing the real-world fact that worldview priors and likelihood judgments correlate across thinkers. Table 80 reports the correlated wide Monte Carlo alongside exact additional independent Bayes factors required from the baseline to reach 50%, 95%, 99% or <5%."
+            "Single point estimates can mislead readers into mistaking illustrative precision for objective measurement. The Worldview Probability Engine therefore runs two 100,000-draw Monte Carlo analyses (engine_analysis.py): (a) a tight independent perturbation around the Revision X baseline (σ = 0.18–0.35), which keeps Q1–Q3 inside a narrow 30%–63% middle band with 0.000% tail mass, and (b) a realistic correlated wide-uncertainty model (cross-parameter correlation ρ = 0.55, σ = 0.30–0.60, h ~ Uniform(0, 1)), capturing the real-world fact that worldview priors and likelihood judgments correlate across thinkers. Table 86 reports the correlated wide Monte Carlo alongside exact additional independent Bayes factors required from the baseline to reach 50%, 95%, 99% or <5%."
         ),
-        make_caption_title("TABLE  80     /     100,000-run correlated Monte Carlo (ρ = 0.55) and adversarial flip thresholds"),
+        make_caption_title("TABLE  86     /     100,000-run correlated Monte Carlo (ρ = 0.55) and adversarial flip thresholds"),
         make_table(
             ["Question", "MC Median", "10%–90% Band", "P(>50%)", "P(>95%) / P(<5%)", "BF to 50% / 95% / 99%", "BF against → <5%"],
             [
@@ -1184,15 +1184,15 @@ def build():
             "Under realistic cross-parameter correlation (ρ = 0.55) and wider expert uncertainty, the 10%–90% credible band widens substantially (~15%–87% for Q1) and ~2.7%–3.1% of extreme correlated combinations exceed 95% (while tight independent draws yield 0.000% above 95%)."
         ),
         make_image_para("rId107", 107, "fig8_monte_carlo_and_ladder.png", new_images[6][3]),
-        make_caption_title("Figure 8   /   The Nine-Level Proposition Ladder and 100,000-run Monte Carlo uncertainty"),
+        make_caption_title("Figure 8   /   The Nine-Level Proposition Ladder and 100,000-run correlated Monte Carlo uncertainty"),
         make_how_to_read(
-            "Panel A compares all nine proposition levels under the Revision X reference model (teal) and the Equal-9-Families fairness audit (copper). Panel B displays the 100,000-run Monte Carlo posterior density distributions for Q1, Q2 and Q3 (excluding simulators): all three curves span the 50% parity line substantially while assigning zero probability mass to dogmatic >95% or <5% extremes."
+            "Panel A compares all nine proposition levels under the Revision X reference model (teal) and the Equal-9-Families fairness audit (copper). Panel B displays the 100,000-run correlated wide-uncertainty Monte Carlo posterior density distributions (ρ = 0.55) for Q1, Q2 and Q3 (excluding simulators): all three curves span the 50% parity line broadly (10%–90% band ~15%–87% for Q1), with 2.89% of Q1 draws (2.66% Q2; 2.88% Q3) exceeding 95% (whereas the 0.000% extreme-tail result applies strictly to the narrower independent baseline run)."
         ),
         make_heading3("I.3 Software Architecture, Anti-Double-Counting Discipline and Deductive Auditor"),
         make_para(
-            "A common pitfall in ambitious worldview calculators is multiplying likelihood ratios across hundreds of individually listed propositions, which inflates correlated evidence into artificial 99.99% certainty. The Worldview Probability Engine (engine/index.html) enforces cluster-capped aggregation: all 71 Appendix A propositions are searchable and inspectable in the Evidence Library, but Bayesian updating operates strictly through conditionally independent parent clusters (Order, Mind, Suffering, Hiddenness, Mechanisms, History and Simulation). Table 81 summarizes its eight interactive modules, including a formal Deductive Logic Auditor evaluating both §11.10 (the Argument from Dependence and Choice) and Kurt Gödel’s machine-verified S5 modal ontological proof (Benzmüller and Woltzenlogel Paleo 2014)."
+            "A common pitfall in ambitious worldview calculators is multiplying likelihood ratios across hundreds of individually listed propositions, which inflates correlated evidence into artificial 99.99% certainty. The Worldview Probability Engine (engine/index.html) enforces cluster-capped aggregation: all 71 Appendix A propositions are searchable and inspectable in the Evidence Library, but Bayesian updating operates strictly through conditionally independent parent clusters (Order, Mind, Suffering, Hiddenness, Mechanisms, History and Simulation). Table 87 summarizes its eight interactive modules, including a formal Deductive Logic Auditor evaluating both §11.10 (the Argument from Dependence and Choice) and Kurt Gödel’s machine-verified S5 modal ontological proof (Benzmüller and Woltzenlogel Paleo 2014)."
         ),
-        make_caption_title("TABLE  81     /     Architecture of the interactive Worldview Probability Engine (engine/index.html)"),
+        make_caption_title("TABLE  87     /     Architecture of the interactive Worldview Probability Engine (engine/index.html)"),
         make_table(
             ["Tab", "Module", "Interactive Function & Safeguards"],
             [
@@ -1217,58 +1217,62 @@ def build():
         make_heading3("I.4 Bonus empirical demonstration (strictly extra): hitting the quantum simulation wall on a home PC"),
         make_callout(
             "Just-for-Fun Extra — Not Part of the Formal Argument.",
-            "This closing mini-section is strictly an optional bonus demonstration added out of sheer curiosity. None of its numbers enter the Bayesian ledger in Chapter 9, the Shannon log-odds accounting in §9.23, or the Monte Carlo distributions in Table 80. Readers who want only the formal philosophical and statistical argument can skip §I.4 completely without missing a single premise."
+            "This closing mini-section is strictly an optional bonus demonstration added out of sheer curiosity. None of its numbers enter the Bayesian ledger in Chapter 9, the Shannon log-odds accounting in §9.23, or the Monte Carlo distributions in Table 86. Readers who want only the formal philosophical and statistical argument can skip §I.4 completely without missing a single premise."
         ),
         make_para(
-            "In §4.27.9 we noted that simulating a quantum universe on a classical computer runs into an exponential memory wall: N entangled quantum bits (qubits) do not require N numbers to store—they require 2ᴺ complex probability amplitudes, doubling every single time you add one more particle. Rather than leaving that claim as pure textbook arithmetic, we ran a live statevector quantum simulator (quantum_benchmark.py) right on the author’s home PC to watch the wall arrive in real time."
+            "In §4.27.9 we noted that simulating an arbitrary quantum system by storing its full dense statevector on a classical computer runs into an exponential memory wall: representing a general N-qubit state explicitly uses 2ᴺ complex probability amplitudes, doubling every single time you add one more qubit. Rather than leaving that scaling as pure textbook arithmetic, we ran a live dense-statevector benchmark (quantum_benchmark.py) right on the author’s home PC to watch that particular method’s runtime cost arrive in real time."
         ),
         make_para(
-            "Experiment 1 (The 2ᴺ Entanglement Wall): For each system size from N = 4 up to N = 24 entangled qubits, the script allocates an exact double-precision complex statevector (16 bytes per amplitude), puts all N qubits into a maximally entangled Greenberger–Horne–Zeilinger (GHZ) state, applies a global quantum rotation gate across every pair of amplitudes, and measures the exact RAM and wall-clock runtime. Table 82 records the live measurements. Up to 16 qubits, a home PC handles the entire quantum state in 1 MB and 2.3 milliseconds. Adding just 8 more qubits (to N = 24) explodes the state to 16,777,216 complex amplitudes—256 MB and nearly 0.6 seconds for a single gate. Only 6 qubits further (N = 30) fills 16 GB of desktop RAM; N = 50 exhausts a 16-petabyte national supercomputer; and by roughly N = 262 entangled qubits, the number of complex amplitudes exceeds the estimated 10⁸⁰ atoms in the entire observable universe."
+            "Experiment 1 (Dense Full-Statevector Scaling): For each system size from N = 4 up to N = 24 qubits, the script allocates a full dense double-precision complex statevector (calculated exact array size 16 × 2ᴺ bytes), initializes a Greenberger–Horne–Zeilinger (GHZ) state (Greenberger, Horne, and Zeilinger 1989), applies a global rotation gate across every pair of entries, and measures the live wall-clock gate time. An important technical clarification: the specific GHZ state used here actually has only two nonzero amplitudes, and specialized stabilizer, sparse or tensor-network simulators can represent GHZ states efficiently without storing all 2ᴺ zeros. What Table 88 illustrates is therefore the memory cost of one standard general-purpose simulation method—dense full-statevector storage, which is required for arbitrary non-Clifford, high-entanglement quantum states—not a universal lower bound on every quantum state or simulation algorithm. Up to 16 qubits, a home PC handles the 1 MB dense vector in 2.2 milliseconds. Adding just 8 more qubits (to N = 24) expands the dense array to 16,777,216 entries (256 MB) and 578 milliseconds for a single gate. Only 6 qubits further (N = 30) fills 16 GB of desktop RAM; N = 50 exhausts a 16-petabyte national supercomputer; at N ≈ 262 qubits the calculated byte count (~1.18 × 10⁸⁰ bytes) crosses the ~10⁸⁰ atoms in the observable universe; and at N ≈ 266 qubits the number of amplitudes itself (~1.19 × 10⁸⁰) crosses 10⁸⁰."
         ),
-        make_caption_title("TABLE  82     /     Bonus live quantum statevector benchmark on a home PC (quantum_benchmark.py — strictly extra)"),
+        make_caption_title("TABLE  88     /     Bonus dense-statevector quantum benchmark on a home PC (quantum_benchmark.py — strictly extra)"),
         make_table(
-            ["Entangled Qubits (N)", "Complex Amplitudes (2ᴺ)", "Exact RAM Required", "Measured Gate Time", "Physical Scale Comparison"],
+            ["Qubits (N)", "Dense Vector Entries (2ᴺ)", "Calculated Array Size (16 × 2ᴺ)", "Measured Gate Time", "Physical Scale Comparison"],
             [
-                ["4",   "16",            "0.0002 MB", "0.50 ms",   "Trivial (fits in CPU cache)"],
-                ["8",   "256",           "0.0039 MB", "0.06 ms",   "Trivial (tiny fraction of 1 KB)"],
-                ["12",  "4,096",         "0.0625 MB", "0.22 ms",   "Size of a small text file"],
-                ["16",  "65,536",        "1.00 MB",   "2.34 ms",   "One compressed photo"],
-                ["18",  "262,144",       "4.00 MB",   "10.41 ms",  "One MP3 song"],
-                ["20",  "1,048,576",     "16.00 MB",  "46.45 ms",  "Over 1 million amplitudes"],
-                ["22",  "4,194,304",     "64.00 MB",  "206.82 ms", "Noticeable pause per gate"],
-                ["24",  "16,777,216",    "256.00 MB", "595.65 ms", "Over half a second for one gate"],
+                ["4",   "16",            "0.0002 MB", "1.14 ms",   "Trivial (fits in CPU cache)"],
+                ["8",   "256",           "0.0039 MB", "0.05 ms",   "Trivial (tiny fraction of 1 KB)"],
+                ["12",  "4,096",         "0.0625 MB", "0.20 ms",   "Size of a small text file"],
+                ["16",  "65,536",        "1.00 MB",   "2.18 ms",   "One compressed photo"],
+                ["18",  "262,144",       "4.00 MB",   "8.72 ms",   "One MP3 song"],
+                ["20",  "1,048,576",     "16.00 MB",  "47.28 ms",  "Over 1 million entries"],
+                ["22",  "4,194,304",     "64.00 MB",  "138.26 ms", "Noticeable pause per gate"],
+                ["24",  "16,777,216",    "256.00 MB", "578.30 ms", "Over half a second for one gate"],
                 ["30*", "1.07 × 10⁹",    "16 GB",     "Extrapolated", "Fills a standard home PC"],
                 ["50*", "1.13 × 10¹⁵",   "16 PB",     "Extrapolated", "Fills a national supercomputer"],
-                ["262*","7.4 × 10⁷⁸",    "~10⁸⁰ B",   "Extrapolated", "Exceeds all atoms in the observable universe"],
+                ["262*","7.4 × 10⁷⁸",    "1.18 × 10⁸⁰ B", "Extrapolated", "Bytes exceed ~10⁸⁰ observable-universe atoms"],
+                ["266*","1.19 × 10⁸⁰",   "1.90 × 10⁸¹ B", "Extrapolated", "Amplitudes themselves exceed 10⁸⁰"],
             ],
-            [1400, 1750, 1450, 1450, 3253],
+            [1150, 1650, 1750, 1400, 3353],
         ),
         make_how_to_read(
-            "Rows N = 4 through 24 are live wall-clock measurements from quantum_benchmark.py on the author’s PC; starred rows (30*, 50*, 262*) are exact 16 × 2ᴺ extrapolations. Strictly an optional bonus illustration—not entered into Chapter 9."
+            "Array sizes are exact calculated dense-vector allocations (16 × 2ᴺ bytes); gate times for N = 4–24 are live wall-clock measurements from quantum_benchmark.py on the author’s PC; starred rows (30*, 50*, 262*, 266*) are exact extrapolations. Strictly an optional bonus illustration—not entered into Chapter 9."
         ),
         make_para(
-            "Experiment 2 (Why Shortcuts Are Hard — The 100,000-Shot Bell Test): A clever reader might ask whether a cosmic simulator could cheat by giving each particle its own local classical rulebook and only faking quantum weirdness when someone looks. That is precisely what John Bell’s 1964 theorem tests. In the Clauser–Horne–Shimony–Holt (CHSH) version of Bell’s experiment, any local classical computer where separated particles carry pre-agreed local instructions can never score above S = 2.000. Running 100,000 quantum measurement shots per detector angle on an entangled Bell pair in quantum_benchmark.py yields S = 2.832 (matching the exact quantum-mechanical Tsirelson ceiling of 2√2 ≈ 2.828). Figure 9 displays both live results side by side. What does this fun experiment actually prove? Not that a simulation is impossible—as §4.27.9 notes, a simulator running on a native quantum computer in base reality, or coarse-graining unmeasured macroscopic regions, sidesteps a classical RAM bottleneck. What it does show vividly, on a desktop screen, is why our universe’s quantum entanglement cannot be dismissed as a cheap local video-game trick."
+            "Experiment 2 (2-Qubit Statevector CHSH Bell Test): To illustrate quantum non-locality directly from linear algebra, quantum_benchmark.py constructs the entangled 2-qubit Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2, rotates it explicitly using the 4 × 4 tensor-product unitary matrix R_y(−θ_A) ⊗ R_y(−θ_B) across the four optimal Clauser–Horne–Shimony–Holt (CHSH) detector angle pairs (Bell 1964; Clauser et al. 1969), computes exact Born probabilities |ψ_k|², and draws 100,000 random measurement shots per angle pair. The live simulation scores S = 2.825—decisively above the local hidden-variable ceiling (S = 2.000) and matching the quantum Tsirelson bound of 2√2 ≈ 2.828 (Tsirelson 1980). Figure 9 displays both results side by side. Notice carefully what this does and does not show about simulation theory: a centralized cosmic simulator with global memory access to both detectors can trivially exceed S = 2.000, so Bell violation does not rule out a simulator using global state sharing (nor a native quantum computer in base reality). What Bell’s theorem rules out is strictly a purely local independent-particle architecture—a local hidden-variable cellular automaton in which separated particles update from pre-agreed local rules alone without non-local state coupling."
         ),
         make_image_para("rId109", 109, "fig9_quantum_wall.png", new_images[8][3]),
-        make_caption_title("Figure 9   /   Bonus live demonstration (extra): the 2ᴺ quantum entanglement wall and 100,000-shot Bell-inequality violation"),
+        make_caption_title("Figure 9   /   Bonus demonstration (extra): dense 2ᴺ statevector scaling and 100,000-shot 2-qubit CHSH Bell test"),
         make_how_to_read(
-            "Panel A plots live RAM measurements from N = 4 to 24 entangled qubits (copper dots) on the exact 16 × 2ᴺ scaling line (teal), showing how rapidly classical simulation hits desktop RAM (N = 30), supercomputer capacity (N = 50), and the observable-universe atom count (~10⁸⁰, N ≈ 262). Panel B shows the 100,000-shot CHSH Bell test (S = 2.832), decisively exceeding the classical local limit (S = 2.000) and matching quantum theory (2√2 ≈ 2.828). Strictly an extra illustration."
+            "Panel A plots calculated dense-statevector array sizes (16 × 2ᴺ bytes) for the timed N = 4–24 runs (copper dots) along the exact scaling line (teal), reaching desktop RAM (N = 30), supercomputer capacity (N = 50), 10⁸⁰ bytes (N ≈ 262) and 10⁸⁰ amplitudes (N ≈ 266); because the demo’s GHZ state has only two nonzero amplitudes, this reflects one general simulation method rather than a universal lower bound. Panel B shows the 100,000-shot 2-qubit statevector CHSH Bell test (S = 2.825), exceeding the local hidden-variable ceiling (2.000) and matching Tsirelson’s quantum bound (2√2 ≈ 2.828). Strictly an extra illustration."
         ),
     ]
     for offset, el in enumerate(h9_elems):
         body.insert(idx_refs + offset, el)
 
-    # --- BIBLIOGRAPHY: INSERT 32 VERIFIED ENTRIES IN ALPHABETICAL ORDER ---
+    # --- BIBLIOGRAPHY: INSERT 38 VERIFIED ENTRIES IN ALPHABETICAL ORDER ---
     new_bib_entries = [
         "Beane, Silas R., Zohreh Davoudi, and Martin J. Savage. 2014. “Constraints on the Universe as a Numerical Simulation.” European Physical Journal A 50 (9): 148.",
         "Bekenstein, Jacob D. 1981. “Universal Upper Bound on the Entropy-to-Energy Ratio for Bounded Systems.” Physical Review D 23 (2): 287–298.",
+        "Bell, John S. 1964. “On the Einstein Podolsky Rosen Paradox.” Physics Physique Fizika 1 (3): 195–200.",
         "Benzmüller, Christoph, and Bruno Woltzenlogel Paleo. 2014. “Automating Gödel’s Ontological Proof of God’s Existence with Higher-Order Automated Theorem Provers.” In ECAI 2014: 21st European Conference on Artificial Intelligence, edited by Torsten Schaub, Gerhard Friedrich, and Barry O’Sullivan, 93–98. Amsterdam: IOS Press.",
         "Bostrom, Nick. 2002. Anthropic Bias: Observation Selection Effects in Science and Philosophy. New York: Routledge.",
         "Bostrom, Nick. 2003. “Are You Living in a Computer Simulation?” Philosophical Quarterly 53 (211): 243–255.",
         "Campbell, Tom, Houman Owhadi, Joe Sauvageau, and David Watkinson. 2017. “On Testing the Simulation Theory.” International Journal of Quantum Foundations 3 (3): 78–99.",
         "Chalmers, David J. 2022. Reality+: Virtual Worlds and the Problems of Philosophy. New York: W. W. Norton & Company.",
+        "Clauser, John F., Michael A. Horne, Abner Shimony, and Richard A. Holt. 1969. “Proposed Experiment to Test Local Hidden-Variable Theories.” Physical Review Letters 23 (15): 880–884.",
         "Descartes, René. 1641/1996. Meditations on First Philosophy. Translated and edited by John Cottingham. Revised ed. Cambridge: Cambridge University Press.",
         "Good, I. J. 1950. Probability and the Weighing of Evidence. London: Charles Griffin.",
+        "Greenberger, Daniel M., Michael A. Horne, and Anton Zeilinger. 1989. “Going Beyond Bell’s Theorem.” In Bell’s Theorem, Quantum Theory and Conceptions of the Universe, edited by Menas Kafatos, 69–72. Dordrecht: Kluwer.",
         "Greene, Preston. 2020. “The Termination Risks of Simulation Science.” Erkenntnis 85 (2): 489–509.",
         "Grünwald, Peter D. 2007. The Minimum Description Length Principle. Cambridge, MA: MIT Press.",
         "Hájek, Alan. 2003. “Waging War on Pascal’s Wager.” Philosophical Review 112 (1): 27–56.",
@@ -1285,11 +1289,13 @@ def build():
         "Mills, Daniel B., Jennifer L. Macalady, Adam Frank, and Jason T. Wright. 2025. “A Reassessment of the ‘Hard-Steps’ Model for the Evolution of Intelligent Life.” Science Advances 11 (7): eads5698.",
         "Putnam, Hilary. 1981. Reason, Truth and History. Cambridge: Cambridge University Press.",
         "Rissanen, Jorma. 1978. “Modeling by Shortest Data Description.” Automatica 14 (5): 465–471.",
+        "Roko. 2010. “Solutions to the Altruist’s Burden: The Quantum Billionaire Trick.” LessWrong (July 23, 2010; archived forum post introducing the decision-theoretic thought experiment later termed Roko’s Basilisk).",
         "Schwitzgebel, Eric. 2024. The Weirdness of the World. Princeton: Princeton University Press.",
         "Searle, John R. 1980. “Minds, Brains, and Programs.” Behavioral and Brain Sciences 3 (3): 417–424.",
         "Solomonoff, Ray J. 1964. “A Formal Theory of Inductive Inference, Parts I and II.” Information and Control 7 (1–2): 1–22, 224–254.",
         "Spinoza, Baruch. 1677/1985. Ethics. In The Collected Works of Spinoza, Vol. 1, edited and translated by Edwin Curley. Princeton: Princeton University Press.",
         "Swinburne, Richard. 1997. Simplicity as Evidence of Truth. Milwaukee: Marquette University Press.",
+        "Tsirelson (Cirel’son), Boris S. 1980. “Quantum Generalizations of Bell’s Inequality.” Letters in Mathematical Physics 4 (2): 93–100.",
         "Whitehead, Alfred North. 1929/1978. Process and Reality: An Essay in Cosmology. Corrected ed., edited by David Ray Griffin and Donald W. Sherburne. New York: Free Press.",
         "Wiredu, Kwasi. 1998. “Toward Decolonizing African Philosophy and Religion.” African Studies Quarterly 1 (4): 17–46.",
         "Zurek, Wojciech Hubert. 2003. “Decoherence, Einselection, and the Quantum Origins of the Classical.” Reviews of Modern Physics 75 (3): 715–775.",

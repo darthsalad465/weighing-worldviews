@@ -70,14 +70,25 @@ def bench_entanglement_wall(qubit_counts=(4, 8, 12, 16, 18, 20, 22, 24)):
     return results
 
 
+def _ry(theta):
+    """Exact 2x2 single-qubit Y-rotation unitary matrix."""
+    c = math.cos(theta / 2.0)
+    s = math.sin(theta / 2.0)
+    return np.array([[c, -s], [s, c]], dtype=np.complex128)
+
+
 def run_chsh_bell_test(shots=100000, seed=20261214):
     """
-    Exact 2-qubit Bell state |Phi+> = (|00> + |11>)/sqrt(2).
-    Optimal CHSH angles: a=0, a'=pi/2, b=pi/4, b'=3*pi/4.
-    Quantum expectation E(theta_A, theta_B) = cos(theta_A - theta_B).
-    Samples 100,000 quantum shots per angle pair to verify S = |E(a,b)-E(a,b')+E(a',b)+E(a',b')| ≈ 2*sqrt(2).
+    Genuine 2-qubit statevector simulation of the Bell state |Phi+> = (|00> + |11>)/sqrt(2).
+    Optimal CHSH measurement angles: a=0, a'=pi/2, b=pi/4, b'=3*pi/4.
+    For each angle pair (theta_A, theta_B), rotates the 4-component statevector by the
+    explicit tensor-product unitary U = Ry(-theta_A) ⊗ Ry(-theta_B), computes the Born
+    probabilities |psi_k|^2 over {|00>, |01>, |10>, |11>}, and samples `shots` outcomes.
     """
     rng = np.random.default_rng(seed)
+    phi_plus = np.array([1.0, 0.0, 0.0, 1.0], dtype=np.complex128) / math.sqrt(2.0)
+    # Parity eigenvalues (+1 for 00/11, -1 for 01/10)
+    parity = np.array([1.0, -1.0, -1.0, 1.0])
     angles = {
         "ab":  (0.0, math.pi / 4.0),
         "abp": (0.0, 3.0 * math.pi / 4.0),
@@ -86,14 +97,16 @@ def run_chsh_bell_test(shots=100000, seed=20261214):
     }
     corrs = {}
     for k, (ta, tb) in angles.items():
-        # Exact quantum probability of correlated outcome (+1) is cos^2((ta - tb)/2)
-        p_same = math.cos((ta - tb) / 2.0) ** 2
-        draws = rng.random(shots) < p_same
-        e_val = float(np.mean(np.where(draws, 1.0, -1.0)))
+        U = np.kron(_ry(-ta), _ry(-tb))
+        psi_rot = U @ phi_plus
+        probs = np.abs(psi_rot) ** 2
+        probs /= probs.sum()
+        counts = rng.multinomial(shots, probs)
+        e_val = float(np.dot(counts, parity) / shots)
         corrs[k] = e_val
     S_measured = abs(corrs["ab"] - corrs["abp"] + corrs["apb"] + corrs["apbp"])
     S_theory = 2.0 * math.sqrt(2.0)
-    print(f"CHSH Bell Test ({shots:,} shots/angle): S_measured = {S_measured:.4f} (Classical max = 2.0000, Quantum max = {S_theory:.4f})")
+    print(f"CHSH Bell Test ({shots:,} shots/angle, 2-qubit statevector): S = {S_measured:.4f} (Classical local max = 2.0000, Quantum max = {S_theory:.4f})")
     return {
         "shots_per_angle": shots,
         "correlations": corrs,
@@ -115,24 +128,24 @@ def make_fig9(bench, chsh):
     log10_bytes = math.log10(16.0) + ns_ext * math.log10(2.0)
     log10_meas = np.log10(np.array([r["mem_bytes"] for r in bench]))
 
-    ax1.plot(ns_ext, log10_bytes, color=TEAL, linewidth=2.2, linestyle="--", label="Exact 2ᴺ Hilbert-space scaling")
-    ax1.scatter(ns_meas, log10_meas, color=COPPER, s=42, zorder=5, edgecolor=NAVY, linewidth=0.7, label="Measured on this PC (N = 4–24)")
+    ax1.plot(ns_ext, log10_bytes, color=TEAL, linewidth=2.2, linestyle="--", label="Exact 16 × 2ᴺ dense-vector size")
+    ax1.scatter(ns_meas, log10_meas, color=COPPER, s=42, zorder=5, edgecolor=NAVY, linewidth=0.7, label="Allocated & timed on this PC (N = 4–24)")
 
     # Key physical walls
     walls = [
         (math.log10(16 * 1024**3), "Home PC RAM (16 GB, N = 30)", 115, 11.4),
         (math.log10(16 * 1024**5), "Supercomputer (16 PB, N = 50)", 115, 18.2),
-        (80.0, "Observable-universe atoms (10⁸⁰, N ≈ 262)", 10, 82.0),
+        (80.0, "10⁸⁰ bytes (N ≈ 262; amps pass 10⁸⁰ at N ≈ 266)", 8, 82.0),
     ]
     for yw, lbl, lx, ly in walls:
         ax1.axhline(yw, color=COPPER if yw == 80.0 else GRID, linestyle=":" if yw < 80 else "--", linewidth=1.2)
-        ax1.text(lx, ly, lbl, fontsize=7.9, fontweight="bold", color=COPPER if yw == 80.0 else TEXT_MUTED)
+        ax1.text(lx, ly, lbl, fontsize=7.6, fontweight="bold", color=COPPER if yw == 80.0 else TEXT_MUTED)
 
     ax1.set_xlim(0, 305)
     ax1.set_ylim(0, 96)
-    ax1.set_xlabel("Number of entangled qubits (N)", fontsize=9.2, fontweight="bold")
-    ax1.set_ylabel("Memory required  (log₁₀ bytes)", fontsize=9.2, fontweight="bold")
-    ax1.set_title("A. Live 2ᴺ Entanglement Wall (Measured & Extrapolated)", fontsize=10.2, fontweight="bold", loc="left", pad=10)
+    ax1.set_xlabel("Number of qubits in dense vector (N)", fontsize=9.2, fontweight="bold")
+    ax1.set_ylabel("Dense array memory  (log₁₀ bytes)", fontsize=9.2, fontweight="bold")
+    ax1.set_title("A. Dense 2ᴺ Statevector Scaling (Calculated & Timed)", fontsize=10.0, fontweight="bold", loc="left", pad=10)
     ax1.grid(True, color=GRID, linewidth=0.7)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)

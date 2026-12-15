@@ -95,26 +95,39 @@ def main():
         assert not md_ital, f"Unrendered Markdown asterisks found: {md_ital}"
         print("[PASS] Zero unrendered Markdown asterisks (*...*) anywhere in manuscript.")
 
-        assert "Appendix I. The Worldview Probability Engine" in full_text
-        assert "TABLE  39b" in full_text and "TABLE  79" in full_text and "TABLE  80" in full_text and "TABLE  81" in full_text and "TABLE  82" in full_text
-        assert "Figure 8   /" in full_text and "Figure 9   /" in full_text
-        print(f"[PASS] All {len(required_headings)} new headings + Appendix I (Tables 39b, 79–82, Figures 8–9) present.")
+        # Check ZERO duplicate TABLE numbers across the entire manuscript
+        seen_tbl = {}
+        dup_tbls = []
+        for p in paras:
+            m = re.match(r"^TABLE\s+(\d+[a-z]?)\b", p.strip())
+            if m:
+                tnum = m.group(1)
+                if tnum in seen_tbl:
+                    dup_tbls.append((tnum, seen_tbl[tnum][:60], p.strip()[:60]))
+                seen_tbl[tnum] = p.strip()
+        assert not dup_tbls, f"Duplicate table numbers found: {dup_tbls}"
+        print(f"[PASS] Zero duplicate table numbers across all {len(seen_tbl)} numbered tables.")
 
-        # 4. Verify all 33 new bibliography entries exist and have zero duplicates
+        assert "Appendix I. The Worldview Probability Engine" in full_text
+        assert "TABLE  39b" in full_text and "TABLE  83" in full_text and "TABLE  84" in full_text and "TABLE  85" in full_text and "TABLE  86" in full_text and "TABLE  87" in full_text and "TABLE  88" in full_text
+        assert "Figure 8   /" in full_text and "Figure 9   /" in full_text
+        print(f"[PASS] All {len(required_headings)} new headings + Appendix H.10/I (Tables 39b, 83–88, Figures 8–9) present.")
+
+        # 4. Verify all 38 new bibliography entries exist and have zero duplicates
         bib_start = next(i for i, p in enumerate(paras) if p.strip() == "Bibliography")
         bib_paras = [p.strip() for p in paras[bib_start + 1:] if p.strip()]
         expected_bib_keys = [
-            "Beane, Silas R.", "Bekenstein, Jacob D.", "Benzmüller, Christoph",
+            "Beane, Silas R.", "Bekenstein, Jacob D.", "Bell, John S.", "Benzmüller, Christoph",
             "Bostrom, Nick. 2002.", "Bostrom, Nick. 2003.",
-            "Campbell, Tom", "Chalmers, David J. 2022.", "Descartes, René.",
-            "Good, I. J. 1950.", "Greene, Preston. 2020.", "Grünwald, Peter D.",
+            "Campbell, Tom", "Chalmers, David J. 2022.", "Clauser, John F.", "Descartes, René.",
+            "Good, I. J. 1950.", "Greenberger, Daniel M.", "Greene, Preston. 2020.", "Grünwald, Peter D.",
             "Hájek, Alan.", "Hartshorne, Charles.", "Idowu, E. Bolaji.",
             "Jaynes, E. T. 2003.", "Jordan, Jeff.", "Kipping, David. 2020a.", "Kipping, David. 2020b.",
             "Lakatos, Imre. 1978.", "Landauer, Rolf.", "Li, Ming, and Paul Vitányi.",
             "Margolus, Norman", "Mills, Daniel B.", "Putnam, Hilary. 1981.",
-            "Rissanen, Jorma. 1978.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
+            "Rissanen, Jorma. 1978.", "Roko. 2010.", "Schwitzgebel, Eric. 2024.", "Searle, John R. 1980.",
             "Solomonoff, Ray J. 1964.", "Spinoza, Baruch.", "Swinburne, Richard. 1997.",
-            "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
+            "Tsirelson (Cirel’son), Boris S.", "Whitehead, Alfred North.", "Wiredu, Kwasi.", "Zurek, Wojciech Hubert.",
         ]
         for k in expected_bib_keys:
             matches = [b for b in bib_paras if b.startswith(k)]
