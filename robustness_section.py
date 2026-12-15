@@ -169,6 +169,112 @@ def section_b(H):
     return els
 
 
+PRIOR_RULES = [
+    ("Top split",
+     "Naturalism 0.38; perfect creator 0.28; deism 0.07; limited cosmic mind 0.07",
+     "The simpler naturalist account starts ahead, about 1.36 to 1 over perfect theism. Perfect attributes are not priced as "
+     "independent draws, because Swinburne’s argument that unlimited attributes are simple is disputed but not refuted.",
+     "§9.12.1; App. E"),
+    ("Added structure",
+     "Russellian 0.07 against physicalism 0.31",
+     "A view that adds structure to a simpler one starts at about a quarter of it. Russellian monism adds an intrinsic nature "
+     "that physics does not require. The text does not derive the other rows from this rule.",
+     "§9.12.1; App. E"),
+    ("Simulation",
+     "0.04 of physicalism’s 0.31",
+     "About 13% of physicalism before evidence; Table 65d tests 1% to 20%.",
+     "§9.22"),
+    ("Other non-theistic views",
+     "Idealism 0.06; axiarchism 0.02; Buddhism 0.02; Jainism 0.01",
+     "One point each to two Buddhist families and one Jain account. The text gives no separate reason for 0.06 and 0.02, "
+     "which are judgments.",
+     "§9.12.1"),
+    ("Unknown residual",
+     "0.09",
+     "Unconceived views are assumed to predict as well as the average named view; Table 65h tests 5% and 15%.",
+     "§9.12.1"),
+    ("Inside perfect theism",
+     "12% each for the Jesus, Islamic and Jewish lines; 12% for Sikh, Bahá’í and LDS together; 8% Vedānta; 44% no "
+     "specified revelation",
+     "Each revealed family starts equal. A God who cares for persons gives some reason to expect revelation, so revealed forms "
+     "keep about half. The text says these groupings favor prominent traditions and are not uniquely neutral.",
+     "§9.12.1; App. E"),
+    ("Inside the Jesus line",
+     "Two thirds incarnational; a fifth of that non-Nicene; Nicene rows 3:3:2",
+     "A specificity cost for the claim about divine persons; text commitments ranked by scope, not by counts of adherents.",
+     "§9.12.1"),
+    ("Inside Judaism",
+     "Classical 7, moderate 5, of the Jewish 12%",
+     "The text states the split without a separate reason.",
+     "Table 50"),
+]
+
+
+def section_c(H):
+    c = rm.stage_c()
+    order = [label for label, _, _ in rm.FLIP_PAIRS] + ["No deity against some deity (Q3)"]
+
+    def row(label):
+        v = c[label]
+        if v["points"] < 0.005:
+            return [label, f"{v['prior_a']:.3f} vs {v['prior_b']:.3f}", "already tied", "1.00"]
+        return [label, f"{v['prior_a']:.3f} vs {v['prior_b']:.3f}",
+                f"{v['new_prior_a']:.3f} vs {v['new_prior_b']:.3f}", f"{v['odds_factor']:.2f}"]
+
+    nat_p, nat_t = c["Naturalism against the purposive family"], c["Naturalism against perfect theism"]
+    q3 = c["No deity against some deity (Q3)"]
+    rel = [c[k]["points"] for k in ("Buddhism against Judaism", "Judaism against Nicene Christianity",
+                                    "Nicene Christianity against Islam")]
+    els = [
+        H.make_heading3("9.24.3 Where the priors come from and what would reverse each result"),
+        H.make_para(
+            "The priors are judgments. The reasons for them are scattered across §9.12.1, §9.22 and the Appendix E record of "
+            "review, and some rows have no stated reason. Table 65i collects every prior rule in one place with the reason the text "
+            "gives, or says that none is given. Table 65j then asks the question a reader who rejects a prior most needs answered: "
+            "how large a change in the prior would reverse each headline comparison?"),
+        H.make_caption_title("TABLE  65i     /     Every prior rule and the reason given for it"),
+        H.make_table(["Rule", "Values", "Reason given", "Where"],
+                     [list(r) for r in PRIOR_RULES], [1500, 2500, 4103, 1200]),
+        H.make_how_to_read(
+            "Priors are shares of the whole probability. Percentages inside perfect theism are shares of its 0.28. Where the text "
+            "gives no reason, the table says so rather than supplying one."),
+        H.make_caption_title("TABLE  65j     /     The smallest prior change that ties each comparison"),
+        H.make_table(["Comparison (leader first)", "Prior now", "Prior that ties", "Change in prior odds"],
+                     [row(k) for k in order], [3203, 2000, 2000, 2100]),
+        H.make_how_to_read(
+            "Prior mass moves from the leader to the other side, with rows inside each side scaled in proportion and every "
+            "likelihood ratio fixed. Any larger move reverses the order. The last column is the factor by which the second side’s "
+            "prior odds against the first must grow. Computed by robustness_model.py, which checks each tie by recomputing the "
+            "full model."),
+        H.make_para(
+            f"Naturalism’s lead over the purposive family disappears if {nat_p['points']:.1f} points of prior move from "
+            f"naturalism to the purposive views, so that naturalism starts at about {nat_p['new_prior_a']:.2f} instead of 0.38. "
+            "The stated reason for the top split, that the simpler account should start ahead, does not fix its size to that "
+            "precision. A reader who gives naturalism a slightly smaller head start will find the two families tied.",
+            lead_bold="Naturalism and the purposive family. "),
+        H.make_para(
+            f"Naturalism’s lead over perfect theism needs a much larger change: perfect theism would have to start at about "
+            f"{nat_t['new_prior_b']:.2f} and naturalism at about {nat_t['new_prior_a']:.2f}, a factor of {nat_t['odds_factor']:.2f} "
+            "in prior odds. That would reverse the stated reason for the top split rather than adjust it.",
+            lead_bold="Naturalism and perfect theism. "),
+        H.make_para(
+            f"For some deity to reach one half, the deity rows would need {q3['points']:.1f} more points of prior, a factor of "
+            f"{q3['odds_factor']:.2f} in prior odds.",
+            lead_bold="Any deity. "),
+        H.make_para(
+            f"Each adjacent pair among the four largest particular religions is reversed by moving less than half a point of "
+            f"prior ({min(rel):.2f} to {max(rel):.2f} points), and Islam and theistic Vedānta are exactly tied in the reference "
+            "inputs. No reason in Table 65i is precise enough to settle differences that small.",
+            lead_bold="The particular religions. "),
+        H.make_callout(
+            "Finding.",
+            "The priors alone decide the order of the particular religions, and they decide naturalism’s lead over the purposive "
+            "family by a small margin. Only naturalism’s lead over perfect theism would need a change in prior large enough to "
+            "contradict the reason the text gives for it."),
+    ]
+    return els
+
+
 def build(H):
     els = [
         H.make_heading2("9.24 Robustness tests added in Revision XII", page_break=True),
@@ -181,4 +287,5 @@ def build(H):
     ]
     els += section_a(H)
     els += section_b(H)
+    els += section_c(H)
     return els

@@ -180,5 +180,64 @@
       "perfect_theism": 13.4,
       "any_deity_q3": 37.17
     }
+  },
+  "C_prior_flips": {
+    "Naturalism against the purposive family": {
+      "prior_a": 0.38,
+      "prior_b": 0.42,
+      "odds_factor": 1.192,
+      "points": 3.48,
+      "new_prior_a": 0.3452,
+      "new_prior_b": 0.4548
+    },
+    "Naturalism against perfect theism": {
+      "prior_a": 0.38,
+      "prior_b": 0.28,
+      "odds_factor": 2.279,
+      "points": 13.37,
+      "new_prior_a": 0.2463,
+      "new_prior_b": 0.4137
+    },
+    "Buddhism against Judaism": {
+      "prior_a": 0.02,
+      "prior_b": 0.0336,
+      "odds_factor": 1.153,
+      "points": 0.17,
+      "new_prior_a": 0.0183,
+      "new_prior_b": 0.0353
+    },
+    "Judaism against Nicene Christianity": {
+      "prior_a": 0.0336,
+      "prior_b": 0.0179,
+      "odds_factor": 1.437,
+      "points": 0.44,
+      "new_prior_a": 0.0292,
+      "new_prior_b": 0.0224
+    },
+    "Nicene Christianity against Islam": {
+      "prior_a": 0.0179,
+      "prior_b": 0.0336,
+      "odds_factor": 1.031,
+      "points": 0.04,
+      "new_prior_a": 0.0176,
+      "new_prior_b": 0.034
+    },
+    "Islam against theistic Vedānta": {
+      "prior_a": 0.0336,
+      "prior_b": 0.0224,
+      "odds_factor": 1.0,
+      "points": 0.0,
+      "new_prior_a": 0.0336,
+      "new_prior_b": 0.0224
+    },
+    "No deity against some deity (Q3)": {
+      "prior_a": 0.46,
+      "prior_b": 0.45,
+      "odds_factor": 1.321,
+      "points": 6.3,
+      "new_prior_a": 0.397,
+      "new_prior_b": 0.513
+    },
+    "any_deity_to_half_odds_factor": 1.321
   }
 }

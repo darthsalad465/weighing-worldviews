@@ -175,9 +175,63 @@ def stage_b():
     return out
 
 
+# ---------------------------------------------------------------- C. prior flips
+FLIP_PAIRS = [
+    ("Naturalism against the purposive family", NATURALISM, list(PURPOSIVE_ULTIMATE_NAMES)),
+    ("Naturalism against perfect theism", NATURALISM, list(PERFECT_THEISM_NAMES)),
+    ("Buddhism against Judaism", ["Traditional Buddhism"], JUDAISM),
+    ("Judaism against Nicene Christianity", JUDAISM, list(NICENE_NAMES)),
+    ("Nicene Christianity against Islam", list(NICENE_NAMES), ["Islam"]),
+    ("Islam against theistic Vedānta", ["Islam"], ["Theistic Vedānta"]),
+]
+
+
+def prior_flip(rows, group_a, group_b):
+    """Smallest move of prior mass from group A (now ahead) to group B that makes their
+    posteriors equal, scaling rows inside each group proportionally."""
+    pa = sum(r["prior"] for r in rows if r["name"] in group_a)
+    pb = sum(r["prior"] for r in rows if r["name"] in group_b)
+    wa = sum(r["prior"] * product(r) for r in rows if r["name"] in group_a)
+    wb = sum(r["prior"] * product(r) for r in rows if r["name"] in group_b)
+    la, lb = wa / pa, wb / pb
+    delta = (pa * la - pb * lb) / (la + lb)
+    # check by recomputing with the shifted priors
+    shifted = []
+    for r in rows:
+        if r["name"] in group_a:
+            shifted.append(dict(r, prior=r["prior"] * (pa - delta) / pa))
+        elif r["name"] in group_b:
+            shifted.append(dict(r, prior=r["prior"] * (pb + delta) / pb))
+        else:
+            shifted.append(r)
+    post = evaluate(shifted)["_post"]
+    gap = sum(post[n] for n in group_a) - sum(post[n] for n in group_b)
+    assert abs(gap) < 1e-9, gap
+    return {"prior_a": round(pa, 4), "prior_b": round(pb, 4),
+            "odds_factor": round(wa / wb, 3),
+            "points": round(delta * 100, 2),
+            "new_prior_a": round(pa - delta, 4), "new_prior_b": round(pb + delta, 4)}
+
+
+def deity_majority(rows):
+    """Factor on the prior odds of the deity rows needed for Any deity (Q3) to reach one half."""
+    q = evaluate(rows)["any_deity_q3"]
+    return round((1 - q) / q, 3)
+
+
+def stage_c():
+    ref = reference_rows()
+    out = {label: prior_flip(ref, a, b) for label, a, b in FLIP_PAIRS}
+    deity = list(DEITY_REF_NAMES)
+    rest = [r["name"] for r in ref if r["name"] not in deity]
+    out["No deity against some deity (Q3)"] = prior_flip(ref, rest, deity)
+    out["any_deity_to_half_odds_factor"] = deity_majority(ref)
+    return out
+
+
 def main():
     os.makedirs("outputs", exist_ok=True)
-    result = {"A_dependence": stage_a(), "B_partition": stage_b()}
+    result = {"A_dependence": stage_a(), "B_partition": stage_b(), "C_prior_flips": stage_c()}
     with open(os.path.join("outputs", "robustness.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
     for stage, block in result.items():
